@@ -59,7 +59,7 @@ One list, oldest page first, with the date each page was last edited.
 const STALE_PAGES_REPLY = `Done. Four pages haven't been edited since January:
 
 1. \`team/wiki/projects/index.md\` (January 9)
-2. \`team/wiki/projects/residuum.md\` (January 14)
+2. \`team/wiki/projects/blaze.md\` (January 14)
 3. \`team/wiki/log.md\` (January 21)
 4. \`team/wiki/index.md\` (January 28)
 
@@ -96,7 +96,7 @@ Machine: 8 cores, 16 GB, Node 22.
 
 const SYNC_RESEARCH = `# Local-first sync: what I found
 
-I compared four libraries against the constraints in \`team/wiki/projects/residuum.md\`. Short version: **two are worth a prototype**.
+I compared four libraries against the constraints in \`team/wiki/projects/blaze.md\`. Short version: **two are worth a prototype**.
 
 ## Candidates
 
@@ -168,7 +168,7 @@ const SOURCE_NOTES_PDF = tinyPdf([
   "Source notes: wiki audit",
   "",
   "team/wiki/projects/index.md  newer docs: yes",
-  "team/wiki/projects/residuum.md  newer docs: yes",
+  "team/wiki/projects/blaze.md  newer docs: yes",
   "team/wiki/log.md  no change upstream",
   "team/wiki/index.md  no change upstream",
 ]);

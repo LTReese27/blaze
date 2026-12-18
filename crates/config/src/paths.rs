@@ -12,7 +12,7 @@ pub(crate) const MAX_AGENT_NAME_LEN: usize = 24;
 
 pub fn residuum_root() -> Result<PathBuf, FatalError> {
     dirs::home_dir()
-        .map(|h| h.join(".residuum"))
+        .map(|h| h.join(".blaze"))
         .ok_or_else(|| FatalError::Config("could not determine home directory".to_string()))
 }
 
@@ -67,7 +67,7 @@ pub fn discover_agents(root: &Path) -> Result<Vec<String>, FatalError> {
     let unreadable = |err: &std::io::Error| {
         tracing::error!(root = %root.display(), error = %err, "failed to scan for agent directories");
         FatalError::Config(format!(
-            "residuum couldn't read its data folder at {}: {err}. Check that the folder exists and that residuum has permission to read it.",
+            "blaze couldn't read its data folder at {}: {err}. Check that the folder exists and that blaze has permission to read it.",
             root.display()
         ))
     };
@@ -217,17 +217,17 @@ impl HubPaths {
 
     #[must_use]
     pub fn pid_file(&self) -> PathBuf {
-        self.root.join("residuum.pid")
+        self.root.join("blaze.pid")
     }
 
     #[must_use]
     pub fn ready_file(&self) -> PathBuf {
-        self.root.join("residuum.ready")
+        self.root.join("blaze.ready")
     }
 
     #[must_use]
     pub fn startup_error_file(&self) -> PathBuf {
-        self.root.join("residuum.startup-error")
+        self.root.join("blaze.startup-error")
     }
 
     #[must_use]
@@ -379,11 +379,11 @@ mod tests {
 
     #[test]
     fn hub_dir_and_agent_dir_paths() {
-        let root = Path::new("/home/x/.residuum");
-        assert_eq!(hub_dir(root), PathBuf::from("/home/x/.residuum/hub"));
+        let root = Path::new("/home/x/.blaze");
+        assert_eq!(hub_dir(root), PathBuf::from("/home/x/.blaze/hub"));
         assert_eq!(
             agent_dir(root, "assistant"),
-            PathBuf::from("/home/x/.residuum/assistant")
+            PathBuf::from("/home/x/.blaze/assistant")
         );
     }
 

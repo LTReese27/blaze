@@ -261,7 +261,7 @@ impl RemoteAccess {
 pub enum ResetError {
     #[error("{0}")]
     Invalid(String),
-    #[error("Residuum Cloud isn't connected on the secure tunnel right now. Try again once it is.")]
+    #[error("Blaze Cloud isn't connected on the secure tunnel right now. Try again once it is.")]
     NotConnected,
     #[error("{0}")]
     Failed(String),
@@ -271,7 +271,7 @@ pub enum ResetError {
 pub enum ActionError {
     #[error("{0}")]
     Invalid(String),
-    #[error("Residuum Cloud isn't connected on the secure tunnel right now. Try again once it is.")]
+    #[error("Blaze Cloud isn't connected on the secure tunnel right now. Try again once it is.")]
     NotConnected,
     #[error("{0}")]
     Failed(String),
@@ -314,7 +314,7 @@ fn email_reset_failure(error: &PinError) -> String {
             "A reset by email is already waiting out its hold period. Cancel it from an instance that is set up, or the cancel link in the email, before asking for another.".to_string()
         }
         PinError::Rejected { status: 409, message } if message.contains("no email") => {
-            "Residuum Cloud has no verified email address for your account, so there is nowhere to send a reset link. Verify your email address in your Residuum Cloud account, then try again.".to_string()
+            "Blaze Cloud has no verified email address for your account, so there is nowhere to send a reset link. Verify your email address in your Blaze Cloud account, then try again.".to_string()
         }
         PinError::Rejected { status: 409, .. } => {
             "There is nothing to reset: this address was never set up for remote access.".to_string()
@@ -477,7 +477,7 @@ impl Inner {
             if first_time {
                 tracing::warn!(account = %pin.account_uri, slug = %pin.slug, "the pin service lists a certificate account this instance never approved");
                 (self.notify)(format!(
-                    "A certificate account for the instance \"{}\" is allowed to issue certificates for your Residuum addresses, and this instance never approved it. If you didn't add it, someone else may be able to get a certificate for your address. Check Settings, Remote access.",
+                    "A certificate account for the instance \"{}\" is allowed to issue certificates for your Blaze addresses, and this instance never approved it. If you didn't add it, someone else may be able to get a certificate for your address. Check Settings, Remote access.",
                     pin.slug
                 ));
             }
@@ -549,7 +549,7 @@ impl Inner {
         if still_served {
             self.set_state(
                 RemoteAccessState::Ready,
-                Some(format!("Renewing the certificate failed: {message} Residuum keeps trying; the current certificate still works.")),
+                Some(format!("Renewing the certificate failed: {message} Blaze keeps trying; the current certificate still works.")),
             );
         } else {
             self.set_state(RemoteAccessState::Error, Some(message));
@@ -560,9 +560,9 @@ impl Inner {
         let account = self
             .account()
             .await
-            .map_err(|e| anyhow::anyhow!("Residuum couldn't set up its certificate account with the certificate authority: {e:#}"))?;
+            .map_err(|e| anyhow::anyhow!("Blaze couldn't set up its certificate account with the certificate authority: {e:#}"))?;
         let state = self.pin_client.read(user).await.map_err(|e| {
-            anyhow::anyhow!("Residuum couldn't read which certificate accounts are allowed for your address: {e}")
+            anyhow::anyhow!("Blaze couldn't read which certificate accounts are allowed for your address: {e}")
         })?;
         self.observe_pin_state(&state).await;
         let pins = state.pins;
@@ -650,7 +650,7 @@ impl Inner {
         self.store
             .set_pending_recovery_code(Some(recovery_code.clone()))
             .await
-            .map_err(|e| anyhow::anyhow!("Residuum couldn't save the recovery code: {e:#}"))?;
+            .map_err(|e| anyhow::anyhow!("Blaze couldn't save the recovery code: {e:#}"))?;
         let grant = link.request_grant("enroll").await.map_err(|reason| {
             anyhow::anyhow!("the relay wouldn't let this instance enroll: {reason}")
         })?;
@@ -746,7 +746,7 @@ impl Inner {
         self.cert_store
             .save(&bundle)
             .await
-            .map_err(|e| anyhow::anyhow!("Residuum couldn't save the new certificate: {e:#}"))?;
+            .map_err(|e| anyhow::anyhow!("Blaze couldn't save the new certificate: {e:#}"))?;
         self.resolver
             .set_certificate(&bundle)
             .map_err(|e| anyhow::anyhow!("the new certificate can't be used: {e:#}"))?;
@@ -808,18 +808,18 @@ impl Inner {
         };
         let account = self.account().await.map_err(|e| {
             ResetError::Failed(format!(
-                "Residuum couldn't set up its certificate account: {e:#}"
+                "Blaze couldn't set up its certificate account: {e:#}"
             ))
         })?;
         let new_code = generate_recovery_code().map_err(|e| {
-            ResetError::Failed(format!("Residuum couldn't make a recovery code: {e:#}"))
+            ResetError::Failed(format!("Blaze couldn't make a recovery code: {e:#}"))
         })?;
         self.store
             .set_pending_recovery_code(Some(new_code.clone()))
             .await
             .map_err(|e| {
                 ResetError::Failed(format!(
-                    "Residuum couldn't save the new recovery code: {e:#}"
+                    "Blaze couldn't save the new recovery code: {e:#}"
                 ))
             })?;
         let grant = link.request_grant("reset").await.map_err(|reason| {
@@ -838,12 +838,12 @@ impl Inner {
         {
             Ok(pins) => {
                 self.store.reset_known(account.uri()).await.map_err(|e| {
-                    ResetError::Failed(format!("Residuum couldn't save the reset: {e:#}"))
+                    ResetError::Failed(format!("Blaze couldn't save the reset: {e:#}"))
                 })?;
                 self.ensure_identity(&user, &slug, &account)
                     .await
                     .map_err(|e| {
-                        ResetError::Failed(format!("Residuum couldn't save the reset: {e:#}"))
+                        ResetError::Failed(format!("Blaze couldn't save the reset: {e:#}"))
                     })?;
                 self.record_pins(&pins).await;
                 self.status
@@ -950,7 +950,7 @@ impl Inner {
             _ => "It hasn't been confirmed yet.".to_string(),
         };
         (self.notify)(format!(
-            "A reset by email was requested for the instance \"{}\": if it goes through, that instance's certificate account replaces every other one for your address. {when} If this wasn't you, cancel it in Settings, Remote access, or run `residuum remote cancel-reset`.",
+            "A reset by email was requested for the instance \"{}\": if it goes through, that instance's certificate account replaces every other one for your address. {when} If this wasn't you, cancel it in Settings, Remote access, or run `blaze remote cancel-reset`.",
             reset.slug
         ));
     }
@@ -1028,11 +1028,11 @@ impl Inner {
         };
         let account = self.account().await.map_err(|e| {
             ResetError::Failed(format!(
-                "Residuum couldn't set up its certificate account: {e:#}"
+                "Blaze couldn't set up its certificate account: {e:#}"
             ))
         })?;
         let new_code = generate_recovery_code().map_err(|e| {
-            ResetError::Failed(format!("Residuum couldn't make a recovery code: {e:#}"))
+            ResetError::Failed(format!("Blaze couldn't make a recovery code: {e:#}"))
         })?;
         let previous_code = self.store.pending_recovery_code();
         let previous_reset = self.store.email_reset();
@@ -1049,7 +1049,7 @@ impl Inner {
             .await
             .map_err(|e| {
                 ResetError::Failed(format!(
-                    "Residuum couldn't save the new recovery code: {e:#}"
+                    "Blaze couldn't save the new recovery code: {e:#}"
                 ))
             })?;
         self.sync_recovery_code_flag();
@@ -1111,7 +1111,7 @@ impl Inner {
         })?;
         let account = self.account().await.map_err(|e| {
             ActionError::Failed(format!(
-                "Residuum couldn't set up its certificate account: {e:#}"
+                "Blaze couldn't set up its certificate account: {e:#}"
             ))
         })?;
         match self
@@ -1243,7 +1243,7 @@ impl Inner {
         }
         let account = self.account().await.map_err(|e| {
             ActionError::Failed(format!(
-                "Residuum couldn't set up its certificate account: {e:#}"
+                "Blaze couldn't set up its certificate account: {e:#}"
             ))
         })?;
         {
@@ -1328,7 +1328,7 @@ impl Inner {
         })?;
         let account = self.account().await.map_err(|e| {
             ActionError::Failed(format!(
-                "Residuum couldn't set up its certificate account: {e:#}"
+                "Blaze couldn't set up its certificate account: {e:#}"
             ))
         })?;
         let request = self
@@ -1380,7 +1380,7 @@ impl Inner {
             }
             Some(false) => {
                 return Err(ActionError::Invalid(
-                    "Only accounts of instances that no longer exist in Residuum Cloud can be removed here."
+                    "Only accounts of instances that no longer exist in Blaze Cloud can be removed here."
                         .to_string(),
                 ));
             }
@@ -1391,7 +1391,7 @@ impl Inner {
         })?;
         let account = self.account().await.map_err(|e| {
             ActionError::Failed(format!(
-                "Residuum couldn't set up its certificate account: {e:#}"
+                "Blaze couldn't set up its certificate account: {e:#}"
             ))
         })?;
         match self
@@ -1402,7 +1402,7 @@ impl Inner {
             Ok(pins) => {
                 if let Some(slug) = self.siblings.keys.slug_for_account(account_uri) {
                     self.siblings.keys.remove(&slug).await.map_err(|e| {
-                        ActionError::Failed(format!("Residuum couldn't forget the sibling: {e:#}"))
+                        ActionError::Failed(format!("Blaze couldn't forget the sibling: {e:#}"))
                     })?;
                     self.refresh_sibling_status();
                     self.publish_discovery();
@@ -1436,7 +1436,7 @@ impl Inner {
             .any(|i| i.slug == slug)
         {
             return Err(ActionError::Invalid(
-                "Residuum Cloud doesn't list an instance with that name.".to_string(),
+                "Blaze Cloud doesn't list an instance with that name.".to_string(),
             ));
         }
         let session = self.lock_session();
@@ -1505,10 +1505,10 @@ impl SessionHandler for RemoteAccess {
             tracing::error!(error = %e, "refusing the relay's tunnel: its identity doesn't match this install");
             let detail = match &e {
                 IdentityError::Mismatch { .. } => format!(
-                    "Residuum Cloud announced a different identity than this install was set up with, so the tunnel was refused. {e}. If you changed accounts on purpose, remove this install's remote access state in the hub folder."
+                    "Blaze Cloud announced a different identity than this install was set up with, so the tunnel was refused. {e}. If you changed accounts on purpose, remove this install's remote access state in the hub folder."
                 ),
                 IdentityError::HostsDiffer { .. } | IdentityError::InvalidName => format!(
-                    "Residuum Cloud announced addresses this install doesn't accept, so the tunnel was refused: {e}."
+                    "Blaze Cloud announced addresses this install doesn't accept, so the tunnel was refused: {e}."
                 ),
             };
             inner.set_state(RemoteAccessState::Refused, Some(detail.clone()));
@@ -1568,7 +1568,7 @@ impl SessionHandler for RemoteAccess {
     fn on_relay_unsupported(&self) {
         self.inner.set_state(
             RemoteAccessState::Error,
-            Some("The relay doesn't offer the secure tunnel, so remote access is down until the relay supports it again. Residuum keeps trying.".to_string()),
+            Some("The relay doesn't offer the secure tunnel, so remote access is down until the relay supports it again. Blaze keeps trying.".to_string()),
         );
     }
 }

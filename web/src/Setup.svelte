@@ -24,7 +24,7 @@
   const STEPS = [
     {
       label: "Welcome",
-      title: "Welcome to Residuum",
+      title: "Welcome to Blaze",
       lede: "Set up your first agent. It takes about a minute.",
     },
     {
@@ -50,13 +50,13 @@
     {
       label: "Save",
       title: "Save and start",
-      lede: "Check your choices, then save to start Residuum.",
+      lede: "Check your choices, then save to start Blaze.",
     },
   ] as const;
   const TOTAL_STEPS = STEPS.length;
   const stepLabels = STEPS.map((s) => s.label);
 
-  const STORAGE_KEY = "residuum-setup-draft";
+  const STORAGE_KEY = "blaze-setup-draft";
 
   interface PersistedWizard {
     step: number;
@@ -226,7 +226,7 @@
 
 <div class="setup-wizard">
   <header class="setup-bar">
-    <span class="setup-wordmark"><Icon name="mark" size={18} />Residuum</span>
+    <span class="setup-wordmark"><Icon name="mark" size={18} />Blaze</span>
   </header>
   <main class="setup-scroller" bind:this={scroller}>
     <div class="setup-column" data-setup-column>

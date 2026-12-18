@@ -10,7 +10,7 @@ pub struct RemoteTransport {
 pub struct RemoteContext {
     pub(crate) peer_ip: Option<String>,
     /// The origin the browser used, when the transport says. Otherwise the
-    /// origin Residuum Cloud announced for the surface stands in for it.
+    /// origin Blaze Cloud announced for the surface stands in for it.
     pub(crate) origin: Option<String>,
 }
 
@@ -206,7 +206,7 @@ mod tests {
     #[test]
     fn origins_normalize() {
         assert_eq!(
-            normalize_origin("https://Bear.Agent-Residuum.com/").as_deref(),
+            normalize_origin("https://Bear.Agent-Blaze.com/").as_deref(),
             Some("https://bear.agent-residuum.com")
         );
         assert_eq!(

@@ -248,9 +248,9 @@ mod tests {
 
     fn no_diagnostics_paths() -> DiagnosticsPaths {
         DiagnosticsPaths {
-            config_dir: std::path::PathBuf::from("/tmp/residuum-test-config-unused"),
-            workspace_dir: std::path::PathBuf::from("/tmp/residuum-test-workspace-unused"),
-            hub_dir: std::path::PathBuf::from("/tmp/residuum-test-hub-unused"),
+            config_dir: std::path::PathBuf::from("/tmp/blaze-test-config-unused"),
+            workspace_dir: std::path::PathBuf::from("/tmp/blaze-test-workspace-unused"),
+            hub_dir: std::path::PathBuf::from("/tmp/blaze-test-hub-unused"),
         }
     }
 

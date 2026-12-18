@@ -63,7 +63,7 @@ pub(crate) async fn start_agent(inputs: AgentStartInputs) -> Result<StartedAgent
         residuum_bus::notice::publish_notice(
             &core.publisher,
             format!(
-                "residuum couldn't start using your current config ({problem}). It's running on the last configuration that worked instead — fix the files above, then reload (or restart residuum) to apply your changes."
+                "blaze couldn't start using your current config ({problem}). It's running on the last configuration that worked instead — fix the files above, then reload (or restart blaze) to apply your changes."
             ),
         )
         .await;

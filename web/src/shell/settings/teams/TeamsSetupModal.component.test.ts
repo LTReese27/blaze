@@ -328,7 +328,7 @@ describe("TeamsSetupModal", () => {
       target: { value: "A comprehensive assistant bot designed to answer questions and run jobs." },
     });
     await fireEvent.input(screen.getByRole("textbox", { name: "Developer name" }), {
-      target: { value: "Residuum Team" },
+      target: { value: "Blaze Team" },
     });
     await fireEvent.input(screen.getByRole("textbox", { name: "Developer website" }), {
       target: { value: "https://example.com" },
@@ -577,7 +577,7 @@ describe("TeamsSetupModal", () => {
         failed: [
           {
             item: "project_files",
-            message: "failed to remove /home/u/.residuum/atlas/teams-app: permission denied",
+            message: "failed to remove /home/u/.blaze/atlas/teams-app: permission denied",
           },
         ],
       },
@@ -656,25 +656,25 @@ describe("TeamsSetupModal", () => {
     expect(cleanupCalled).toBe(true);
   });
 
-  it("displays non-blocking 'Lost contact with Residuum' banner when polling fails and clears when communication recovers", async () => {
+  it("displays non-blocking 'Lost contact with Blaze' banner when polling fails and clears when communication recovers", async () => {
     vi.useFakeTimers();
     try {
       currentJob = fakeJob({ state: "running", phase: "provision" });
       render(TeamsSetupModal, { agent, open: true });
       await settle();
 
-      expect(screen.queryByText(/Lost contact with Residuum, retrying…/i)).toBeNull();
+      expect(screen.queryByText(/Lost contact with Blaze, retrying…/i)).toBeNull();
 
       getJobError = new TypeError("Network error");
       await advance(1100);
 
-      expect(screen.getByText(/Lost contact with Residuum, retrying…/i)).toBeTruthy();
+      expect(screen.getByText(/Lost contact with Blaze, retrying…/i)).toBeTruthy();
       expect(screen.getByText(/Setup is continuing on the server/i)).toBeTruthy();
 
       getJobError = null;
       await advance(1100);
 
-      expect(screen.queryByText(/Lost contact with Residuum, retrying…/i)).toBeNull();
+      expect(screen.queryByText(/Lost contact with Blaze, retrying…/i)).toBeNull();
     } finally {
       vi.useRealTimers();
     }

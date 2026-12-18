@@ -1,5 +1,5 @@
 import type { UpdateStatusResponse } from "../src/lib/types";
-import { MOCK_RESIDUUM_VERSION } from "./constants";
+import { MOCK_BLAZE_VERSION } from "./constants";
 import { json, text } from "./http";
 import type { Route, RouteContext } from "./routes";
 
@@ -10,7 +10,7 @@ export interface MockUpdateStatus {
 
 function statusOf({ state }: RouteContext): UpdateStatusResponse {
   return {
-    current: MOCK_RESIDUUM_VERSION,
+    current: MOCK_BLAZE_VERSION,
     latest: state.update.latest,
     update_available: false,
     last_checked: state.update.lastChecked,
@@ -21,7 +21,7 @@ function statusOf({ state }: RouteContext): UpdateStatusResponse {
 }
 
 function checkForUpdate(ctx: RouteContext): void {
-  ctx.state.update = { latest: MOCK_RESIDUUM_VERSION, lastChecked: ctx.state.env.clock.iso() };
+  ctx.state.update = { latest: MOCK_BLAZE_VERSION, lastChecked: ctx.state.env.clock.iso() };
   json(ctx.res, 200, statusOf(ctx));
 }
 

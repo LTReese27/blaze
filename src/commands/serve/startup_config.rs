@@ -33,13 +33,13 @@ pub(super) fn invalid_hub_config_error(
         }
     };
     let lkg_hint = if has_last_known_good {
-        "\nresiduum also tried the last configuration that worked, but it failed to start too."
+        "\nblaze also tried the last configuration that worked, but it failed to start too."
     } else {
         ""
     };
     FatalError::Config(format!(
-        "residuum could not start because its configuration is invalid:\n  {detail}\n\n\
-         Fix config.toml in {}, then start residuum again.{lkg_hint}",
+        "blaze could not start because its configuration is invalid:\n  {detail}\n\n\
+         Fix config.toml in {}, then start blaze again.{lkg_hint}",
         hub_dir.display(),
     ))
 }
@@ -51,7 +51,7 @@ mod tests {
     #[test]
     fn message_names_the_hub_config_and_the_detail() {
         let err = FatalError::Config("timezone is required".to_string());
-        let hub_dir = Path::new("/home/x/.residuum").join("hub");
+        let hub_dir = Path::new("/home/x/.blaze").join("hub");
         let message = invalid_hub_config_error(&hub_dir, &err, false).to_string();
         assert!(message.contains("timezone is required"));
         assert!(message.contains(&hub_dir.display().to_string()));

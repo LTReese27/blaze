@@ -22,7 +22,7 @@
   const contactError = $derived(
     configFieldError(scope, "push_contact") ??
       (contact !== "" && !/^(mailto:|https:\/\/)/i.test(contact)
-        ? "Residuum uses only a mailto: or https:// contact, so it would use the default instead."
+        ? "Blaze uses only a mailto: or https:// contact, so it would use the default instead."
         : undefined),
   );
   let moreOpen = $state(false);
@@ -57,7 +57,7 @@
   {scope}
   {section}
   title="Notifications"
-  lede="Hear from your agents on your phone or computer, even while Residuum is closed. Each device chooses what it's told about."
+  lede="Hear from your agents on your phone or computer, even while Blaze is closed. Each device chooses what it's told about."
 >
   <ThisDeviceGroup />
 
@@ -103,7 +103,7 @@
   <Disclosure summary="More options" bind:open={moreOpen}>
     <SettingsGroup
       title="Contact for push services"
-      lede="Google, Apple and Mozilla deliver the notifications. Each one is signed with a contact they can reach about this Residuum's traffic."
+      lede="Google, Apple and Mozilla deliver the notifications. Each one is signed with a contact they can reach about this Blaze's traffic."
     >
       <TextField
         label="Contact"
@@ -112,7 +112,7 @@
         autocomplete="off"
         spellcheck={false}
         code
-        hint="A mailto: address or an https:// link. Left blank, they're given Residuum's project page."
+        hint="A mailto: address or an https:// link. Left blank, they're given Blaze's project page."
         error={contactError}
       />
     </SettingsGroup>

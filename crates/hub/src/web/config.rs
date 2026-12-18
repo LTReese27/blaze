@@ -598,7 +598,7 @@ fn refuse_when_agents_exist(
         )
     } else {
         format!(
-            "This residuum already has an agent ('{}'). Setup only creates the first agent.",
+            "This blaze already has an agent ('{}'). Setup only creates the first agent.",
             existing.join("', '")
         )
     };
@@ -616,7 +616,7 @@ fn refuse_when_agents_exist(
 ///
 /// Writes `hub/config.toml`, bootstraps the hub directory (`bin/`, `logs/`),
 /// creates the first agent's directory (a folder derived from
-/// `body.agent_name`) under the residuum root,
+/// `body.agent_name`) under the blaze root,
 /// bootstraps its full workspace (`SOUL.md`, bundled skills), the shared team
 /// directory (`AGENTS.md`, the wiki, `USER.md` personalized with
 /// `body.user_name`) and its role page, and writes its

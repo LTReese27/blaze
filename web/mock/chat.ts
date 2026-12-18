@@ -104,7 +104,7 @@ export const chatRoutes: readonly Route[] = [
 
 type SendMessage = Extract<ClientMessage, { type: "send_message" }>;
 
-const READ_PATHS = ["team/wiki/index.md", "team/wiki/projects/residuum.md"] as const;
+const READ_PATHS = ["team/wiki/index.md", "team/wiki/projects/blaze.md"] as const;
 
 const PLAIN_THOUGHT =
   "The message is about the wiki, so I should search my memory for recent notes before I read any pages.";

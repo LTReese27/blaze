@@ -14,7 +14,7 @@ export const ARTIFACT_BLOCKED_ROUTES: readonly string[] = [
 
 /** The message of a refused call, which the backend sends as `{ error }`. */
 export const ARTIFACT_REFUSAL_MESSAGE =
-  "Pages opened from the workbench can't shut down, stop, update, or set up Residuum. Do that from the Residuum app.";
+  "Pages opened from the workbench can't shut down, stop, update, or set up Blaze. Do that from the Blaze app.";
 
 const throughArtifactsOrigin = new WeakSet<IncomingMessage>();
 

@@ -32,7 +32,7 @@ injected into the prompt on every activation — every line costs context.
 
 - **Imperative voice.** "Run `cargo test --quiet`", not "you should run" or "the
   agent runs". The reader *is* the agent.
-- **Real tool names.** Reference Residuum tools by their actual names —
+- **Real tool names.** Reference Blaze tools by their actual names —
   `read_file`, `write_file`, `edit_file`, `skill_activate`, `memory_search`,
   `subagent_spawn`. Do not invent or paraphrase tool names.
 - **Scripts and templates live in the skill directory.** A helper script or a
@@ -40,7 +40,7 @@ injected into the prompt on every activation — every line costs context.
   (`read_file` on `templates/foo.md`), never pasted inline and never repeated. If
   you find yourself inlining the same block twice, extract it to a file.
 - **Detail goes in `references/`.** The body names the reference and says when to
-  read it; the reference holds the depth. Mirror how `residuum-system` points its
+  read it; the reference holds the depth. Mirror how `blaze-system` points its
   quick-reference table at each `references/*.md`.
 - **Every claim is verified.** Do not write what is plausible — write what you
   confirmed by running it, reading the code, or watching it work. An unverified
@@ -55,7 +55,7 @@ observations you are looking for. You want to capture it.
 - **Wrong:** create `memory-search-ordering`. It is one narrow fact, it
   will sit alone in the index, and nobody scanning descriptions will guess it
   covers this.
-- **Right:** the `residuum-system` memory reference already owns "how memory
+- **Right:** the `blaze-system` memory reference already owns "how memory
   search works". Add the ordering rule there as a Pitfall. It lands where a
   reader already looks, and the index stays lean.
 
@@ -84,11 +84,11 @@ and no verification. It will never apply cleanly again and quietly misleads.
 ```yaml
 ---
 name: notification-delivery
-description: Send and retry Residuum notifications reliably.
+description: Send and retry Blaze notifications reliably.
 ---
 # Notification Delivery
 Covers sending via `send_message`, endpoint selection, and retry handling.
-Does not cover channel configuration — see the residuum-system notifications
+Does not cover channel configuration — see the blaze-system notifications
 reference for that.
 ## Pitfalls
 - Transient 5xx from an upstream channel is expected. Retry with backoff per

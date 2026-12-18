@@ -36,7 +36,7 @@ fn require_app_bundle() -> anyhow::Result<()> {
     if bundle.bundleIdentifier().is_none() {
         anyhow::bail!(
             "macOS notifications require an app bundle with a CFBundleIdentifier. \
-             Run residuum from a .app bundle or set the bundle identifier via Info.plist"
+             Run blaze from a .app bundle or set the bundle identifier via Info.plist"
         );
     }
     Ok(())
@@ -161,7 +161,7 @@ impl MacosBridge {
             body: body.to_string(),
         };
         self.post_notification(
-            "residuum-batch-summary",
+            "blaze-batch-summary",
             text,
             "background-results",
             interruption_level,
@@ -188,7 +188,7 @@ fn interruption_level_for(urgent: bool, config: &MacosChannelConfig) -> MacosInt
 #[async_trait]
 impl NotificationBridge for MacosBridge {
     async fn deliver_individual(&self, notif: &NotificationEvent) {
-        let id = format!("residuum-{}", uuid::Uuid::new_v4());
+        let id = format!("blaze-{}", uuid::Uuid::new_v4());
         let text = NotificationText {
             title: self.config.app_name.clone(),
             subtitle: notif.title.replace('_', " "),

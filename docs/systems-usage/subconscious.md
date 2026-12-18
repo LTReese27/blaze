@@ -59,7 +59,7 @@ The bundled default `SUBCONSCIOUS.md` watches for:
 - The agent directly contradicting a rule in `SOUL.md`, `team/AGENTS.md`, or `team/USER.md`
 - The agent ignoring an explicit user request from earlier in the same conversation segment
 - The agent claiming it did something the transcript shows it did not do
-- The user asking what the agent can do (or whether something is possible) and the agent answering from guesswork without activating the `residuum-system` skill first
+- The user asking what the agent can do (or whether something is possible) and the agent answering from guesswork without activating the `blaze-system` skill first
 
 The user or agent can edit this list at any time — it's a plain workspace file, not baked into the binary.
 

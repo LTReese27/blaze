@@ -305,7 +305,7 @@ async fn handle_client_frame(
                 outbound,
                 &notice_frame(
                     "warn",
-                    "Residuum couldn't read a message from this page. Reload the page if team files or sessions stop updating.",
+                    "Blaze couldn't read a message from this page. Reload the page if team files or sessions stop updating.",
                 ),
             )
             .await;

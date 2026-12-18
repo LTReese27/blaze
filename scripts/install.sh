@@ -1,10 +1,10 @@
 #!/bin/sh
 set -eu
 
-REPO="grizzly-endeavors/residuum"
-BINARY_NAME="residuum"
+REPO="LTReese27/blaze"
+BINARY_NAME="blaze"
 USER_BIN_DIR="${HOME}/.local/bin"
-PATH_MARKER="# added by the Residuum installer"
+PATH_MARKER="# added by the Blaze installer"
 
 say() {
   printf '  %s\n' "$*"
@@ -83,12 +83,12 @@ verify_checksum() {
 choose_install_dir() {
   EXISTING="$(command -v "$BINARY_NAME" 2> /dev/null || true)"
 
-  if [ -n "${RESIDUUM_INSTALL_DIR:-}" ]; then
-    INSTALL_DIR="$RESIDUUM_INSTALL_DIR"
+  if [ -n "${BLAZE_INSTALL_DIR:-}" ]; then
+    INSTALL_DIR="$BLAZE_INSTALL_DIR"
     mkdir -p "$INSTALL_DIR" 2> /dev/null \
       || err "can't create ${INSTALL_DIR} — choose a directory this account can write to"
     [ -w "$INSTALL_DIR" ] \
-      || err "${INSTALL_DIR} isn't writable by this account, so residuum couldn't update itself there — choose another RESIDUUM_INSTALL_DIR"
+      || err "${INSTALL_DIR} isn't writable by this account, so blaze couldn't update itself there — choose another BLAZE_INSTALL_DIR"
     return
   fi
 
@@ -123,7 +123,7 @@ add_to_path() {
       LINE="export PATH=\"${INSTALL_DIR}:\$PATH\""
       ;;
     fish)
-      RC_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/fish/conf.d/residuum.fish"
+      RC_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/fish/conf.d/blaze.fish"
       LINE="fish_add_path -g ${INSTALL_DIR}"
       mkdir -p "$(dirname "$RC_FILE")"
       ;;
@@ -170,20 +170,20 @@ verify() {
 
   if [ -n "$EXISTING" ] && [ "$EXISTING" != "$INSTALLED" ]; then
     say ""
-    say "an older residuum is also installed at ${EXISTING}."
+    say "an older blaze is also installed at ${EXISTING}."
     say "remove it so only the new one is used: sudo rm ${EXISTING}"
   fi
 
   say ""
   if [ -n "$EXISTING" ]; then
-    say "if a gateway is running, stop it and start it again with 'residuum serve'."
+    say "if a gateway is running, stop it and start it again with 'blaze serve'."
   else
-    say "run 'residuum serve' to start, or 'residuum init' to configure."
+    say "run 'blaze serve' to start, or 'blaze init' to configure."
   fi
 }
 
 main() {
-  printf '\n\033[1m  Residuum Installer\033[0m\n'
+  printf '\n\033[1m  Blaze Installer\033[0m\n'
   say "────────────────────"
   say ""
 

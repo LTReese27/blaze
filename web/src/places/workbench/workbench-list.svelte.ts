@@ -26,7 +26,7 @@ export class WorkbenchList {
   loaded = $state(false);
   loadError = $state<string | null>(null);
   origin = $state<ArtifactsOrigin | null>(null);
-  /** This page is served through Residuum Cloud, where the workbench host wants its own credential. */
+  /** This page is served through Blaze Cloud, where the workbench host wants its own credential. */
   viaRelay = $state(false);
   generation = $state(0);
   readonly changing = new SvelteSet<string>();

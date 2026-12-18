@@ -195,7 +195,7 @@ impl Tool for ReadTool {
 
         // Check if this is a supported image file — return inline image data.
         // The size cap here is a model API fact (the maximum image size the
-        // provider accepts inline), not a residuum-imposed limit.
+        // provider accepts inline), not a blaze-imposed limit.
         if let Some(mime) = image_mime_type(&resolved) {
             if total_size > u64::from(MAX_IMAGE_INLINE_SIZE) {
                 return Ok(ToolResult::error(format!(
@@ -348,7 +348,7 @@ mod tests {
     use residuum_inference::ImageData;
 
     fn unused_workspace_root() -> std::path::PathBuf {
-        std::path::PathBuf::from("/tmp/residuum-test-workspace-unused")
+        std::path::PathBuf::from("/tmp/blaze-test-workspace-unused")
     }
 
     fn make_tool() -> ReadTool {

@@ -850,7 +850,7 @@ mod tests {
             default_temperature: None,
             default_thinking: None,
             usage: UsageRecorder::new(&residuum_config::WorkspaceLayout::new(
-                std::env::temp_dir().join("residuum-model-call-resources-unused"),
+                std::env::temp_dir().join("blaze-model-call-resources-unused"),
             )),
         }
     }

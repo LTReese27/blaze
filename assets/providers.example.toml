@@ -1,4 +1,4 @@
-# Residuum provider configuration — model assignments and provider connections.
+# Blaze provider configuration — model assignments and provider connections.
 # Copy to providers.toml and edit as needed.
 
 # ── Providers (optional, define named connections) ────────────────────────────
@@ -11,7 +11,7 @@
 #   Env var:       api_key = "${ANTHROPIC_API_KEY}"
 #   Secret store:  api_key = "secret:anthropic_key"
 #
-# Use 'residuum secret set anthropic_key' to store encrypted secrets. Settings
+# Use 'blaze secret set anthropic_key' to store encrypted secrets. Settings
 # in the web UI preserve a "${ANTHROPIC_API_KEY}" or "secret:anthropic_key"
 # reference as-is on save — it only ever sends a plain literal value to the
 # secret store, never a reference to something else.
@@ -24,7 +24,7 @@
 #
 # Fireworks model ids carry their own slashes; everything after the first /
 # is the model:  main = "fireworks/accounts/fireworks/routers/glm-flash-latest"
-# Residuum pins each role to a warm Fireworks replica (x-session-affinity) so
+# Blaze pins each role to a warm Fireworks replica (x-session-affinity) so
 # its stable prompt prefix keeps hitting the prompt cache.
 #
 # Ollama supports keep_alive to control how long models stay loaded in memory:
@@ -36,7 +36,7 @@
 # slash. `input` says what a model can take in: a model whose list leaves out
 # "image" gets a short placeholder in place of each image, so a text-only
 # model never sees (or rejects) one. Unset, images are sent; if the provider
-# turns them down, Residuum leaves them out for the rest of the run and says so.
+# turns them down, Blaze leaves them out for the rest of the run and says so.
 # [providers.zai]
 # type = "openai"
 # url = "https://api.z.ai/api/paas/v4"

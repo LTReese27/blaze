@@ -282,7 +282,7 @@ describe("HubStore frames", () => {
     expect(notifications.history.map((n) => [n.kind, n.message, n.details])).toEqual([
       [
         "notice",
-        "Residuum couldn't move to the new address in its settings and is still reachable at the old one.",
+        "Blaze couldn't move to the new address in its settings and is still reachable at the old one.",
         hubWords,
       ],
     ]);
@@ -308,7 +308,7 @@ describe("HubStore frames", () => {
       ["notice", "Settings for all agents reloaded.", "hub configuration reloaded: timezone"],
       [
         "error",
-        "Residuum couldn't apply the new settings for all agents and is still using the old ones.",
+        "Blaze couldn't apply the new settings for all agents and is still using the old ones.",
         "hub config reload failed (keeping current hub config): bad toml",
       ],
     ]);

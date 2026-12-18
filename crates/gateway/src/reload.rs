@@ -647,7 +647,7 @@ async fn reload_web_search(rt: &mut AgentRuntime, new_cfg: &Config) {
         publish_notice(
             &rt.publisher,
             format!(
-                "web search backend reload failed to connect ({}); web search may be unavailable until this is fixed and residuum is reloaded again",
+                "web search backend reload failed to connect ({}); web search may be unavailable until this is fixed and blaze is reloaded again",
                 failed.join(", ")
             ),
         )

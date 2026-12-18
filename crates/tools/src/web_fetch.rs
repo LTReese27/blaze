@@ -24,7 +24,7 @@ impl WebFetchTool {
     pub(crate) fn new() -> Self {
         let http = reqwest::Client::builder()
             .timeout(std::time::Duration::from_secs(30))
-            .user_agent("Mozilla/5.0 (compatible; Residuum/1.0; +https://github.com/residuum)")
+            .user_agent("Mozilla/5.0 (compatible; Blaze/1.0; +https://github.com/blaze)")
             .redirect(reqwest::redirect::Policy::limited(5))
             .build()
             .unwrap_or_else(|e| {

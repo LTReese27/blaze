@@ -41,7 +41,7 @@ impl Tool for FileBugReportTool {
         ToolDefinition {
             name: self.name().to_string(),
             description: "File a structured bug report when you observe broken behavior in \
-                          residuum itself (a crash, a tool returning the wrong result, a model \
+                          blaze itself (a crash, a tool returning the wrong result, a model \
                           reply that violates a hard constraint, etc.). Use this for things \
                           that are clearly wrong, not for confusion or usability friction — \
                           use submit_feedback for those. Returns a public reference ID."

@@ -58,7 +58,7 @@
       server.headers = read.pairs;
       headersSkipped = read.skipped;
     }}
-    hint={"One per line, as Name=value. ${NAME} reads a variable from Residuum's environment, and ${agent-key:name} a key from Saved keys."}
+    hint={"One per line, as Name=value. ${NAME} reads a variable from Blaze's environment, and ${agent-key:name} a key from Saved keys."}
     error={errorFor("headers", skippedLinesProblem(headersSkipped))}
   />
 {:else}

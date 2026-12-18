@@ -74,9 +74,9 @@ impl Answer {
     fn page(&self, status: StatusCode, message: &str) -> Response<Body> {
         let mut response = browser_landing::fallback_page(
             status,
-            &Landing::new("Residuum instance address", message)
+            &Landing::new("Blaze instance address", message)
                 .with_detail(INSTANCE_HOST_PURPOSE)
-                .with_app_link(self.ui_origin.as_deref(), "Open Residuum"),
+                .with_app_link(self.ui_origin.as_deref(), "Open Blaze"),
         );
         response
             .headers_mut()
@@ -85,7 +85,7 @@ impl Answer {
     }
 }
 
-const INSTANCE_HOST_PURPOSE: &str = "This address is where other agents (over A2A) and Microsoft Teams reach this Residuum instance's agents. It isn't a page to open in a browser.";
+const INSTANCE_HOST_PURPOSE: &str = "This address is where other agents (over A2A) and Microsoft Teams reach this Blaze instance's agents. It isn't a page to open in a browser.";
 
 pub(crate) struct InstanceProxy {
     client: Option<reqwest::Client>,
@@ -183,7 +183,7 @@ impl InstanceProxy {
         let Some(port) = a2a_port else {
             return answer.say(
                 StatusCode::NOT_FOUND,
-                "The A2A endpoint isn't available on this Residuum instance right now: its A2A listener isn't running. Check Residuum's logs for why it couldn't start.",
+                "The A2A endpoint isn't available on this Blaze instance right now: its A2A listener isn't running. Check Blaze's logs for why it couldn't start.",
             );
         };
         self.forward(
@@ -204,7 +204,7 @@ impl InstanceProxy {
         if agent.contains('/') || residuum_config::paths::validate_agent_name(agent).is_err() {
             return answer.say(
                 StatusCode::NOT_FOUND,
-                "No agent with that name is available on this Residuum instance.",
+                "No agent with that name is available on this Blaze instance.",
             );
         }
         if req.method() != Method::POST {
@@ -246,7 +246,7 @@ impl InstanceProxy {
         let Some(client) = &self.client else {
             return answer.say(
                 StatusCode::SERVICE_UNAVAILABLE,
-                "Remote access can't reach this Residuum instance's services right now. Check Residuum's logs.",
+                "Remote access can't reach this Blaze instance's services right now. Check Blaze's logs.",
             );
         };
         let (parts, body) = req.into_parts();
@@ -273,14 +273,14 @@ impl InstanceProxy {
                 warn!(error = %e, url = %url, "couldn't reach a local listener for a remote request");
                 return answer.say(
                     StatusCode::BAD_GATEWAY,
-                    "Residuum couldn't reach that service on this machine. Try again in a moment.",
+                    "Blaze couldn't reach that service on this machine. Try again in a moment.",
                 );
             }
             Err(_) => {
                 warn!(url = %url, timeout_secs = RESPONSE_START_TIMEOUT.as_secs(), "a local listener didn't start answering a remote request in time");
                 return answer.say(
                     StatusCode::GATEWAY_TIMEOUT,
-                    "Residuum's service took too long to answer. Try again in a moment.",
+                    "Blaze's service took too long to answer. Try again in a moment.",
                 );
             }
         };
@@ -357,7 +357,7 @@ fn a2a_listener_path(agent: Option<&str>, path: &str) -> Result<String, &'static
         return Err("This A2A request didn't name an agent. Agents are reached at /a2a/{agent}.");
     };
     if residuum_config::paths::validate_agent_name(agent).is_err() {
-        return Err("No agent with that name is available on this Residuum instance.");
+        return Err("No agent with that name is available on this Blaze instance.");
     }
     if path_escapes_agent(path) {
         return Err("This A2A request's path isn't valid.");
@@ -449,8 +449,8 @@ mod tests {
         );
         assert!(page.contains("Microsoft Teams"), "{page}");
         assert!(
-            page.contains(r#"<a href="https://bear.agent-residuum.com">Open Residuum</a>"#),
-            "links to Residuum: {page}"
+            page.contains(r#"<a href="https://bear.agent-residuum.com">Open Blaze</a>"#),
+            "links to Blaze: {page}"
         );
 
         let (_, unlinked) = answer_to(tab("/"), None).await;

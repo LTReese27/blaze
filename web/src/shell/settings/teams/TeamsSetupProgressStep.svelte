@@ -17,7 +17,7 @@
   </div>
 
   {#if state.lostContact}
-    <Banner tone="warn" title="Lost contact with Residuum, retrying…">
+    <Banner tone="warn" title="Lost contact with Blaze, retrying…">
       Last update was {state.timeSinceLastUpdate}. Setup is continuing on the server.
     </Banner>
   {/if}
@@ -82,7 +82,7 @@
         </a>
 
         <p class="sign-in-note">
-          If your browser is on a different computer than Residuum, after signing in the page will
+          If your browser is on a different computer than Blaze, after signing in the page will
           fail to load — copy the address from the address bar and paste it below:
         </p>
 

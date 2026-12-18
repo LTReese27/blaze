@@ -10,9 +10,9 @@ use tokio::sync::RwLock;
 
 use residuum_core::util::fs::atomic_write;
 
-pub const CALLER_METADATA_KEY: &str = "residuum.caller";
-pub const ADDRESS_METADATA_KEY: &str = "residuum.address";
-pub const SYNTHETIC_METADATA_KEY: &str = "residuum.synthetic";
+pub const CALLER_METADATA_KEY: &str = "blaze.caller";
+pub const ADDRESS_METADATA_KEY: &str = "blaze.address";
+pub const SYNTHETIC_METADATA_KEY: &str = "blaze.synthetic";
 
 const TASK_RETENTION: chrono::Duration = chrono::Duration::days(30);
 

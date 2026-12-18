@@ -1,6 +1,6 @@
 # Discord
 
-The Discord interface lets the agent chat in Discord direct messages and in the channels of servers the bot has been added to. Residuum connects out to Discord's gateway with the bot token, so no public endpoint is needed.
+The Discord interface lets the agent chat in Discord direct messages and in the channels of servers the bot has been added to. Blaze connects out to Discord's gateway with the bot token, so no public endpoint is needed.
 
 ## Setup
 
@@ -14,7 +14,7 @@ Building the Discord client validates the bot token against Discord's API. A tra
 
 ## Who the agent answers
 
-The **owner** is whoever first sends the bot a direct message. Their Discord user ID and DM channel are saved in `discord_state.json` in the workspace, so ownership survives restarts. To hand the bot to someone else, stop Residuum, remove the `owner` entry from that file, and have the new owner DM the bot.
+The **owner** is whoever first sends the bot a direct message. Their Discord user ID and DM channel are saved in `discord_state.json` in the workspace, so ownership survives restarts. To hand the bot to someone else, stop Blaze, remove the `owner` entry from that file, and have the new owner DM the bot.
 
 `[discord] respond_to_others` controls everyone else:
 

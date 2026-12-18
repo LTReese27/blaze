@@ -15,7 +15,7 @@
   const zoneError = $derived(
     fieldError(scope, { kind: "config", field: "timezone" }) ??
       (zone !== "" && !isTimeZoneName(zone)
-        ? "That doesn't look like a timezone name, so Residuum may refuse it. Names look like Europe/Berlin."
+        ? "That doesn't look like a timezone name, so Blaze may refuse it. Names look like Europe/Berlin."
         : undefined),
   );
   const bindError = $derived(fieldError(scope, { kind: "config", field: "gateway_bind" }));
@@ -31,7 +31,7 @@
   {scope}
   {section}
   title="General"
-  lede="Your timezone, and where Residuum listens. Applies to every agent."
+  lede="Your timezone, and where Blaze listens. Applies to every agent."
 >
   <SettingsGroup>
     <SelectField
@@ -60,8 +60,8 @@
 
   <Disclosure summary="More options" bind:open={moreOpen}>
     <SettingsGroup
-      title="Where Residuum listens"
-      lede="Saving moves Residuum to the new address straight away, so after changing the port you need to reopen Residuum there."
+      title="Where Blaze listens"
+      lede="Saving moves Blaze to the new address straight away, so after changing the port you need to reopen Blaze there."
     >
       <TextField
         label="Bind address"
@@ -70,7 +70,7 @@
         autocomplete="off"
         spellcheck={false}
         code
-        hint="127.0.0.1 keeps Residuum on this machine. 0.0.0.0 lets other devices on your network reach it."
+        hint="127.0.0.1 keeps Blaze on this machine. 0.0.0.0 lets other devices on your network reach it."
         error={bindError}
       />
       <ConfigNumber

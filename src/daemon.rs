@@ -16,10 +16,10 @@ fn ensure_parent_dir(path: &Path) -> Result<(), FatalError> {
 }
 
 /// The lock file that guards `pid_path`: the same path with a `.lock`
-/// extension (`residuum.pid` → `residuum.lock`).
+/// extension (`blaze.pid` → `blaze.lock`).
 ///
 /// The lock lives in its own file because Windows locks are mandatory: a lock
-/// on the PID file itself would stop other processes (`residuum stop`) from
+/// on the PID file itself would stop other processes (`blaze stop`) from
 /// reading the PID.
 fn lock_path_for(pid_path: &Path) -> PathBuf {
     pid_path.with_extension("lock")
@@ -113,7 +113,7 @@ fn is_file_locked(path: &Path) -> Result<bool, FatalError> {
 
 pub fn write_crash_note(msg: &str) {
     let path = residuum_config::default_hub_dir().map_or_else(
-        |_| std::env::temp_dir().join("residuum-crash.log"),
+        |_| std::env::temp_dir().join("blaze-crash.log"),
         |hub_dir| residuum_config::HubPaths::new(hub_dir).crash_log(),
     );
     if let Some(parent) = path.parent() {
@@ -496,16 +496,16 @@ mod tests {
     #[test]
     fn pid_file_is_readable_while_the_lock_is_held() {
         let dir = tempfile::tempdir().unwrap();
-        let pid_path = dir.path().join("residuum.pid");
+        let pid_path = dir.path().join("blaze.pid");
         let _lock = acquire_pid_lock(&pid_path).unwrap();
         assert_eq!(read_pid_file(&pid_path).unwrap(), std::process::id());
-        assert!(dir.path().join("residuum.lock").exists());
+        assert!(dir.path().join("blaze.lock").exists());
     }
 
     #[test]
     fn pid_lock_released_lock_file_is_not_locked() {
         let dir = tempfile::tempdir().unwrap();
-        let pid_path = dir.path().join("residuum.pid");
+        let pid_path = dir.path().join("blaze.pid");
         drop(acquire_pid_lock(&pid_path).unwrap());
         assert!(!is_pid_locked(&pid_path).unwrap());
     }
@@ -513,7 +513,7 @@ mod tests {
     #[test]
     fn pid_lock_detects_a_daemon_that_locks_the_pid_file_itself() {
         let dir = tempfile::tempdir().unwrap();
-        let pid_path = dir.path().join("residuum.pid");
+        let pid_path = dir.path().join("blaze.pid");
         std::fs::write(&pid_path, "1234").unwrap();
         let file = std::fs::OpenOptions::new()
             .read(true)

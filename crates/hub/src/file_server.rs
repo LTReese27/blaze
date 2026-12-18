@@ -450,7 +450,7 @@ async fn read_workspace_file(
         tracing::warn!(root = %root.display(), "failed to canonicalize workspace root while serving a file link");
         return Err((
             StatusCode::INTERNAL_SERVER_ERROR,
-            "Couldn't read the workspace. Residuum's logs have the details.",
+            "Couldn't read the workspace. Blaze's logs have the details.",
         ));
     };
 

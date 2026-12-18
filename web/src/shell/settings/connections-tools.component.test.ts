@@ -259,7 +259,7 @@ describe("Connections", () => {
     ]);
   });
 
-  it("shows the messaging endpoint while Residuum Cloud is connected", async () => {
+  it("shows the messaging endpoint while Blaze Cloud is connected", async () => {
     cloud = {
       status: "connected",
       user_id: "bear",
@@ -278,7 +278,7 @@ describe("Connections", () => {
     expect(teams.getByRole("button", { name: "Copy messaging endpoint" })).toBeTruthy();
   });
 
-  it("says Teams messages can't arrive through Residuum Cloud while it is disconnected", async () => {
+  it("says Teams messages can't arrive through Blaze Cloud while it is disconnected", async () => {
     cloud = {
       status: "disconnected",
       user_id: null,

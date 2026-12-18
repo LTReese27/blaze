@@ -1,6 +1,6 @@
 # Telegram
 
-The Telegram interface lets the agent chat in Telegram private chats and in groups the bot has been added to. Residuum long-polls the Bot API with the bot token, so no public endpoint is needed.
+The Telegram interface lets the agent chat in Telegram private chats and in groups the bot has been added to. Blaze long-polls the Bot API with the bot token, so no public endpoint is needed.
 
 ## Startup and recovery
 
@@ -8,7 +8,7 @@ Verifying the bot token (`getMe`) at startup talks to the Bot API. A transient f
 
 ## Who the agent answers
 
-The **owner** is whoever first sends the bot a private message. Their Telegram user ID and chat are saved in `telegram_state.json` in the workspace, so ownership survives restarts. To hand the bot to someone else, stop Residuum, remove the `owner` entry from that file, and have the new owner message the bot.
+The **owner** is whoever first sends the bot a private message. Their Telegram user ID and chat are saved in `telegram_state.json` in the workspace, so ownership survives restarts. To hand the bot to someone else, stop Blaze, remove the `owner` entry from that file, and have the new owner message the bot.
 
 `[telegram] respond_to_others` controls everyone else:
 
@@ -35,7 +35,7 @@ In a group or supergroup the agent acts only on messages addressed to the bot:
 - a reply to one of the bot's messages;
 - a command, unless it names a different bot (`/status@otherbot`).
 
-With Telegram's default privacy mode these are also the only group messages the bot receives, so everything else in the group stays invisible to Residuum. **To have the bot see and buffer unaddressed group messages, turn off privacy mode for the bot in [@BotFather](https://t.me/BotFather)** (`/mybots` → your bot → *Bot Settings* → *Group Privacy* → *Turn off*), or make the bot a group admin, which grants it the same visibility. This is a platform restriction, not something Residuum can work around from its side.
+With Telegram's default privacy mode these are also the only group messages the bot receives, so everything else in the group stays invisible to Blaze. **To have the bot see and buffer unaddressed group messages, turn off privacy mode for the bot in [@BotFather](https://t.me/BotFather)** (`/mybots` → your bot → *Bot Settings* → *Group Privacy* → *Turn off*), or make the bot a group admin, which grants it the same visibility. This is a platform restriction, not something Blaze can work around from its side.
 
 Once the bot receives them, unaddressed group messages are held in memory — never written to disk, and lost on restart — up to `[telegram] context_messages` per group (default 20; `0` disables), across at most 256 groups at once; past that, the group that went longest without new chatter is dropped. When the bot is next addressed there, the held messages are handed to the agent as a single background message placed just before the addressed one:
 

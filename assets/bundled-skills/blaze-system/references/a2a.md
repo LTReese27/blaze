@@ -1,6 +1,6 @@
 # A2A (Agent2Agent)
 
-A2A is how other agents — including the user's own other Residuum instances — can reach you over a standard protocol (JSON-RPC/REST, spec v1.0.1). Residuum runs one dedicated listener for the whole hub, separate from the web UI's gateway port; you are served at `/agents/<your name>/` on it, with your own card and your own visibility. With Residuum Cloud connected you also have your own address, `https://{slug}.{user}.agent-residuum.com/a2a/<your name>`; otherwise you are reachable locally and through the user's own tunnel. Your teammates in the same hub don't use A2A; message them directly. Each caller's task runs as its own conversation session, addressed by `{caller}/{context_id}` — the same session lifecycle any other conversation interface uses.
+A2A is how other agents — including the user's own other Blaze instances — can reach you over a standard protocol (JSON-RPC/REST, spec v1.0.1). Blaze runs one dedicated listener for the whole hub, separate from the web UI's gateway port; you are served at `/agents/<your name>/` on it, with your own card and your own visibility. With Blaze Cloud connected you also have your own address, `https://{slug}.{user}.agent-residuum.com/a2a/<your name>`; otherwise you are reachable locally and through the user's own tunnel. Your teammates in the same hub don't use A2A; message them directly. Each caller's task runs as its own conversation session, addressed by `{caller}/{context_id}` — the same session lifecycle any other conversation interface uses.
 
 ## What you control
 
@@ -10,12 +10,12 @@ Keep `name` and `description` non-empty and every skill `id` unique — an inval
 
 **`a2a_task_update`** is the tool a session started from the `a2a` endpoint uses to report its task's outcome: `{state: "completed" | "input_required" | "failed", message, artifacts?}`. Call it when you're done, when you need more from the caller before continuing, or when you can't finish — `message` is the only thing the caller ever sees, so put your real answer there, not just a summary of what you did. A session that never calls it still resolves once its run ends (completed with its last reply, cancelled, or failed), but calling it explicitly is how you ask the caller a question (`input_required`) or attach artifacts.
 
-If Residuum restarts while an A2A task is unfinished, the task's session receives a message saying so and repeating the caller's requests on that task. Finish that task (not any other) and report it with `a2a_task_update`.
+If Blaze restarts while an A2A task is unfinished, the task's session receives a message saying so and repeating the caller's requests on that task. Finish that task (not any other) and report it with `a2a_task_update`.
 
 ## What you don't control
 
-- **Caller keys** (the credentials other agents present) are managed by the user with `residuum a2a keys create|list|revoke` or the install-wide Agent-to-agent section of Settings. You have no tool for minting, listing, or revoking them.
-- **Visibility** (`public` vs `private` in your `config/config.toml`'s `[a2a]`) is config, set by the user. The listener's port and public URL live in the hub's config (`~/.residuum/hub/config.toml`). Your card advertises `{public_url}/agents/<your name>` when a public URL is set, otherwise your relay address while the tunnel is connected, otherwise the local address. The relay lists you only while you are running.
+- **Caller keys** (the credentials other agents present) are managed by the user with `blaze a2a keys create|list|revoke` or the install-wide Agent-to-agent section of Settings. You have no tool for minting, listing, or revoking them.
+- **Visibility** (`public` vs `private` in your `config/config.toml`'s `[a2a]`) is config, set by the user. The listener's port and public URL live in the hub's config (`~/.blaze/hub/config.toml`). Your card advertises `{public_url}/agents/<your name>` when a public URL is set, otherwise your relay address while the tunnel is connected, otherwise the local address. The relay lists you only while you are running.
 - **Who a task belongs to.** Every task is scoped to the caller that created it — you never see or act on another caller's task, even if you can see its address.
 
 ## Reaching other agents
@@ -33,8 +33,8 @@ Editing `config/a2a.json` via `write_file`/`edit_file`, the Files editor, `POST 
 
 ## Teammates versus siblings
 
-Agents in your own hub are teammates, addressed `agent:<name>` and reached directly through the hub, not over A2A. Your other Residuum installs are siblings, addressed `a2a:<slug>`. The two prefixes never overlap, and a teammate is never listed as a sibling.
+Agents in your own hub are teammates, addressed `agent:<name>` and reached directly through the hub, not over A2A. Your other Blaze installs are siblings, addressed `a2a:<slug>`. The two prefixes never overlap, and a teammate is never listed as a sibling.
 
 ## Your other instances (siblings)
 
-If the user runs more than one Residuum install, they find and trust each other once they have joined one another — no `config/a2a.json` entry or caller key needed. Every agent on another install is listed by `<instance>/<agent>` (for example `laptop/scout`); `list_agents` marks it with `(your instance)`, and a message from it reads as coming from that instance by name, described as your own other instance rather than an external caller. Talk to it the same way as any other remote agent, with `a2a:<instance>/<agent>`. Your teammates in the same hub are never listed this way.
+If the user runs more than one Blaze install, they find and trust each other once they have joined one another — no `config/a2a.json` entry or caller key needed. Every agent on another install is listed by `<instance>/<agent>` (for example `laptop/scout`); `list_agents` marks it with `(your instance)`, and a message from it reads as coming from that instance by name, described as your own other instance rather than an external caller. Talk to it the same way as any other remote agent, with `a2a:<instance>/<agent>`. Your teammates in the same hub are never listed this way.

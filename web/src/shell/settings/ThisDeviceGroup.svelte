@@ -19,17 +19,17 @@
     [
       "reply_while_away",
       "Replies while you're away",
-      "An agent answers you while no Residuum window is open.",
+      "An agent answers you while no Blaze window is open.",
     ],
   ];
 
   const UNAVAILABLE: Partial<Record<PushAvailability, string>> = {
     insecure:
-      "Browsers allow notifications only over a secure connection. Open Residuum through Residuum Cloud, over HTTPS, or at localhost on the computer it runs on, to get them here.",
+      "Browsers allow notifications only over a secure connection. Open Blaze through Blaze Cloud, over HTTPS, or at localhost on the computer it runs on, to get them here.",
     unsupported:
-      "This browser can't show notifications from Residuum. A current Chrome, Edge, Firefox or Safari can.",
+      "This browser can't show notifications from Blaze. A current Chrome, Edge, Firefox or Safari can.",
     "no-worker":
-      "Residuum's background worker isn't running on this page, so it can't get notifications. Reload the page to start it.",
+      "Blaze's background worker isn't running on this page, so it can't get notifications. Reload the page to start it.",
   };
 
   const unavailable = $derived(UNAVAILABLE[push.availability]);
@@ -111,7 +111,7 @@
   {#if unavailable !== undefined}
     <p class="push-note">{unavailable}</p>
   {:else if push.availability === "install-first"}
-    <Banner title="Add Residuum to your Home Screen first.">
+    <Banner title="Add Blaze to your Home Screen first.">
       On iPhone and iPad, notifications work only in the app on your Home Screen. Add it, open it
       from there, and turn notifications on.
       {#snippet actions()}
@@ -152,7 +152,7 @@
   {:else}
     {#if blocked || push.permission === "default"}
       <Banner tone="warn">
-        Your browser isn't letting Residuum show notifications here, so none will appear. Allow them
+        Your browser isn't letting Blaze show notifications here, so none will appear. Allow them
         in the browser's site settings, or turn them off here.
       </Banner>
     {/if}

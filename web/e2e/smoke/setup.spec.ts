@@ -2,7 +2,7 @@ import type { Locator, Page } from "@playwright/test";
 import { expect, test } from "../support/fixtures";
 import { expectSetupOpen } from "../support/lazy";
 
-const DRAFT_KEY = "residuum-setup-draft";
+const DRAFT_KEY = "blaze-setup-draft";
 
 /** The step's heading, which takes focus each time a step opens. */
 function stepHeading(page: Page, name: string): Locator {
@@ -117,7 +117,7 @@ test("a reload mid-way restores the draft, without its keys", async ({ page }) =
   await expect(page.getByText(/Keys and tokens aren't kept in the draft/)).toBeHidden();
 
   await page.getByRole("button", { name: "Back" }).click();
-  await expect(stepHeading(page, "Welcome to Residuum")).toBeFocused();
+  await expect(stepHeading(page, "Welcome to Blaze")).toBeFocused();
   await expect(page.getByLabel("Your name")).toHaveValue("Ada");
   await expect(page.getByLabel("Agent name")).toHaveValue("night-owl");
 });

@@ -23,5 +23,5 @@ export async function expectFileRendered(page: Page, heading: string): Promise<L
 }
 
 export async function expectSetupOpen(page: Page): Promise<Locator> {
-  return mounted(page.getByRole("heading", { name: "Welcome to Residuum", level: 1 }));
+  return mounted(page.getByRole("heading", { name: "Welcome to Blaze", level: 1 }));
 }

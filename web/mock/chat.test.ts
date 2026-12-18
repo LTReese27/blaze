@@ -262,7 +262,7 @@ describe("chat turns", () => {
     const reads = frames.filter((f) => f.type === "tool_call" && f.name === "read_file");
     expect(reads.map((f) => f.type === "tool_call" && f.arguments)).toEqual([
       { path: "team/wiki/index.md" },
-      { path: "team/wiki/projects/residuum.md" },
+      { path: "team/wiki/projects/blaze.md" },
     ]);
   });
 

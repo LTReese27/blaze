@@ -88,7 +88,7 @@ async fn call_tool_on_live_server() {
     );
 
     let result = registry
-        .call_tool("echo", serde_json::json!({"message": "hello residuum"}))
+        .call_tool("echo", serde_json::json!({"message": "hello blaze"}))
         .await;
     assert!(result.is_ok(), "echo tool call should succeed: {result:?}");
     let tool_result = result.unwrap();

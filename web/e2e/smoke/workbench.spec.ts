@@ -155,9 +155,9 @@ test("over HTTPS with no relay origin, a banner says why pages can't open", asyn
   page,
   request,
 }) => {
-  // The app served from an HTTPS origin, the way a reverse proxy or Residuum
+  // The app served from an HTTPS origin, the way a reverse proxy or Blaze
   // Cloud serves it, with every request answered by the mock.
-  const secure = "https://residuum.test";
+  const secure = "https://blaze.test";
   await page.route(`${secure}/**`, async (route) => {
     const sent = route.request();
     const url = new URL(sent.url());

@@ -316,7 +316,7 @@ mod tests {
         ModelCatalog::new(
             Some(&map),
             &empty_secrets(),
-            Path::new("/tmp/residuum-test-agent"),
+            Path::new("/tmp/blaze-test-agent"),
         )
     }
 
@@ -333,7 +333,7 @@ mod tests {
         assert!(
             spec.session_affinity
                 .as_deref()
-                .is_some_and(|key| key.starts_with("residuum-bg_explicit-")),
+                .is_some_and(|key| key.starts_with("blaze-bg_explicit-")),
             "{:?}",
             spec.session_affinity
         );
@@ -395,7 +395,7 @@ mod tests {
         let old_map = HashMap::from([("openrouter".to_string(), old_entry)]);
         let new_map = HashMap::from([("openrouter".to_string(), new_entry)]);
         let secrets = empty_secrets();
-        let ws = Path::new("/tmp/residuum-test-agent");
+        let ws = Path::new("/tmp/blaze-test-agent");
         let old_cat = ModelCatalog::new(Some(&old_map), &secrets, ws);
         let new_cat = ModelCatalog::new(Some(&new_map), &secrets, ws);
 

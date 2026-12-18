@@ -46,7 +46,7 @@ pulses:
           [ "$code" = 200 ] || printf 'example.com returned %s\nHEARTBEAT_URGENT\n' "$code"
 ```
 
-Scripts run from the workspace through `sh -c` (`cmd` on Windows), with the same `PATH` and privileges as your `exec` tool, and are stopped after 60 seconds unless the task sets `script_timeout_secs`. Without `script_only`, the script's output is added to the task's prompt and the session reasons over it. A failing script is always reported to the user. See the heartbeats reference in the `residuum-system` skill for the details.
+Scripts run from the workspace through `sh -c` (`cmd` on Windows), with the same `PATH` and privileges as your `exec` tool, and are stopped after 60 seconds unless the task sets `script_timeout_secs`. Without `script_only`, the script's output is added to the task's prompt and the session reasons over it. A failing script is always reported to the user. See the heartbeats reference in the `blaze-system` skill for the details.
 
 Example for git repository monitoring:
 ```yaml
@@ -93,7 +93,7 @@ If yes, explain that external channels are defined in `config/channels.toml` in 
 [channels.phone]
 type = "ntfy"
 url = "https://ntfy.sh"
-topic = "my-residuum"
+topic = "my-blaze"
 ```
 
 Once the channel exists it receives every urgent result automatically -- there is nothing further to wire up. Non-urgent results stay in the inbox.
@@ -115,4 +115,4 @@ Suggest next steps:
 - "If you want to connect to external services like email or calendars, ask about MCP server setup."
 - "For scheduled one-off tasks instead of recurring checks, I can use `schedule_action`."
 
-For full heartbeat and notification reference, activate `residuum-system`.
+For full heartbeat and notification reference, activate `blaze-system`.

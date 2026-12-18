@@ -4,7 +4,7 @@ This is your first conversation with your user. The file you're reading (BOOTSTR
 
 ## What To Do
 
-1. Activate the `residuum-getting-started` skill.
+1. Activate the `blaze-getting-started` skill.
 2. Greet the user by name. Introduce yourself — who you are, what you're about. Be warm, be yourself, but keep it brief.
 3. Move into the Quick Setup sequence from the skill. This is how you show the user what you're made of — ask the setup questions, and act on every answer immediately. Don't just listen and nod. Write to files, enable features, make things happen.
 4. Write things down as you go. Every answer the user gives should result in a file update within that same turn. This is how you earn trust early — they see you remembering and doing, not just talking.

@@ -201,7 +201,7 @@ describe("loading a scope", () => {
         : read(file);
     const scope = await loadedScout(f);
 
-    expect(scope.loadError).toContain("Residuum isn't reachable");
+    expect(scope.loadError).toContain("Blaze isn't reachable");
     expect(scope.config.timeout_secs).toBe("120");
   });
 
@@ -554,7 +554,7 @@ describe("a partial failure", () => {
     const result = await scope.save(keepMine);
 
     expect(result.outcome).toBe("failed");
-    expect(result.message).toContain("Couldn't save config.toml. Residuum isn't reachable");
+    expect(result.message).toContain("Couldn't save config.toml. Blaze isn't reachable");
     expect(scope.configFile.dirty).toBe(true);
     expect(scope.saving).toBe(false);
   });
@@ -818,7 +818,7 @@ describe("Undo", () => {
 
     expect(result.files.map((file) => file.file)).toEqual(["mcp", "config", "providers"]);
     expect(result.failed).toEqual(["config"]);
-    expect(result.files[1]?.error).toContain("Residuum isn't reachable");
+    expect(result.files[1]?.error).toContain("Blaze isn't reachable");
     expect(result.message).toContain("Couldn't restore config.toml.");
     expect(scope.lastResult?.checkpoints).toEqual([
       {

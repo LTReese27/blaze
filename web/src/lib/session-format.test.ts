@@ -88,7 +88,7 @@ describe("a run's words", () => {
     expect(runStatus(failed, NOW)).toEqual({ tone: "failed", text: "Failed" });
     expect(finishedOutcome(failed)).toBe("Failed: the site timed out");
     expect(finishedOutcome({ ...done, outcome: "cancelled" })).toBe("Stopped after 12m");
-    expect(finishedOutcome({ ...done, interrupted: true })).toBe("Cut short when Residuum stopped");
+    expect(finishedOutcome({ ...done, interrupted: true })).toBe("Cut short when Blaze stopped");
   });
 
   it("says where a task sent to another agent stands", () => {

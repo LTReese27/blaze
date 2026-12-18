@@ -75,9 +75,9 @@ mod tests {
 
     #[test]
     fn excludes_lock_and_pid_files() {
-        assert!(is_excluded("residuum.lock"));
+        assert!(is_excluded("blaze.lock"));
         assert!(is_excluded("some/dir/session.lock"));
-        assert!(is_excluded("residuum.pid"));
+        assert!(is_excluded("blaze.pid"));
     }
 
     #[test]

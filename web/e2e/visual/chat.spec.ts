@@ -30,7 +30,7 @@ test.describe("chat", { tag: "@visual" }, () => {
     await expect(feed.getByText(GREETING)).toBeInViewport();
     const activity = page.getByRole("button", { name: "Ran 1 command" });
     await activity.click();
-    const step = feed.getByRole("button", { name: "Ran residuum memory stats" });
+    const step = feed.getByRole("button", { name: "Ran blaze memory stats" });
     await step.click();
     const details = page.locator(`#${(await step.getAttribute("aria-controls")) ?? ""}`);
     await expect(details).toContainText("Last observer run: 3 minutes ago");
@@ -54,7 +54,7 @@ test.describe("chat", { tag: "@visual" }, () => {
     await mock.advance(1_000);
     await expect(feed.getByRole("button", { name: "Read team/wiki/index.md" })).toBeVisible();
     await expect(
-      feed.getByRole("button", { name: "Reading team/wiki/projects/residuum.md, running" }),
+      feed.getByRole("button", { name: "Reading team/wiki/projects/blaze.md, running" }),
     ).toBeVisible();
     await expect(page.getByRole("main").locator("[data-working]").first()).toBeAttached();
     const head = page.locator("[data-turn-head]");

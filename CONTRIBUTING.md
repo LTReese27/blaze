@@ -1,4 +1,4 @@
-# Contributing to Residuum
+# Contributing to Blaze
 
 Thanks for your interest in contributing. This document covers the workflow and standards for getting changes merged.
 
@@ -43,7 +43,7 @@ When `target-pool` is on `PATH`, Rust builds lease a warm target dir from a pool
 - The queue merges your PR onto the tip of `main` together with any PRs ahead of it, runs the lean blocking gate on that batch, and merges the batch only when it passes.
 - On the PR itself, `ci.yml` runs only `Changes` and passes `CI gate` immediately so the PR can enter the merge queue.
 - Put `closes #N` in the PR body. The queue writes the merge commit message, and a keyword in a comment closes nothing.
-- Check status with `gh pr view <n> --json state,autoMergeRequest,statusCheckRollup`, or see the queue at https://github.com/Grizzly-Endeavors/residuum/queue/main.
+- Check status with `gh pr view <n> --json state,autoMergeRequest,statusCheckRollup`, or see the queue at https://github.com/LTReese27/blaze/queue/main.
 - A PR ejected from the queue (failed batch, conflict, or a four-hour timeout) stays out until re-enqueued. Inspect the failed run with `gh run view <id> --log-failed`, push the fix, and enqueue again.
 - CI runs on self-hosted runners, so a fork's PR runs no checks until a maintainer enqueues it. Maintainers: read the whole diff, including `.github/`, before enqueueing a fork's PR.
 - Admins can merge past the queue with `gh pr merge <n> --merge --admin`, for emergencies such as broken CI.
@@ -132,14 +132,14 @@ The lint table is `[workspace.lints]` in the root `Cargo.toml`; every crate inhe
 - `unsafe_code` (`deny`, not `forbid`, so a genuine FFI boundary can carry a scoped `#[expect]`)
 - `unwrap_used`, `expect_used`, `panic`, `todo`, `unimplemented`, `dbg_macro`, `exit`
 - `indexing_slicing`, `string_slice`
-- `print_stderr` (residuum is a daemon; diagnostics go through `tracing`)
+- `print_stderr` (blaze is a daemon; diagnostics go through `tracing`)
 - `allow_attributes`: use `#[expect(lint, reason = "...")]`, never `#[allow]`
 
 Documentation and pure-style restriction lints (`missing_errors_doc`, `missing_panics_doc`, `tests_outside_test_module`, `must_use_candidate`, `missing_assert_message`, `too_many_lines`, and similar style-only lints) are not denied. Lint levels are not relaxed without the maintainer's approval.
 
 ## Workspace layout
 
-One Cargo workspace. The root `Cargo.toml` is the workspace manifest and the `residuum` package: the library, the binary, `build.rs`, the embedded `web/dist` and the integration tests. The lower layers are member crates in `crates/<dir>/`, named `residuum-<dir>`. Every crate — root and members alike — names member crates directly (`residuum_memory::…`, `residuum_config::Config`). `cargo build`, `cargo test` and `cargo clippy` from the root cover every package; `-p residuum-<dir>` narrows to one.
+One Cargo workspace. The root `Cargo.toml` is the workspace manifest and the `blaze` package: the library, the binary, `build.rs`, the embedded `web/dist` and the integration tests. The lower layers are member crates in `crates/<dir>/`, named `residuum-<dir>` (kept from upstream so merges stay clean). Every crate — root and members alike — names member crates directly (`residuum_memory::…`, `residuum_config::Config`). `cargo build`, `cargo test` and `cargo clippy` from the root cover every package; `-p residuum-<dir>` narrows to one.
 
 ### The crates
 
@@ -166,7 +166,7 @@ One Cargo workspace. The root `Cargo.toml` is the workspace manifest and the `re
 | `residuum-interfaces` | the Discord, Telegram and Teams adapters, webhooks, Teams app setup | background, net, … |
 | `residuum-hub` | the agent host, the hub's HTTP app and web routes, `launch`, `update`, `features`, `config_watcher` | interfaces, a2a, protocol, … |
 | `residuum-gateway` | a running agent's event loop, startup, reload, routes and WebSocket; `GatewayLauncher` | every other member |
-| `residuum` (root) | the binary, `commands`, `daemon`, `wiring`, `logging`, `setup_wizard`, `BUILD_INFO`, the source and manifest scans | every member |
+| `blaze` (root) | the binary, `commands`, `daemon`, `wiring`, `logging`, `setup_wizard`, `BUILD_INFO`, the source and manifest scans | every member |
 
 Each crate's `Cargo.toml` is the full, exact list of what it depends on.
 
@@ -177,7 +177,7 @@ Each crate's `Cargo.toml` is the full, exact list of what it depends on.
 - **`test-support` is enabled only from `[dev-dependencies]`**, never from `[dependencies]`, a target table or a `[features]` entry, so no test helper reaches the release binary. (A crate's own `test-support` may turn on a dependency's, as inference's turns on `residuum-core/test-support`.) A package that depends on a crate with `test-support` turns it on in its `[dev-dependencies]`.
 - **`test-support` code compiles two ways**: with the feature in other crates' tests, and with `cfg(test)` in its own. An external crate it needs is declared both as an optional dependency the feature enables and in `[dev-dependencies]` (see config's `tempfile`).
 - **Every external dependency is declared once**, in `[workspace.dependencies]`, and named `{ workspace = true }` in each package, adding features where needed. Members are declared with a path and a version (`deny.toml` rejects a path without one). Target-specific dependencies go in each crate's target table.
-- **Every member** inherits `version`, `edition`, `license` and `publish`, sets `[lints] workspace = true`, is named `residuum-<dir>` with a lowercase-and-hyphens `<dir>`, and sets no `[lib] name` (the default log filter `residuum=debug` matches library names starting with `residuum_`).
+- **Every member** inherits `version`, `edition`, `license` and `publish`, sets `[lints] workspace = true`, is named `residuum-<dir>` with a lowercase-and-hyphens `<dir>`, and sets no `[lib] name` (the default log filter `blaze=debug,residuum_=debug,warn` covers the root crate and library names starting with `residuum_`).
 - **A test binary that builds an HTTP client installs the TLS provider** by invoking `residuum_core::install_test_crypto!()` under `#[cfg(test)]`; otherwise reqwest panics with "No provider set".
 - **Dependencies are used or removed.** `cargo shear` fails on unused entries and unlinked source files. A use it can't see goes in `[package.metadata.cargo-shear] ignored` with a comment saying why.
 

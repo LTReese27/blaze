@@ -24,7 +24,7 @@ use residuum_core::util::FatalError;
 pub const DEFAULT_LOG_CAPACITY: usize = 1000;
 
 /// Documentation URL for the manual Teams setup walkthrough.
-pub const MANUAL_GUIDE_URL: &str = "https://residuum.dev/docs/guides/teams-setup";
+pub const MANUAL_GUIDE_URL: &str = "https://blaze.dev/docs/guides/teams-setup";
 
 pub const MIN_NODE_VERSION: &str = "12.0.0";
 

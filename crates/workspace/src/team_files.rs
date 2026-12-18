@@ -373,7 +373,7 @@ impl TeamFiles {
             Some(writer) if *writer == self.writer => "another session of yours".to_string(),
             Some(TeamWriter::Agent(name)) => format!("teammate {name}"),
             Some(TeamWriter::User) => "the user".to_string(),
-            None => "an unknown writer (a change made outside Residuum)".to_string(),
+            None => "an unknown writer (a change made outside Blaze)".to_string(),
         };
         let next = if conflict.missing {
             "It no longer exists. Read it again with read_file to confirm, then write_file can \

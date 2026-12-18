@@ -58,7 +58,7 @@ export class PairingFlow {
         return;
       }
     } catch (err) {
-      this.problem = userErrorMessage(err, { action: "Couldn't reach Residuum." });
+      this.problem = userErrorMessage(err, { action: "Couldn't reach Blaze." });
     }
     this.phase = this.token === null ? "choose" : "link";
   }

@@ -208,7 +208,7 @@
 
   <ChannelGroup
     title="Microsoft Teams"
-    lede="{agent} can chat in direct messages, group chats and channels. Residuum Cloud gives the bot its messaging endpoint. A tunnel to the listener port works too."
+    lede="{agent} can chat in direct messages, group chats and channels. Blaze Cloud gives the bot its messaging endpoint. A tunnel to the listener port works too."
     state={stateOf(teamsOn, teamsFilled === 3)}
     ondisconnect={teamsOn && teamsFilled > 0 ? disconnectTeams : undefined}
     guide={{
@@ -284,13 +284,13 @@
       </div>
     {:else if teamsOn && cloud.status?.status === "connected"}
       <Banner tone="warn">
-        This Residuum Cloud connection doesn't publish a Teams address yet. Update the relay, or
+        This Blaze Cloud connection doesn't publish a Teams address yet. Update the relay, or
         point your own tunnel at the listener port.
       </Banner>
     {:else if teamsOn && cloud.status !== null}
       <Banner>
-        Connect Residuum Cloud to get a messaging endpoint, or point your own tunnel at the listener
-        port. Teams messages through Residuum Cloud can't arrive until it is connected.
+        Connect Blaze Cloud to get a messaging endpoint, or point your own tunnel at the listener
+        port. Teams messages through Blaze Cloud can't arrive until it is connected.
       </Banner>
     {/if}
     {@render chatOptions(
@@ -302,7 +302,7 @@
       {scope}
       field="teams_port"
       label="Listener port"
-      hint="Only for your own tunnel. Residuum Cloud doesn't use this port."
+      hint="Only for your own tunnel. Blaze Cloud doesn't use this port."
       placeholder="7701"
     />
   </ChannelGroup>

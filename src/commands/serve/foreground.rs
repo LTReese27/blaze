@@ -15,10 +15,10 @@ pub(crate) async fn run_serve_foreground(args: &ServeArgs) -> Result<(), FatalEr
     let hub_dir = residuum_config::paths::hub_dir(&residuum_root);
     let pid_path = residuum_config::HubPaths::new(&hub_dir).pid_file();
 
-    let pid_lock = residuum::daemon::acquire_pid_lock(&pid_path)?;
+    let pid_lock = blaze::daemon::acquire_pid_lock(&pid_path)?;
 
-    residuum::daemon::remove_ready_file(&hub_dir);
-    residuum::daemon::clear_startup_error(&hub_dir);
+    blaze::daemon::remove_ready_file(&hub_dir);
+    blaze::daemon::clear_startup_error(&hub_dir);
 
     let result = run_serve_foreground_inner(args).await;
     if let Ok(ForegroundExit::Restart) = result {
@@ -26,26 +26,26 @@ pub(crate) async fn run_serve_foreground(args: &ServeArgs) -> Result<(), FatalEr
     }
 
     if let Err(ref e) = result {
-        residuum::daemon::write_startup_error(&hub_dir, &e.to_string());
+        blaze::daemon::write_startup_error(&hub_dir, &e.to_string());
     }
 
     // Clean up PID file and readiness marker on exit. On crash/SIGKILL the
     // lock is released by the OS, and the next startup detects the stale
     // file.
     remove_pid_file(&pid_path);
-    residuum::daemon::remove_ready_file(&hub_dir);
+    blaze::daemon::remove_ready_file(&hub_dir);
     result.map(|_| ())
 }
 
 fn remove_pid_file(pid_path: &std::path::Path) {
-    if let Err(e) = residuum::daemon::remove_pid_file(pid_path) {
+    if let Err(e) = blaze::daemon::remove_pid_file(pid_path) {
         tracing::warn!(error = %e, "failed to remove pid file on exit");
     }
 }
 
 #[tracing::instrument(skip_all)]
 async fn run_setup_mode() -> Result<ForegroundExit, FatalError> {
-    let tmp_root = std::env::temp_dir().join("residuum-setup");
+    let tmp_root = std::env::temp_dir().join("blaze-setup");
     if tmp_root.exists() {
         std::fs::remove_dir_all(&tmp_root).map_err(|e| {
             FatalError::Config(format!(
@@ -60,11 +60,11 @@ async fn run_setup_mode() -> Result<ForegroundExit, FatalError> {
         "setup mode: config will be written under {}",
         tmp_root.display()
     );
-    match residuum::wiring::run_hub(&tmp_root).await? {
+    match blaze::wiring::run_hub(&tmp_root).await? {
         residuum_hub::HubExit::Shutdown => {}
         residuum_hub::HubExit::Restart => {
             tracing::warn!(
-                "restart requested in setup mode; exiting instead. Start residuum normally to run the updated binary"
+                "restart requested in setup mode; exiting instead. Start blaze normally to run the updated binary"
             );
         }
     }
@@ -87,7 +87,7 @@ async fn run_serve_foreground_inner(args: &ServeArgs) -> Result<ForegroundExit, 
 
     ensure_hub_config_loads_or_has_fallback(&residuum_root, &hub_dir)?;
 
-    match residuum::wiring::run_hub(&residuum_root).await? {
+    match blaze::wiring::run_hub(&residuum_root).await? {
         residuum_hub::HubExit::Restart => Ok(ForegroundExit::Restart),
         residuum_hub::HubExit::Shutdown => Ok(ForegroundExit::Done),
     }
@@ -112,7 +112,7 @@ fn relaunch_command() -> Result<std::process::Command, FatalError> {
 }
 
 fn relaunch(
-    pid_lock: residuum::daemon::PidFileLock,
+    pid_lock: blaze::daemon::PidFileLock,
     pid_path: &std::path::Path,
 ) -> Result<(), FatalError> {
     let config_dir = pid_path.parent().map_or_else(
@@ -120,7 +120,7 @@ fn relaunch(
         std::path::Path::to_path_buf,
     );
 
-    residuum::daemon::remove_ready_file(&config_dir);
+    blaze::daemon::remove_ready_file(&config_dir);
 
     if let Some(pending) = residuum_hub::update::take_pending_rollback(&config_dir) {
         return relaunch_with_watchdog(pid_lock, pid_path, &config_dir, &pending);
@@ -139,7 +139,7 @@ fn relaunch(
 /// cgroup.
 #[cfg(unix)]
 fn relaunch_with_watchdog(
-    pid_lock: residuum::daemon::PidFileLock,
+    pid_lock: blaze::daemon::PidFileLock,
     pid_path: &std::path::Path,
     config_dir: &std::path::Path,
     pending: &residuum_hub::update::PendingRollback,
@@ -155,7 +155,7 @@ fn relaunch_with_watchdog(
     remove_pid_file(pid_path);
     drop(pid_lock);
 
-    let err = residuum::daemon::exec_gateway_process(
+    let err = blaze::daemon::exec_gateway_process(
         &pending.previous_binary(),
         &watchdog_args,
         config_dir,
@@ -167,7 +167,7 @@ fn relaunch_with_watchdog(
 
 #[cfg(windows)]
 fn relaunch_with_watchdog(
-    pid_lock: residuum::daemon::PidFileLock,
+    pid_lock: blaze::daemon::PidFileLock,
     pid_path: &std::path::Path,
     config_dir: &std::path::Path,
     pending: &residuum_hub::update::PendingRollback,
@@ -176,7 +176,7 @@ fn relaunch_with_watchdog(
     drop(pid_lock);
 
     let watchdog_args = watchdog_args(pending, std::env::args().skip(1));
-    let child = residuum::daemon::spawn_gateway_process(
+    let child = blaze::daemon::spawn_gateway_process(
         &pending.previous_binary(),
         &watchdog_args,
         config_dir,
@@ -214,7 +214,7 @@ fn watchdog_args(
 
 #[cfg(unix)]
 fn relaunch_plain(
-    pid_lock: residuum::daemon::PidFileLock,
+    pid_lock: blaze::daemon::PidFileLock,
     pid_path: &std::path::Path,
 ) -> Result<(), FatalError> {
     use std::os::unix::process::CommandExt;
@@ -242,7 +242,7 @@ fn relaunch_plain(
 /// or the new process can't be started.
 #[cfg(windows)]
 fn relaunch_plain(
-    pid_lock: residuum::daemon::PidFileLock,
+    pid_lock: blaze::daemon::PidFileLock,
     pid_path: &std::path::Path,
 ) -> Result<(), FatalError> {
     remove_pid_file(pid_path);
@@ -263,7 +263,7 @@ mod tests {
 
     #[test]
     fn the_watchdog_starts_the_install_path_and_keeps_the_preserved_binary_apart() {
-        let install = std::env::temp_dir().join("bin").join("residuum");
+        let install = std::env::temp_dir().join("bin").join("blaze");
         let pending = residuum_hub::update::PendingRollback {
             gateway_binary: install.clone(),
             previous_version: "v2026.10.10".to_string(),

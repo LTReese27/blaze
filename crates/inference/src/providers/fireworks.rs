@@ -143,13 +143,13 @@ mod tests {
         let mock_server = MockServer::start().await;
         Mock::given(method("POST"))
             .and(path("/chat/completions"))
-            .and(header("x-session-affinity", "residuum-main-abc"))
+            .and(header("x-session-affinity", "blaze-main-abc"))
             .respond_with(ResponseTemplate::new(200).set_body_json(fireworks_usage_body(None)))
             .expect(1)
             .mount(&mock_server)
             .await;
 
-        let client = make_fireworks_client(mock_server.uri(), Some("residuum-main-abc"));
+        let client = make_fireworks_client(mock_server.uri(), Some("blaze-main-abc"));
         client
             .complete(&[Message::user("hi")], &[], &CompletionOptions::default())
             .await
@@ -161,13 +161,13 @@ mod tests {
         let mock_server = MockServer::start().await;
         Mock::given(method("POST"))
             .and(path("/chat/completions"))
-            .and(header("x-session-affinity", "residuum-main-abc"))
+            .and(header("x-session-affinity", "blaze-main-abc"))
             .respond_with(ResponseTemplate::new(200).set_body_json(fireworks_usage_body(None)))
             .expect(1)
             .mount(&mock_server)
             .await;
 
-        let client = make_fireworks_client(mock_server.uri(), Some("residuum-main-abc"));
+        let client = make_fireworks_client(mock_server.uri(), Some("blaze-main-abc"));
         let mut options = CompletionOptions {
             max_tokens: Some(512),
             ..CompletionOptions::default()

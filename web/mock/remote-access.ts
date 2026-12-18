@@ -10,7 +10,7 @@ export function defaultRemoteAccess(): MockRemoteAccess {
   return {
     status: {
       state: "disabled",
-      detail: "Residuum Cloud isn't set up on this install.",
+      detail: "Blaze Cloud isn't set up on this install.",
       user: "mock-user",
       slug: "laptop",
       hosts: {

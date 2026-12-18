@@ -651,7 +651,7 @@ mod tests {
     async fn the_service_worker_is_a_root_script_the_browser_revalidates() {
         let original = embedded_bytes("sw.js");
         assert!(
-            original.starts_with(b"/* residuum-sw "),
+            original.starts_with(b"/* blaze-sw "),
             "the build names the worker's version on its first line"
         );
 

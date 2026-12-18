@@ -62,13 +62,13 @@ describe("the hub socket", () => {
   });
 });
 
-describe("residuum.on", () => {
+describe("blaze.on", () => {
   it("throws for an agent's frame type, pointing at agent(name).on", () => {
     const { sdk } = loadSdk();
     for (const type of ["turn_started", "session_started", "notice"]) {
       const thrown = thrownBy(() => sdk.on(type, () => {}));
       expect(thrown.name).toBe("TypeError");
-      expect(thrown.message).toContain(`residuum.agent("<name>").on("${type}", handler)`);
+      expect(thrown.message).toContain(`blaze.agent("<name>").on("${type}", handler)`);
     }
   });
 
@@ -125,7 +125,7 @@ describe("live reload", () => {
   });
 });
 
-describe("residuum.watch", () => {
+describe("blaze.watch", () => {
   it("follows team paths over the hub socket", () => {
     const { sdk, hub } = connected();
     const stopWiki = sdk.watch("team/wiki/", () => {});
@@ -142,9 +142,9 @@ describe("residuum.watch", () => {
     const { sdk, hub } = connected();
     const agentPath = thrownBy(() => sdk.watch("memory/notes", () => {}));
     expect(agentPath.name).toBe("TypeError");
-    expect(agentPath.message).toContain('residuum.agent("<name>").watch("memory/notes", handler)');
+    expect(agentPath.message).toContain('blaze.agent("<name>").watch("memory/notes", handler)');
     const everything = thrownBy(() => sdk.watch("", () => {}));
-    expect(everything.message).toContain('residuum.agent("<name>").watch("", handler)');
+    expect(everything.message).toContain('blaze.agent("<name>").watch("", handler)');
     expect(thrownBy(() => sdk.watch("team/../x", () => {})).message).toContain(
       "leaves the workspace",
     );
@@ -182,13 +182,13 @@ describe("residuum.watch", () => {
   });
 });
 
-describe("residuum.agent", () => {
+describe("blaze.agent", () => {
   const ATLAS = "/api/agents/atlas/ws";
 
   it("needs a name and gives one handle per agent", () => {
     const { sdk } = loadSdk();
     expect(thrownBy(() => sdk.agent("")).name).toBe("TypeError");
-    expect(thrownBy(() => sdk.agent(undefined)).message).toContain('residuum.agent("scout")');
+    expect(thrownBy(() => sdk.agent(undefined)).message).toContain('blaze.agent("scout")');
     expect(sdk.agent("atlas")).toBe(sdk.agent("atlas"));
     expect(sdk.agent("atlas").name).toBe("atlas");
   });
@@ -289,7 +289,7 @@ async function startSession(
 
 const relayed = (agent: string, frame: Frame): Frame => ({ type: "session_frame", agent, frame });
 
-describe("residuum.sessions.start", () => {
+describe("blaze.sessions.start", () => {
   it("subscribes to the artifact's sessions and starts only once that is acknowledged", async () => {
     const { sdk, hub, requests } = connected("chart");
     const started = sdk.sessions.start({ agent: "scout", prompt: "write a page", model: "small" });
@@ -302,7 +302,7 @@ describe("residuum.sessions.start", () => {
     const request = lastRequest(requests);
     expect(request.method).toBe("POST");
     expect(request.url).toBe("/api/agents/scout/sessions");
-    expect(request.headers.get("X-Residuum-Artifact")).toBe("chart");
+    expect(request.headers.get("X-Blaze-Artifact")).toBe("chart");
     expect(JSON.parse(request.body as string)).toEqual({ prompt: "write a page", model: "small" });
     request.respond(202, { address: "artifact-chart-0001" });
     const handle = await started;
@@ -530,13 +530,13 @@ describe("residuum.sessions.start", () => {
   });
 });
 
-describe("residuum.sessions.follow", () => {
+describe("blaze.sessions.follow", () => {
   it("needs an agent and an address, and sends nothing without them", () => {
     const { sdk, hub, requests } = connected();
     expect(thrownBy(() => sdk.sessions.follow("", "artifact-chart-1")).name).toBe("TypeError");
     expect(thrownBy(() => sdk.sessions.follow("atlas", "")).name).toBe("TypeError");
     expect(thrownBy(() => sdk.sessions.follow(undefined, "artifact-chart-1")).message).toContain(
-      "residuum.sessions.follow(agent, address)",
+      "blaze.sessions.follow(agent, address)",
     );
     expect(hub.sentFrames()).toEqual([]);
     expect(requests).toEqual([]);

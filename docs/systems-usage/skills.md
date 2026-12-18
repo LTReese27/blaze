@@ -44,7 +44,7 @@ A directory that can't be read (a permissions problem, not a missing directory) 
 - **Available skills**: listed in the `SKILLS_INDEX` section, one line per skill: `- name (layer, path to SKILL.md): description`, with the description collapsed onto that line. The agent always sees this index and can decide to activate skills based on the current task.
 - **Active skills**: full body injected in `<active_skill name="...">` blocks.
 
-**Only SKILL.md is injected.** A skill directory may contain additional files (subdirectories, reference docs, workflow guides, etc.), but these are not automatically loaded. The SKILL.md body should instruct the agent to read those files using `read_file` when needed. For example, `residuum-getting-started` has a `workflows/` subdirectory — the SKILL.md body tells the agent which workflow file to read based on the user's goal.
+**Only SKILL.md is injected.** A skill directory may contain additional files (subdirectories, reference docs, workflow guides, etc.), but these are not automatically loaded. The SKILL.md body should instruct the agent to read those files using `read_file` when needed. For example, `blaze-getting-started` has a `workflows/` subdirectory — the SKILL.md body tells the agent which workflow file to read based on the user's goal.
 
 ## Tools
 
@@ -57,8 +57,8 @@ A directory that can't be read (a permissions problem, not a missing directory) 
 
 Bundled skills include:
 
-- **`residuum-system`**: Quick reference for all systems — tool names, config files, workspace layout. The agent activates this when it needs to look up operational details.
-- **`residuum-getting-started`**: First-conversation onboarding. Routes the user into one of several guided workflows. Deactivates itself after the first conversation.
+- **`blaze-system`**: Quick reference for all systems — tool names, config files, workspace layout. The agent activates this when it needs to look up operational details.
+- **`blaze-getting-started`**: First-conversation onboarding. Routes the user into one of several guided workflows. Deactivates itself after the first conversation.
 - **`skill-authoring`**: The agent's doctrine for creating and maintaining its own skills — when to create a new skill versus patch an existing one, what shape a skill should take, what not to capture in a skill, and description-length discipline (descriptions stay under ~60 characters so the skill index stays scannable). The agent should activate this skill whenever it's about to author or edit a skill, rather than improvising the format.
 - **`teams-setup`**: Guided setup to deploy and configure the agent as a Microsoft Teams bot using Microsoft 365 Agents Toolkit (ATK).
 

@@ -33,11 +33,11 @@ export function takeCloudHandoff(): CloudHandoff | null {
 export function handoffProblem(outcome: CloudHandoff | null): string | null {
   switch (outcome) {
     case "missing-token":
-      return "Residuum Cloud sent you back without signing this install in. Try connecting again.";
+      return "Blaze Cloud sent you back without signing this install in. Try connecting again.";
     case "save-failed":
-      return "You signed in, but Residuum couldn't save the sign-in on this machine. Try connecting again; if it fails again, the details are in Residuum's logs.";
+      return "You signed in, but Blaze couldn't save the sign-in on this machine. Try connecting again; if it fails again, the details are in Blaze's logs.";
     case "not-started-here":
-      return "This sign-in link didn't come from this app, or it expired, so Residuum didn't use it. Try connecting again.";
+      return "This sign-in link didn't come from this app, or it expired, so Blaze didn't use it. Try connecting again.";
     case "connecting":
     case null:
       return null;

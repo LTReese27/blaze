@@ -175,7 +175,7 @@ export class TeamsSetupState {
 
   get liveAnnouncement(): string {
     if (this.lostContact) {
-      return `Lost contact with Residuum, retrying. Last update was ${this.timeSinceLastUpdate}.`;
+      return `Lost contact with Blaze, retrying. Last update was ${this.timeSinceLastUpdate}.`;
     }
     if (this.job?.state === "waiting_for_user" && this.job.phase === "sign_in") {
       return "Action required: Microsoft 365 sign-in required.";

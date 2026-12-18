@@ -101,7 +101,7 @@ async fn api_get(gateway_addr: &str, path: &str) -> Result<reqwest::Response, Fa
     let url = format!("http://{gateway_addr}{path}");
     client.get(&url).send().await.map_err(|e| {
         FatalError::Gateway(format!(
-            "failed to reach gateway at {gateway_addr}: {e}\nhint: is the gateway running? try 'residuum serve'"
+            "failed to reach gateway at {gateway_addr}: {e}\nhint: is the gateway running? try 'blaze serve'"
         ))
     })
 }
@@ -115,7 +115,7 @@ async fn api_post(
     let url = format!("http://{gateway_addr}{path}");
     client.post(&url).json(body).send().await.map_err(|e| {
         FatalError::Gateway(format!(
-            "failed to reach gateway at {gateway_addr}: {e}\nhint: is the gateway running? try 'residuum serve'"
+            "failed to reach gateway at {gateway_addr}: {e}\nhint: is the gateway running? try 'blaze serve'"
         ))
     })
 }
@@ -125,7 +125,7 @@ async fn api_post_empty(gateway_addr: &str, path: &str) -> Result<reqwest::Respo
     let url = format!("http://{gateway_addr}{path}");
     client.post(&url).send().await.map_err(|e| {
         FatalError::Gateway(format!(
-            "failed to reach gateway at {gateway_addr}: {e}\nhint: is the gateway running? try 'residuum serve'"
+            "failed to reach gateway at {gateway_addr}: {e}\nhint: is the gateway running? try 'blaze serve'"
         ))
     })
 }
@@ -139,7 +139,7 @@ async fn api_delete(
     let url = format!("http://{gateway_addr}{path}");
     client.delete(&url).json(body).send().await.map_err(|e| {
         FatalError::Gateway(format!(
-            "failed to reach gateway at {gateway_addr}: {e}\nhint: is the gateway running? try 'residuum serve'"
+            "failed to reach gateway at {gateway_addr}: {e}\nhint: is the gateway running? try 'blaze serve'"
         ))
     })
 }

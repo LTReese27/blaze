@@ -55,7 +55,7 @@ impl DeviceStore {
         let text = serde_json::to_string_pretty(&DevicesFile { devices }).map_err(|e| {
             tracing::error!(error = %e, "failed to serialize the push devices");
             PushError::Failed(format!(
-                "Residuum couldn't save the notification devices: {e}."
+                "Blaze couldn't save the notification devices: {e}."
             ))
         })?;
         residuum_core::util::fs::atomic_write_owner_only(&self.path, text)
@@ -63,7 +63,7 @@ impl DeviceStore {
             .map_err(|e| {
                 tracing::error!(error = %e, path = %self.path.display(), "failed to write the push devices file");
                 PushError::Failed(format!(
-                    "Residuum couldn't save the notification devices to {}: {e:#}.",
+                    "Blaze couldn't save the notification devices to {}: {e:#}.",
                     self.path.display()
                 ))
             })?;
@@ -79,7 +79,7 @@ async fn read_file(path: &Path) -> Result<Vec<StoredDevice>, PushError> {
             .map_err(|e| {
                 tracing::error!(error = %e, path = %path.display(), "the push devices file can't be parsed");
                 PushError::Failed(format!(
-                    "The saved list of notification devices at {} can't be read ({e}). Residuum \
+                    "The saved list of notification devices at {} can't be read ({e}). Blaze \
                      left it alone. To start over, move that file away and turn notifications \
                      on again on each device.",
                     path.display()
@@ -89,7 +89,7 @@ async fn read_file(path: &Path) -> Result<Vec<StoredDevice>, PushError> {
         Err(e) => {
             tracing::error!(error = %e, path = %path.display(), "failed to read the push devices file");
             Err(PushError::Failed(format!(
-                "Residuum couldn't read the saved notification devices at {}: {e}.",
+                "Blaze couldn't read the saved notification devices at {}: {e}.",
                 path.display()
             )))
         }

@@ -263,7 +263,7 @@
             multiline
             placeholder="Keep track of my reading list"
           />
-          <TextField label="Workspace" value="~/.residuum/atlas/workspace" code readonly />
+          <TextField label="Workspace" value="~/.blaze/atlas/workspace" code readonly />
           <TextField label="Disabled" value="Set by the hub" disabled />
         </div>
         <div class="gallery-surface gallery-form">
@@ -578,7 +578,7 @@
     <section aria-labelledby="g-banners">
       <h2 id="g-banners">Banners</h2>
       <div class="gallery-surface gallery-form">
-        <Banner>Residuum Cloud hasn't reported a workbench address yet.</Banner>
+        <Banner>Blaze Cloud hasn't reported a workbench address yet.</Banner>
         <Banner icon="check">
           Saved. atlas is still stopped. Restart it to use the new model.
           {#snippet actions()}
@@ -588,7 +588,7 @@
         <Banner busy>Starting atlas…</Banner>
         <Banner tone="warn" title="Reconnecting.">3 messages will send once back online.</Banner>
         <Banner tone="error" title="Couldn't load sessions.">
-          Check that Residuum is running, then try again.
+          Check that Blaze is running, then try again.
           {#snippet actions()}
             <Button variant="secondary" size="sm">Try again</Button>
           {/snippet}
@@ -599,11 +599,11 @@
               showDismissible = false;
             }}
           >
-            An update is ready. It installs the next time Residuum restarts.
+            An update is ready. It installs the next time Blaze restarts.
           </Banner>
         {/if}
         <Banner tone="error" edge>
-          Can't reach Residuum.
+          Can't reach Blaze.
           {#snippet actions()}
             <Button variant="secondary" size="sm">Retry</Button>
           {/snippet}
@@ -742,7 +742,7 @@
           <Button
             onclick={() =>
               toast.error(
-                "Couldn't save the settings. Check that Residuum is running, then try again.",
+                "Couldn't save the settings. Check that Blaze is running, then try again.",
               )}
           >
             Error
@@ -851,7 +851,7 @@
 <Drawer bind:open={drawerOpen} label="Agents and places">
   <nav class="gallery-drawer" aria-label="Agents and places">
     <div class="gallery-drawer-top">
-      <span class="gallery-drawer-title">Residuum</span>
+      <span class="gallery-drawer-title">Blaze</span>
       <IconButton
         icon="close"
         label="Close menu"

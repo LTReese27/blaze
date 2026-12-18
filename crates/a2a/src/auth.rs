@@ -275,8 +275,8 @@ mod tests {
         let req = Request::builder()
             .method("POST")
             .uri("/")
-            .header("x-residuum-tunnel", "anything")
-            .header("x-residuum-sibling", "alpha")
+            .header("x-blaze-tunnel", "anything")
+            .header("x-blaze-sibling", "alpha")
             .body(Body::empty())
             .unwrap();
         let resp = app(state, A2aVisibility::Public)

@@ -141,7 +141,7 @@ export class MainModel {
       if (!saved.result.valid) {
         notifications.surface(
           "error",
-          `${failure} Residuum didn't accept the change. Open Model settings to see why.`,
+          `${failure} Blaze didn't accept the change. Open Model settings to see why.`,
           saved.result.error,
         );
         return;

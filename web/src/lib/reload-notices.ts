@@ -46,7 +46,7 @@ export interface NoticeFrame {
 }
 
 const FAILED_WORDS: Record<ReloadedFiles, string> = {
-  agent_config: "Residuum couldn't apply the new settings and is still using the old ones.",
+  agent_config: "Blaze couldn't apply the new settings and is still using the old ones.",
   hub_config:
     "This agent couldn't apply the new settings for all agents and is still using the old ones.",
   workspace:
@@ -91,7 +91,7 @@ export function hubReloadNotice(frame: HubConfigReloadedFrame): ReloadNotice | n
       return {
         kind: "error",
         message:
-          "Residuum couldn't apply the new settings for all agents and is still using the old ones.",
+          "Blaze couldn't apply the new settings for all agents and is still using the old ones.",
         details,
       };
     case "reloaded":

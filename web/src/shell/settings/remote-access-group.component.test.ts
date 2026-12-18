@@ -68,7 +68,7 @@ describe("Remote access", () => {
     expect(screen.getByText(/Certificate valid until/)).toBeInTheDocument();
   });
 
-  it("stays out of the way when Residuum Cloud isn't set up", async () => {
+  it("stays out of the way when Blaze Cloud isn't set up", async () => {
     status = { ...ready(), state: "disabled", hosts: null };
     render(RemoteAccessGroup);
     await settle();
@@ -310,7 +310,7 @@ describe("Remote access", () => {
       expect(screen.getByText("731504")).toBeInTheDocument();
       expect(screen.getByText("tablet")).toBeInTheDocument();
       expect(screen.getByText("Tablet")).toBeInTheDocument();
-      expect(screen.getByText("Residuum Cloud lists this instance.")).toBeInTheDocument();
+      expect(screen.getByText("Blaze Cloud lists this instance.")).toBeInTheDocument();
       expect(screen.getByText(/Approve only if the code matches/)).toBeInTheDocument();
     });
 
@@ -319,14 +319,14 @@ describe("Remote access", () => {
       const view = render(RemoteAccessGroup);
       await settle();
       expect(
-        screen.getByText("Residuum Cloud does not list an instance with this name."),
+        screen.getByText("Blaze Cloud does not list an instance with this name."),
       ).toBeInTheDocument();
       view.unmount();
 
       status = { ...ready(), pending_joins: [pending] };
       render(RemoteAccessGroup);
       await settle();
-      expect(screen.queryByText(/Residuum Cloud lists/)).not.toBeInTheDocument();
+      expect(screen.queryByText(/Blaze Cloud lists/)).not.toBeInTheDocument();
       expect(screen.queryByText(/does not list/)).not.toBeInTheDocument();
     });
 
@@ -403,7 +403,7 @@ describe("Remote access", () => {
       expect(
         await screen.findByRole("alertdialog", { name: "Remove old-box?" }),
       ).toBeInTheDocument();
-      expect(screen.getByText(/no longer exists in Residuum Cloud/)).toBeInTheDocument();
+      expect(screen.getByText(/no longer exists in Blaze Cloud/)).toBeInTheDocument();
       expect(screen.getByText(/stay valid until they expire/)).toBeInTheDocument();
       expect(calls).not.toContain("POST /api/hub/remote-access/pins/remove");
       await user.click(screen.getByRole("button", { name: "Remove account" }));

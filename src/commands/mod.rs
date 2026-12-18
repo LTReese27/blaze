@@ -40,7 +40,7 @@ fn resolve_gateway_addr(residuum_root: &std::path::Path) -> String {
 }
 
 #[derive(Parser)]
-#[command(name = "residuum", about = "Personal AI agent gateway")]
+#[command(name = "blaze", about = "Personal AI agent gateway")]
 struct Cli {
     #[command(subcommand)]
     command: Option<Command>,
@@ -92,13 +92,13 @@ pub async fn run() -> Result<(), FatalError> {
 
     std::panic::set_hook(Box::new(|info| {
         tracing::error!(%info, "panic in spawned task");
-        residuum::daemon::write_crash_note(&format!("PANIC: {info}"));
+        blaze::daemon::write_crash_note(&format!("PANIC: {info}"));
     }));
 
     if let Err(e) = dotenvy::dotenv()
         && !e.not_found()
     {
-        residuum::daemon::write_crash_note(&format!("warning: failed to parse .env file: {e}"));
+        blaze::daemon::write_crash_note(&format!("warning: failed to parse .env file: {e}"));
     }
 
     let cli = Cli::parse();
@@ -112,44 +112,44 @@ pub async fn run() -> Result<(), FatalError> {
         Command::AgentKeys { ref command } => agent_keys::run_agent_keys_command(command).await,
         Command::A2a { ref command } => a2a::run_a2a_command(command).await,
         Command::Agent { ref command } => {
-            residuum::logging::init_default_tracing();
+            blaze::logging::init_default_tracing();
             let gateway_addr = resolve_gateway_addr(&residuum_config::residuum_root()?);
             agent::run_agent_command(command, &gateway_addr).await
         }
         Command::Remote { ref command } => {
-            residuum::logging::init_default_tracing();
+            blaze::logging::init_default_tracing();
             let gateway_addr = resolve_gateway_addr(&residuum_config::residuum_root()?);
             remote::run_remote_command(command, &gateway_addr).await
         }
         Command::Logs(ref args) => {
-            residuum::logging::init_default_tracing();
+            blaze::logging::init_default_tracing();
             logs::run_logs_command(args).await
         }
         Command::Setup(ref args) => {
-            residuum::logging::init_default_tracing();
+            blaze::logging::init_default_tracing();
             setup::run_setup_command(args).await
         }
         Command::Stop(ref args) => {
-            residuum::logging::init_default_tracing();
+            blaze::logging::init_default_tracing();
             stop::run_stop_command(args).await
         }
         Command::Update(ref args) => {
-            residuum::logging::init_default_tracing();
+            blaze::logging::init_default_tracing();
             update::run_update_command(args).await
         }
         Command::UpdateWatchdog(ref args) => update_watchdog::run_update_watchdog(args).await,
         Command::Tracing { ref command } => {
-            residuum::logging::init_default_tracing();
+            blaze::logging::init_default_tracing();
             let gateway_addr = resolve_gateway_addr(&residuum_config::residuum_root()?);
             tracing_cmd::run_tracing_command(command, &gateway_addr).await
         }
         Command::BugReport(ref args) => {
-            residuum::logging::init_default_tracing();
+            blaze::logging::init_default_tracing();
             let gateway_addr = resolve_gateway_addr(&residuum_config::residuum_root()?);
             bug_report::run_bug_report_command(args, &gateway_addr).await
         }
         Command::Feedback(ref args) => {
-            residuum::logging::init_default_tracing();
+            blaze::logging::init_default_tracing();
             let gateway_addr = resolve_gateway_addr(&residuum_config::residuum_root()?);
             feedback::run_feedback_command(args, &gateway_addr).await
         }
@@ -162,7 +162,7 @@ pub async fn run() -> Result<(), FatalError> {
                             hub.tracing.log_level
                         })
                 };
-                residuum::logging::init_daemon_tracing(args.foreground, log_level);
+                blaze::logging::init_daemon_tracing(args.foreground, log_level);
                 serve::run_serve_foreground(args).await
             } else {
                 serve::run_serve_command(args)

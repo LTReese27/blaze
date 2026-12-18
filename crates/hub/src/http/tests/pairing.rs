@@ -120,7 +120,7 @@ async fn a_tunneled_request_without_a_credential_is_refused_and_a_local_one_is_n
     assert_eq!(refused["code"], "device_required");
     assert_eq!(
         refused["error"],
-        "This browser isn't paired with Residuum yet. Pair it at https://bear.agent-residuum.com/pair."
+        "This browser isn't paired with Blaze yet. Pair it at https://bear.agent-residuum.com/pair."
     );
     assert_eq!(
         h.status(empty(remote(Method::GET, "/api/hub/agents")))
@@ -135,7 +135,7 @@ async fn a_tunneled_request_without_a_credential_is_refused_and_a_local_one_is_n
 async fn headers_a_client_sends_do_not_make_a_request_remote() {
     let h = Harness::new();
     let request = Request::get("/api/hub/agents")
-        .header("x-residuum-tunnel", "anything")
+        .header("x-blaze-tunnel", "anything")
         .header("x-real-ip", PEER)
         .header("x-forwarded-for", PEER)
         .body(Body::empty())

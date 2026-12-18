@@ -423,7 +423,7 @@ pub(crate) async fn api_session_start(
         tracing::warn!(artifact = %artifact, address = %address, error = %e, "failed to publish an artifact's session start");
         return json_error(
             StatusCode::SERVICE_UNAVAILABLE,
-            "Couldn't start the session because Residuum is shutting down or restarting. Try again shortly.",
+            "Couldn't start the session because Blaze is shutting down or restarting. Try again shortly.",
         );
     }
     tracing::info!(
@@ -489,7 +489,7 @@ async fn start_owner_session(
         tracing::warn!(address = %address, error = %e, "failed to publish the owner's session start");
         return json_error(
             StatusCode::SERVICE_UNAVAILABLE,
-            "Couldn't start the session because Residuum is shutting down or restarting. Try again shortly.",
+            "Couldn't start the session because Blaze is shutting down or restarting. Try again shortly.",
         );
     }
     tracing::info!(
@@ -1716,7 +1716,7 @@ mod tests {
         let json_post = |path: &str, artifact: Option<&str>, body: &'static str| {
             let mut builder = Request::post(path).header("content-type", "application/json");
             if let Some(name) = artifact {
-                builder = builder.header("X-Residuum-Artifact", name);
+                builder = builder.header("X-Blaze-Artifact", name);
             }
             builder.body(Body::from(body)).unwrap()
         };

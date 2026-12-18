@@ -40,7 +40,7 @@ describe("teamsMessagingEndpoint", () => {
 });
 
 describe("accountTarget", () => {
-  it("manages the account on Residuum Cloud's dashboard when no relay is set", () => {
+  it("manages the account on Blaze Cloud's dashboard when no relay is set", () => {
     expect(accountTarget("")).toEqual({
       url: "https://agent-residuum.com/dashboard",
       host: "agent-residuum.com",
@@ -77,7 +77,7 @@ describe("accountDashboardUrl", () => {
 });
 
 describe("signInTarget", () => {
-  it("signs in at Residuum Cloud's relay when no relay is set", () => {
+  it("signs in at Blaze Cloud's relay when no relay is set", () => {
     expect(signInTarget("", "")).toEqual({
       relayUrl: "",
       port: "7700",

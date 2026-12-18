@@ -1,6 +1,6 @@
 //! The artifact identity a request made on an artifact's behalf carries.
 //!
-//! The workbench SDK sets `X-Residuum-Artifact: <name>` on the requests it
+//! The workbench SDK sets `X-Blaze-Artifact: <name>` on the requests it
 //! makes for an artifact. The header is informative, not a
 //! security boundary: a page on the artifacts origin can call the API itself
 //! and send any valid name. Endpoints that attribute work to an artifact read
@@ -10,7 +10,7 @@ use axum::http::HeaderMap;
 
 use residuum_net::workbench::is_valid_artifact_name;
 
-pub(crate) const ARTIFACT_HEADER: &str = "x-residuum-artifact";
+pub(crate) const ARTIFACT_HEADER: &str = "x-blaze-artifact";
 
 pub(crate) fn artifact_identity(headers: &HeaderMap) -> Result<Option<String>, String> {
     let Some(value) = headers.get(ARTIFACT_HEADER) else {
@@ -49,7 +49,7 @@ mod tests {
     fn valid_name_is_the_identity_whatever_the_header_casing() {
         let mut map = HeaderMap::new();
         map.insert(
-            "X-Residuum-Artifact",
+            "X-Blaze-Artifact",
             HeaderValue::from_static("wiki-graph"),
         );
         assert_eq!(artifact_identity(&map), Ok(Some("wiki-graph".to_string())));

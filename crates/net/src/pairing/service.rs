@@ -89,7 +89,7 @@ impl DevicePairing {
                 if let Some(announced) = announced
                     && let Err(e) = pairing.update_identity(announced).await
                 {
-                    tracing::warn!(error = %e, "couldn't save the address Residuum Cloud announced; pairing links may not work until it is announced again");
+                    tracing::warn!(error = %e, "couldn't save the address Blaze Cloud announced; pairing links may not work until it is announced again");
                 }
                 if status.changed().await.is_err() {
                     break;
@@ -249,7 +249,7 @@ impl DevicePairing {
             let mut state = self.lock();
             let ui_origin = state.persisted.identity.ui_origin.clone().ok_or_else(|| {
                 PairingError::NotReady(
-                    "Residuum Cloud hasn't told this install its web address yet. Connect to Residuum Cloud first (Settings, All agents, Residuum Cloud), then try again."
+                    "Blaze Cloud hasn't told this install its web address yet. Connect to Blaze Cloud first (Settings, All agents, Blaze Cloud), then try again."
                         .to_string(),
                 )
             })?;

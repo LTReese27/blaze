@@ -26,7 +26,7 @@
       title="There's nothing at this address"
       headingLevel={2}
     >
-      <code class="not-found-path">{shown}</code> isn't a page in Residuum. The link may be
+      <code class="not-found-path">{shown}</code> isn't a page in Blaze. The link may be
       mistyped, or the page it pointed to may have moved.
       {#snippet actions()}
         <Button variant="primary" icon="home" onclick={() => void router.openPlace(HOME)}>

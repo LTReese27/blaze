@@ -14,7 +14,7 @@ export interface MockPairing {
   recoveryCodesRemaining: number;
 }
 
-/** The address Residuum Cloud announces for the mock. */
+/** The address Blaze Cloud announces for the mock. */
 const MOCK_UI_ORIGIN = "https://mock-user.agent-residuum.com";
 
 const SAMPLE_CODES = [
@@ -117,7 +117,7 @@ function pairLink(ctx: RouteContext): void {
 function workbenchHandoff(ctx: RouteContext): void {
   json(ctx.res, 409, {
     error:
-      "This browser isn't a paired device. Opened on the machine Residuum runs on, the workbench needs no handoff.",
+      "This browser isn't a paired device. Opened on the machine Blaze runs on, the workbench needs no handoff.",
   });
 }
 

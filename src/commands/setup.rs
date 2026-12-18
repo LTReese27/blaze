@@ -32,7 +32,7 @@ async fn run_setup_command_at(
     residuum_root: std::path::PathBuf,
     args: &SetupArgs,
 ) -> Result<(), FatalError> {
-    use residuum::setup_wizard;
+    use blaze::setup_wizard;
     use residuum_config::HubConfig;
 
     let hub_dir = residuum_config::paths::hub_dir(&residuum_root);

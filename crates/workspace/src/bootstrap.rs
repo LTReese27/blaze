@@ -35,91 +35,91 @@ const DEFAULT_SUBCONSCIOUS: &str =
     include_str!("../../../assets/workspace-bootstrap/SUBCONSCIOUS.md");
 
 const SYSTEM_SKILL_MD: &str =
-    include_str!("../../../assets/bundled-skills/residuum-system/SKILL.md");
+    include_str!("../../../assets/bundled-skills/blaze-system/SKILL.md");
 
 const SYSTEM_REFS: &[(&str, &str)] = &[
     (
         "config.md",
-        include_str!("../../../assets/bundled-skills/residuum-system/references/config.md"),
+        include_str!("../../../assets/bundled-skills/blaze-system/references/config.md"),
     ),
     (
         "agent-keys.md",
-        include_str!("../../../assets/bundled-skills/residuum-system/references/agent-keys.md"),
+        include_str!("../../../assets/bundled-skills/blaze-system/references/agent-keys.md"),
     ),
     (
         "memory-system.md",
-        include_str!("../../../assets/bundled-skills/residuum-system/references/memory-system.md"),
+        include_str!("../../../assets/bundled-skills/blaze-system/references/memory-system.md"),
     ),
     (
         "checkpoints.md",
-        include_str!("../../../assets/bundled-skills/residuum-system/references/checkpoints.md"),
+        include_str!("../../../assets/bundled-skills/blaze-system/references/checkpoints.md"),
     ),
     (
         "heartbeats.md",
-        include_str!("../../../assets/bundled-skills/residuum-system/references/heartbeats.md"),
+        include_str!("../../../assets/bundled-skills/blaze-system/references/heartbeats.md"),
     ),
     (
         "inbox.md",
-        include_str!("../../../assets/bundled-skills/residuum-system/references/inbox.md"),
+        include_str!("../../../assets/bundled-skills/blaze-system/references/inbox.md"),
     ),
     (
         "scheduled-actions.md",
         include_str!(
-            "../../../assets/bundled-skills/residuum-system/references/scheduled-actions.md"
+            "../../../assets/bundled-skills/blaze-system/references/scheduled-actions.md"
         ),
     ),
     (
         "skills.md",
-        include_str!("../../../assets/bundled-skills/residuum-system/references/skills.md"),
+        include_str!("../../../assets/bundled-skills/blaze-system/references/skills.md"),
     ),
     (
         "tools.md",
-        include_str!("../../../assets/bundled-skills/residuum-system/references/tools.md"),
+        include_str!("../../../assets/bundled-skills/blaze-system/references/tools.md"),
     ),
     (
         "mcp.md",
-        include_str!("../../../assets/bundled-skills/residuum-system/references/mcp.md"),
+        include_str!("../../../assets/bundled-skills/blaze-system/references/mcp.md"),
     ),
     (
         "notifications.md",
-        include_str!("../../../assets/bundled-skills/residuum-system/references/notifications.md"),
+        include_str!("../../../assets/bundled-skills/blaze-system/references/notifications.md"),
     ),
     (
         "background-tasks.md",
         include_str!(
-            "../../../assets/bundled-skills/residuum-system/references/background-tasks.md"
+            "../../../assets/bundled-skills/blaze-system/references/background-tasks.md"
         ),
     ),
     (
         "subconscious.md",
-        include_str!("../../../assets/bundled-skills/residuum-system/references/subconscious.md"),
+        include_str!("../../../assets/bundled-skills/blaze-system/references/subconscious.md"),
     ),
     (
         "a2a.md",
-        include_str!("../../../assets/bundled-skills/residuum-system/references/a2a.md"),
+        include_str!("../../../assets/bundled-skills/blaze-system/references/a2a.md"),
     ),
     (
         "team-files.md",
-        include_str!("../../../assets/bundled-skills/residuum-system/references/team-files.md"),
+        include_str!("../../../assets/bundled-skills/blaze-system/references/team-files.md"),
     ),
 ];
 
 const GETTING_STARTED_SKILL_MD: &str =
-    include_str!("../../../assets/bundled-skills/residuum-getting-started/SKILL.md");
+    include_str!("../../../assets/bundled-skills/blaze-getting-started/SKILL.md");
 const GETTING_STARTED_ORGANIZED: &str = include_str!(
-    "../../../assets/bundled-skills/residuum-getting-started/workflows/getting-organized.md"
+    "../../../assets/bundled-skills/blaze-getting-started/workflows/getting-organized.md"
 );
 const GETTING_STARTED_MONITORING: &str = include_str!(
-    "../../../assets/bundled-skills/residuum-getting-started/workflows/monitoring-setup.md"
+    "../../../assets/bundled-skills/blaze-getting-started/workflows/monitoring-setup.md"
 );
 const GETTING_STARTED_EXTENDING: &str = include_str!(
-    "../../../assets/bundled-skills/residuum-getting-started/workflows/extending-capabilities.md"
+    "../../../assets/bundled-skills/blaze-getting-started/workflows/extending-capabilities.md"
 );
 const GETTING_STARTED_UNDERSTANDING: &str = include_str!(
-    "../../../assets/bundled-skills/residuum-getting-started/workflows/understanding-the-agent.md"
+    "../../../assets/bundled-skills/blaze-getting-started/workflows/understanding-the-agent.md"
 );
 const GETTING_STARTED_ALWAYS_ON: &str = include_str!(
-    "../../../assets/bundled-skills/residuum-getting-started/workflows/always-on-assistant.md"
+    "../../../assets/bundled-skills/blaze-getting-started/workflows/always-on-assistant.md"
 );
 
 const SKILL_AUTHORING_SKILL_MD: &str =
@@ -346,7 +346,7 @@ pub fn blank_agent_template(
 
 async fn write_bundled_skills(layout: &WorkspaceLayout) -> Result<(), FatalError> {
     let skills_root = layout.team().skills_dir();
-    let system_dir = skills_root.join("residuum-system");
+    let system_dir = skills_root.join("blaze-system");
     let system_refs = system_dir.join("references");
     tokio::fs::create_dir_all(&system_refs).await.map_err(|e| {
         FatalError::Workspace(format!(
@@ -376,7 +376,7 @@ async fn write_bundled_skills(layout: &WorkspaceLayout) -> Result<(), FatalError
         write_if_missing(&dir.join("SKILL.md"), body).await?;
     }
 
-    let started_dir = skills_root.join("residuum-getting-started");
+    let started_dir = skills_root.join("blaze-getting-started");
     let started_workflows = started_dir.join("workflows");
     tokio::fs::create_dir_all(&started_workflows)
         .await
@@ -809,7 +809,7 @@ mod tests {
             layout
                 .team()
                 .skills_dir()
-                .join("residuum-system")
+                .join("blaze-system")
                 .join("SKILL.md")
                 .exists(),
             "bundled skills belong to the team layer"
@@ -874,16 +874,16 @@ mod tests {
         .await
         .unwrap();
 
-        let system_dir = layout.team().skills_dir().join("residuum-system");
+        let system_dir = layout.team().skills_dir().join("blaze-system");
         assert!(system_dir.join("SKILL.md").exists(), "system SKILL.md");
         for (file_name, _) in SYSTEM_REFS {
             assert!(
                 system_dir.join("references").join(file_name).exists(),
-                "residuum-system reference {file_name} should be written"
+                "blaze-system reference {file_name} should be written"
             );
         }
 
-        let started_dir = layout.team().skills_dir().join("residuum-getting-started");
+        let started_dir = layout.team().skills_dir().join("blaze-getting-started");
         assert!(
             started_dir.join("SKILL.md").exists(),
             "getting-started SKILL.md"
@@ -960,7 +960,7 @@ mod tests {
             SYSTEM_REFS.iter().map(|(name, _)| *name).collect();
         assert_eq!(
             linked, bundled,
-            "every reference linked from residuum-system SKILL.md must be bundled, and every bundled reference linked"
+            "every reference linked from blaze-system SKILL.md must be bundled, and every bundled reference linked"
         );
     }
 
@@ -1134,7 +1134,7 @@ mod tests {
         let system_skill = layout
             .team()
             .skills_dir()
-            .join("residuum-system")
+            .join("blaze-system")
             .join("SKILL.md");
         tokio::fs::write(&system_skill, "user-edited skill")
             .await
@@ -1353,6 +1353,6 @@ mod tests {
         let env_str = tokio::fs::read_to_string(teams_dir.join("templates/env/.env.residuum"))
             .await
             .unwrap();
-        assert!(env_str.contains("TEAMSFX_ENV=residuum"));
+        assert!(env_str.contains("TEAMSFX_ENV=blaze"));
     }
 }

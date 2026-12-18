@@ -1,6 +1,6 @@
 //! The subset of the Bot Framework Activity schema the Teams channel uses.
 //!
-//! Only the fields Residuum reads are modelled; everything else in the
+//! Only the fields Blaze reads are modelled; everything else in the
 //! payload is ignored on deserialization.
 
 use serde::{Deserialize, Serialize};
@@ -181,10 +181,10 @@ mod tests {
             "channelId": "msteams",
             "from": { "id": "29:user", "name": "Jane Doe", "aadObjectId": "aad-jane" },
             "conversation": { "id": "19:abc@thread.tacv2;messageid=1", "conversationType": "channel", "tenantId": "tenant-1" },
-            "recipient": { "id": "28:bot", "name": "Residuum" },
-            "text": "<at>Residuum</at> can <at>Sam Lee</at> review this?",
+            "recipient": { "id": "28:bot", "name": "Blaze" },
+            "text": "<at>Blaze</at> can <at>Sam Lee</at> review this?",
             "entities": [
-                { "type": "mention", "text": "<at>Residuum</at>", "mentioned": { "id": "28:bot", "name": "Residuum" } },
+                { "type": "mention", "text": "<at>Blaze</at>", "mentioned": { "id": "28:bot", "name": "Blaze" } },
                 { "type": "mention", "text": "<at>Sam Lee</at>", "mentioned": { "id": "29:sam", "name": "Sam Lee" } },
                 { "type": "clientInfo", "locale": "en-US" }
             ],

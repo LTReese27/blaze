@@ -902,7 +902,7 @@ async fn checkpoint_before_destructive_action(
 /// to files, not directories, since a directory has no single version
 /// token. Deleting an identity file sends the reload signal.
 /// Refuse a bulk operation on the directory at `dir` when it holds
-/// Residuum's own data (the search index or a database), which Residuum
+/// Blaze's own data (the search index or a database), which Blaze
 /// keeps open while it runs.
 async fn refuse_if_dir_holds_internal_data(
     dir: &Path,
@@ -930,7 +930,7 @@ async fn refuse_if_dir_holds_internal_data(
         return Err((
             StatusCode::FORBIDDEN,
             format!(
-                "{relative} holds Residuum's own memory index or database files, which can't be deleted, moved, or replaced through the file API"
+                "{relative} holds Blaze's own memory index or database files, which can't be deleted, moved, or replaced through the file API"
             ),
         ));
     }

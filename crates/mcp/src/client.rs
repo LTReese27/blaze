@@ -267,7 +267,7 @@ fn expand_header_env_vars(
 fn client_config() -> ClientConfig {
     ClientConfig::new(
         ClientCapabilities::default(),
-        Implementation::new("residuum", env!("CARGO_PKG_VERSION")),
+        Implementation::new("blaze", env!("CARGO_PKG_VERSION")),
     )
     .with_protocol_version(ProtocolVersion::LATEST_WITH_INITIALIZE)
 }
@@ -729,7 +729,7 @@ mod tests {
         let mut headers = BTreeMap::new();
         headers.insert(
             "X-Api-Key".to_string(),
-            "${RESIDUUM_MCP_TEST_UNSET_VAR:-expanded-secret}".to_string(),
+            "${BLAZE_MCP_TEST_UNSET_VAR:-expanded-secret}".to_string(),
         );
         let entry = McpServerEntry {
             name: "http-mock".to_string(),

@@ -14,7 +14,7 @@ pub async fn reject_cross_site_requests(req: Request, next: Next) -> Response {
         );
         return (
             StatusCode::FORBIDDEN,
-            "This request came from another website and was blocked. Open Residuum directly to make changes.",
+            "This request came from another website and was blocked. Open Blaze directly to make changes.",
         )
             .into_response();
     }

@@ -21,7 +21,7 @@ pub(super) enum RemoteCommand {
     Status,
     Saved,
     Join {
-        /// The other instance's name, as shown in Residuum Cloud (for example `laptop`)
+        /// The other instance's name, as shown in Blaze Cloud (for example `laptop`)
         instance: String,
     },
     Joins,
@@ -106,7 +106,7 @@ async fn devices(client: &HubClient) -> Result<(), FatalError> {
 fn device_table(listing: &DeviceListResponse) -> String {
     let mut out = String::new();
     if listing.devices.is_empty() {
-        out.push_str("No browsers are paired. Run `residuum remote pair` to pair one.\n");
+        out.push_str("No browsers are paired. Run `blaze remote pair` to pair one.\n");
     } else {
         out.push_str("Paired browsers:\n");
         for device in &listing.devices {
@@ -158,7 +158,7 @@ fn status_report(status: &RemoteAccessStatus) -> String {
     if let Some(hosts) = &status.hosts {
         _ = write!(
             out,
-            "\nAddresses:\n  Residuum:   https://{}\n  Workbench:  https://{}\n  This instance (A2A, Teams): https://{}\n",
+            "\nAddresses:\n  Blaze:   https://{}\n  Workbench:  https://{}\n  This instance (A2A, Teams): https://{}\n",
             hosts.ui, hosts.workbench, hosts.instance
         );
     }
@@ -187,7 +187,7 @@ fn status_report(status: &RemoteAccessStatus) -> String {
     let removable: Vec<_> = status.pins.iter().filter(|pin| pin.removable).collect();
     if !removable.is_empty() {
         out.push_str(
-            "\nThese certificate accounts belong to instances Residuum Cloud no longer lists. Remove them in Settings, Remote access:\n",
+            "\nThese certificate accounts belong to instances Blaze Cloud no longer lists. Remove them in Settings, Remote access:\n",
         );
         for pin in removable {
             _ = writeln!(out, "  {} (instance {})", pin.account_uri, pin.slug);
@@ -196,7 +196,7 @@ fn status_report(status: &RemoteAccessStatus) -> String {
     if !status.pending_joins.is_empty() {
         _ = writeln!(
             out,
-            "\n{} instance(s) are asking to join. See `residuum remote joins`.",
+            "\n{} instance(s) are asking to join. See `blaze remote joins`.",
             status.pending_joins.len()
         );
     }
@@ -206,7 +206,7 @@ fn status_report(status: &RemoteAccessStatus) -> String {
     if let Some(code) = &status.recovery_code {
         _ = write!(
             out,
-            "\nRecovery code: {code}\nThis is the only way to take your address back if every instance's certificate account is lost.\nSave it somewhere safe, then run `residuum remote saved` so Residuum stops keeping it.\n"
+            "\nRecovery code: {code}\nThis is the only way to take your address back if every instance's certificate account is lost.\nSave it somewhere safe, then run `blaze remote saved` so Blaze stops keeping it.\n"
         );
     }
     out
@@ -223,7 +223,7 @@ fn pending_reset_report(reset: &PendingResetInfo) -> String {
         )
     } else {
         let cancel = if reset.cancellable {
-            "If this wasn't you, run `residuum remote cancel-reset`."
+            "If this wasn't you, run `blaze remote cancel-reset`."
         } else {
             "This instance can't cancel it; use the cancel link in the email, or an instance that is already set up."
         };
@@ -270,7 +270,7 @@ async fn join(client: &HubClient, instance: &str) -> Result<(), FatalError> {
         {
             shown_code = true;
             println!(
-                "\nThe code is {code}. On \"{}\", open Settings, Remote access (or run `residuum remote joins`) and approve the request only if it shows the same code.\nWaiting for the approval...",
+                "\nThe code is {code}. On \"{}\", open Settings, Remote access (or run `blaze remote joins`) and approve the request only if it shows the same code.\nWaiting for the approval...",
                 instance.trim()
             );
         }
@@ -281,7 +281,7 @@ async fn join(client: &HubClient, instance: &str) -> Result<(), FatalError> {
                     "\nApproved. This instance is now a sibling of \"{}\".",
                     instance.trim()
                 );
-                println!("Run `residuum remote status` to follow the certificate.");
+                println!("Run `blaze remote status` to follow the certificate.");
                 return Ok(());
             }
             JoinState::Denied | JoinState::Failed => {
@@ -312,9 +312,9 @@ fn join_requests(status: &RemoteAccessStatus) -> String {
     );
     for request in &status.pending_joins {
         let hint = match request.in_relay_list {
-            Some(true) => "listed by Residuum Cloud",
-            Some(false) => "NOT listed by Residuum Cloud",
-            None => "Residuum Cloud's list is unknown",
+            Some(true) => "listed by Blaze Cloud",
+            Some(false) => "NOT listed by Blaze Cloud",
+            None => "Blaze Cloud's list is unknown",
         };
         _ = writeln!(
             out,
@@ -326,7 +326,7 @@ fn join_requests(status: &RemoteAccessStatus) -> String {
         );
     }
     out.push_str(
-        "\nApprove with `residuum remote approve <id>`, refuse with `residuum remote deny <id>`.",
+        "\nApprove with `blaze remote approve <id>`, refuse with `blaze remote deny <id>`.",
     );
     out
 }
@@ -352,7 +352,7 @@ async fn saved(client: &HubClient) -> Result<(), FatalError> {
     client
         .send_no_content(Method::POST, "/api/hub/remote-access/recovery-code/saved")
         .await?;
-    println!("Done. Residuum no longer keeps the recovery code.");
+    println!("Done. Blaze no longer keeps the recovery code.");
     Ok(())
 }
 
@@ -368,7 +368,7 @@ async fn reset_pins(client: &HubClient, recovery_code: Option<&str>) -> Result<(
         .send_no_content_with(Method::POST, "/api/hub/remote-access/reset-pins", &body)
         .await?;
     println!(
-        "Your address now belongs to this instance's certificate account. Run `residuum remote status` to see the new recovery code and save it."
+        "Your address now belongs to this instance's certificate account. Run `blaze remote status` to see the new recovery code and save it."
     );
     Ok(())
 }
@@ -383,7 +383,7 @@ async fn email_reset(client: &HubClient) -> Result<(), FatalError> {
         .send(Method::POST, "/api/hub/remote-access/email-reset", None)
         .await?;
     println!(
-        "A reset link was sent to {}. Open it from your email and confirm; your address then moves to this instance after a 24 hour hold, during which an instance that is already set up can cancel it. Run `residuum remote status` to follow it.",
+        "A reset link was sent to {}. Open it from your email and confirm; your address then moves to this instance after a 24 hour hold, during which an instance that is already set up can cancel it. Run `blaze remote status` to follow it.",
         printable(&reply.email)
     );
     Ok(())
@@ -455,7 +455,7 @@ mod tests {
         assert!(text.contains("WARNING"));
         assert!(text.contains("stranger"));
         assert!(text.contains("ABCDEFGHIJKLMNOPQRST"));
-        assert!(text.contains("residuum remote saved"));
+        assert!(text.contains("blaze remote saved"));
     }
 
     #[test]
@@ -472,7 +472,7 @@ mod tests {
         let foreign = status_report(&status);
         assert!(foreign.contains("stranger"));
         assert!(foreign.contains("2026-01-02T03:04:05"));
-        assert!(foreign.contains("residuum remote cancel-reset"));
+        assert!(foreign.contains("blaze remote cancel-reset"));
 
         status.pending_reset = Some(PendingResetInfo {
             slug: "laptop".into(),
@@ -513,13 +513,13 @@ mod tests {
         ];
         let text = join_requests(&status);
         assert!(text.contains("ab12cd34ef56  code 482913"));
-        assert!(text.contains("listed by Residuum Cloud"));
-        assert!(text.contains("NOT listed by Residuum Cloud"));
+        assert!(text.contains("listed by Blaze Cloud"));
+        assert!(text.contains("NOT listed by Blaze Cloud"));
         assert!(
             !text.contains('\u{1b}'),
             "control characters from another instance never reach the terminal"
         );
-        assert!(text.contains("residuum remote approve"));
+        assert!(text.contains("blaze remote approve"));
     }
 
     #[test]
@@ -531,6 +531,6 @@ mod tests {
             ui_origin: None,
             remote: false,
         };
-        assert!(device_table(&listing).contains("residuum remote pair"));
+        assert!(device_table(&listing).contains("blaze remote pair"));
     }
 }

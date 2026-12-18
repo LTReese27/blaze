@@ -101,7 +101,7 @@
 <Dialog
   bind:open
   title={tab === "bug" ? "Report a bug" : "Send feedback"}
-  description="It goes to Residuum's maintainer."
+  description="It goes to Blaze's maintainer."
   size="md"
   fullscreenOnPhone
   {actions}

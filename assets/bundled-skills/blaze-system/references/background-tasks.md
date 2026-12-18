@@ -61,7 +61,7 @@ Pulses and actions route by an `agent` field naming a skill; `agent: "main"` is 
 
 ## Artifact Sessions
 
-A workbench artifact can start a session with `residuum.sessions.start` (see the `workbench` skill). Such a session is category `artifact`, source label `artifact:<name>`, depth 1, with no spawner, and gets the same fork contents and tools as a spawned session. Its opening message starts with a line naming the artifact. If you are one:
+A workbench artifact can start a session with `blaze.sessions.start` (see the `workbench` skill). Such a session is category `artifact`, source label `artifact:<name>`, depth 1, with no spawner, and gets the same fork contents and tools as a spawned session. Its opening message starts with a line naming the artifact. If you are one:
 
 - Your turn output goes to the artifact that started you, and nowhere else: it is never relayed to main, and your completion is not filed to the inbox or pushed to notification channels.
 - `message_agent` to `main` fails with a tool error. To bring something to the user's attention, file it with `user_inbox_add`.
@@ -89,7 +89,7 @@ Discord/Telegram/Teams also show a typing indicator while the session's own turn
 | `list_agents` | *(none)* | List main plus every live session, with category, state, depth, spawner, elapsed time, tool calls executed, and purpose. Also lists every teammate (`agent:<name>`) with state and role line, your own entry marked, and every remote agent from `config/a2a.json`, with status and your open tasks with each. |
 | `stop_agent` | `address` | Stop a live session by address, or cancel your open task with `a2a:<name>`. |
 | `agent_create` | `name`, `description` | Create a teammate: a durable agent with its own workspace and memory, started at once. It copies your model settings and A2A visibility, and `description` becomes its first message, which it turns into its own SOUL.md notes and role page. Reach it at `agent:<name>`. For a one-off task use `subagent_spawn`. |
-| `agent_delete` | `name` | Delete a teammate after checkpointing it; the result gives the checkpoint id. Only the user can restore it (the Undo on the deleted toast, Recently deleted on the web UI's Home, or `residuum agent restore <name>`); you have no restore tool. Deleting yourself stops your turn as soon as the call returns, so call it last. |
+| `agent_delete` | `name` | Delete a teammate after checkpointing it; the result gives the checkpoint id. Only the user can restore it (the Undo on the deleted toast, Recently deleted on the web UI's Home, or `blaze agent restore <name>`); you have no restore tool. Deleting yourself stops your turn as soon as the call returns, so call it last. |
 
 ### `subagent_spawn` Details
 

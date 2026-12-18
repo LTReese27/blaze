@@ -41,7 +41,7 @@ impl HubApi {
             );
             return (
                 StatusCode::SERVICE_UNAVAILABLE,
-                Json(json!({ "error": "Residuum is still starting. Try again in a moment." })),
+                Json(json!({ "error": "Blaze is still starting. Try again in a moment." })),
             )
                 .into_response();
         };
@@ -149,7 +149,7 @@ mod tests {
     }
 
     fn ui_on_port(port: u16) -> UiAddress {
-        let no_hub = std::env::temp_dir().join("residuum-forward-tests-no-hub");
+        let no_hub = std::env::temp_dir().join("blaze-forward-tests-no-hub");
         UiAddress::new(crate::pairing::DevicePairing::open(&no_hub), port)
     }
 

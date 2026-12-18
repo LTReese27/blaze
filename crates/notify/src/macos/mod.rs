@@ -35,7 +35,7 @@ impl Default for MacosChannelConfig {
             default_priority: categories::MacosInterruptionLevel::Active,
             throttle_window_secs: 30,
             sound: true,
-            app_name: "Residuum".to_string(),
+            app_name: "Blaze".to_string(),
             web_url: None,
         }
     }
@@ -102,7 +102,7 @@ mod tests {
         let cfg = MacosChannelConfig::default();
         assert_eq!(cfg.throttle_window_secs, 30);
         assert!(cfg.sound);
-        assert_eq!(cfg.app_name, "Residuum");
+        assert_eq!(cfg.app_name, "Blaze");
         assert!(cfg.web_url.is_none());
         assert_eq!(
             cfg.default_priority,

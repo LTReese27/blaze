@@ -39,9 +39,9 @@ export function notificationFor(payload: unknown): ShownPush {
   const tag = text(fields.tag);
   const badge = fields.badge;
   return {
-    title: title === "" ? "Residuum" : title,
+    title: title === "" ? "Blaze" : title,
     options: {
-      body: title === "" && body === "" ? "Something needs your attention. Open Residuum." : body,
+      body: title === "" && body === "" ? "Something needs your attention. Open Blaze." : body,
       icon: "/icons/icon-192.png",
       data: { target: appTarget(fields.target) },
       ...(tag === "" ? {} : { tag, renotify: true }),

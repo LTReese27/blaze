@@ -334,7 +334,7 @@ test("an address the app doesn't have shows Not Found inside the shell, with the
   await expect(page.getByRole("heading", { name: "Page not found", level: 1 })).toBeVisible();
   await expect(page.getByText("/agent/atlas/old-notes", { exact: true })).toBeVisible();
   expect(address(page)).toBe("/agent/atlas/old-notes");
-  await expect(page).toHaveTitle("Page not found · Residuum");
+  await expect(page).toHaveTitle("Page not found · Blaze");
   // The shell's own navigation stays in reach.
   await expect(
     page.getByRole("navigation", { name: isMobile ? "Main" : "Places and agents" }),
@@ -359,7 +359,7 @@ test(
   async ({ page, mock }) => {
     await page.goto("/agent/atlas");
     await expect(page.getByRole("heading", { name: "atlas", level: 1 })).toBeVisible();
-    const banner = page.getByRole("status").filter({ hasText: "Can't reach Residuum." });
+    const banner = page.getByRole("status").filter({ hasText: "Can't reach Blaze." });
     await expect(banner).toBeHidden();
     // Manual time holds the socket's own reconnect timer, which would otherwise
     // race the click below once the hub is back, so only Retry can reconnect it.

@@ -1,11 +1,11 @@
-# Local dev tasks for Residuum. Run `just` to list them.
+# Local dev tasks for Blaze. Run `just` to list them.
 #
 # Every recipe wraps a command you can run by hand (see CONTRIBUTING.md), so
 # nothing here is required to build or contribute.
 #
 # When `target-pool` is on PATH and CARGO_TARGET_DIR is unset, Rust recipes run
 # under `target-pool run --` to lease a warm target dir from the shared pool.
-# `build` and `release` copy the binary to target/<profile>/residuum before the
+# `build` and `release` copy the binary to target/<profile>/blaze before the
 # lease ends, and `serve` and `run` start it from there, so a running hub holds
 # no pool dir. docs/runbooks/build-dirs.md has the details.
 
@@ -30,45 +30,45 @@ hooks:
 
 # --- run ---------------------------------------------------------------------
 
-# Start the hub in the foreground from a debug build (as `just build` leaves it at target/debug/residuum); extra args go to `residuum serve`
+# Start the hub in the foreground from a debug build (as `just build` leaves it at target/debug/blaze); extra args go to `blaze serve`
 [group('run')]
 [positional-arguments]
 serve *args: build
-    target/debug/residuum serve --foreground "$@"
+    target/debug/blaze serve --foreground "$@"
 
-# Run any residuum subcommand from a debug build (as `just build` leaves it at target/debug/residuum), e.g. `just run logs --watch`
+# Run any blaze subcommand from a debug build (as `just build` leaves it at target/debug/blaze), e.g. `just run logs --watch`
 [group('run')]
 [positional-arguments]
 run *args: build
-    target/debug/residuum "$@"
+    target/debug/blaze "$@"
 
 # --- docker ------------------------------------------------------------------
 
-# Build the source image (docker/Dockerfile), tagged `residuum`, with this checkout's version and commit as build args, since the image's build context leaves out `.git`; args go to `docker build`, e.g. `just docker-build -t residuum:test`
+# Build the source image (docker/Dockerfile), tagged `blaze`, with this checkout's version and commit as build args, since the image's build context leaves out `.git`; args go to `docker build`, e.g. `just docker-build -t blaze:test`
 [group('docker')]
 [positional-arguments]
 docker-build *args:
-    docker build -f docker/Dockerfile -t residuum \
-        --build-arg RESIDUUM_VERSION="$(git describe --tags --always)" \
-        --build-arg RESIDUUM_GIT_COMMIT="$(git rev-parse --short=12 HEAD)" \
+    docker build -f docker/Dockerfile -t blaze \
+        --build-arg BLAZE_VERSION="$(git describe --tags --always)" \
+        --build-arg BLAZE_GIT_COMMIT="$(git rev-parse --short=12 HEAD)" \
         "$@" .
 
 # docker compose with docker/docker-compose.yml, which builds the source image with this checkout's version and commit as `docker-build` does; args go to `docker compose`, e.g. `just docker-compose up -d --build`
 [group('docker')]
 [positional-arguments]
 docker-compose *args:
-    RESIDUUM_VERSION="$(git describe --tags --always)" \
-        RESIDUUM_GIT_COMMIT="$(git rev-parse --short=12 HEAD)" \
+    BLAZE_VERSION="$(git describe --tags --always)" \
+        BLAZE_GIT_COMMIT="$(git rev-parse --short=12 HEAD)" \
         docker compose -f docker/docker-compose.yml "$@"
 
 # --- rust --------------------------------------------------------------------
 
-# Debug build; the binary is copied out of the build dir to target/debug/residuum
+# Debug build; the binary is copied out of the build dir to target/debug/blaze
 [group('rust')]
 build: _web-dist
     {{ _pool }} scripts/record-check rust-build -- scripts/build-binary.sh debug
 
-# Release build, with the binary copied out of the build dir to target/release/residuum; always rebuilds the web assets, since the binary embeds them
+# Release build, with the binary copied out of the build dir to target/release/blaze; always rebuilds the web assets, since the binary embeds them
 [group('rust')]
 release: web-build
     {{ _pool }} scripts/record-check rust-build -- scripts/build-binary.sh release
@@ -147,7 +147,7 @@ test-crate crate *args:
 # Rewrite the golden files of the default agent's system prompt and tool list (crates/tools/golden/) from the current code; review the diff before committing it
 [group('rust')]
 golden-update:
-    RESIDUUM_UPDATE_GOLDEN=1 {{ _pool }} cargo test --quiet -p residuum-tools default_request_tests::golden::
+    BLAZE_UPDATE_GOLDEN=1 {{ _pool }} cargo test --quiet -p residuum-tools default_request_tests::golden::
 
 # Repeat matching Rust tests 5 times with cargo-nextest (`just stress logging::` or `just stress -p residuum-memory search::`)
 [group('rust')]
@@ -157,12 +157,12 @@ stress *args:
     set -euo pipefail
     command -v cargo-nextest >/dev/null 2>&1 || { echo "cargo-nextest is required for just stress" >&2; exit 1; }
     # The root package's build script needs web/dist; a member crate's tests do not.
-    # The root is stressed without a package option, or with `-p residuum` among them.
+    # The root is stressed without a package option, or with `-p blaze` among them.
     has_package=0 has_root=0 value_next=0
     for arg in "$@"; do
         if [ "$value_next" -eq 1 ]; then
             value_next=0
-            if [ "$arg" = residuum ]; then has_root=1; fi
+            if [ "$arg" = blaze ]; then has_root=1; fi
             continue
         fi
         case $arg in
@@ -172,7 +172,7 @@ stress *args:
                 ;;
             --package=*)
                 has_package=1
-                if [ "${arg#--package=}" = residuum ]; then has_root=1; fi
+                if [ "${arg#--package=}" = blaze ]; then has_root=1; fi
                 ;;
             *) break ;;
         esac

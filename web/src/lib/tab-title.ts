@@ -1,6 +1,6 @@
 import type { Place } from "./routes";
 
-export const APP_NAME = "Residuum";
+export const APP_NAME = "Blaze";
 
 export const NOT_FOUND_TITLE = "Page not found";
 

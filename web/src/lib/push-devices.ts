@@ -33,7 +33,7 @@ const SYSTEMS: readonly (readonly [RegExp, string])[] = [
 
 export function defaultDeviceLabel(userAgent: string, installed: boolean): string {
   const browser = installed
-    ? "Residuum app"
+    ? "Blaze app"
     : (BROWSERS.find(([pattern]) => pattern.test(userAgent))?.[1] ?? "Browser");
   // iPadOS reports itself as a Mac.
   const system = SYSTEMS.find(([pattern]) => pattern.test(userAgent))?.[1];

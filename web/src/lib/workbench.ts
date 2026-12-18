@@ -9,10 +9,10 @@ import type { WorkbenchInfo } from "./types";
 export type ArtifactsOrigin = { ok: true; origin: string } | { ok: false; reason: string };
 
 export const NO_SECURE_ORIGIN_REASON =
-  "This page is served over HTTPS, and Residuum Cloud hasn't reported a workbench address yet. If you're using Residuum Cloud, this clears once it finishes connecting. If you reach Residuum through your own HTTPS proxy, artifacts can't open from it: open Residuum over plain HTTP on your network, or through Residuum Cloud.";
+  "This page is served over HTTPS, and Blaze Cloud hasn't reported a workbench address yet. If you're using Blaze Cloud, this clears once it finishes connecting. If you reach Blaze through your own HTTPS proxy, artifacts can't open from it: open Blaze over plain HTTP on your network, or through Blaze Cloud.";
 
 const NO_LISTENER_REASON =
-  "Residuum isn't serving workbench artifacts right now. Restart Residuum, and check its logs if this keeps happening.";
+  "Blaze isn't serving workbench artifacts right now. Restart Blaze, and check its logs if this keeps happening.";
 
 export function resolveArtifactsOrigin(
   info: WorkbenchInfo,

@@ -3,7 +3,7 @@ import { request, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { startArtifactsListener, workbenchPage } from "./artifacts-listener";
-import { MOCK_FEATURES, MOCK_RESIDUUM_VERSION } from "./constants";
+import { MOCK_FEATURES, MOCK_BLAZE_VERSION } from "./constants";
 import { createState, type MockState } from "./state";
 import { NO_FORWARDING } from "./test-support";
 import { removePath, writeFile } from "./workspace-tree";
@@ -15,19 +15,19 @@ describe("the page an artifact is served as", () => {
     const page = scripted("<!doctype html><html><head lang=x><title>T</title></head></html>");
     expect(
       page.startsWith(
-        '<!doctype html><html><head lang=x><script>{const __RESIDUUM_ARTIFACT__="chart";',
+        '<!doctype html><html><head lang=x><script>{const __BLAZE_ARTIFACT__="chart";',
       ),
     ).toBe(true);
-    expect(page).toContain(`const __RESIDUUM_VERSION__=${JSON.stringify(MOCK_RESIDUUM_VERSION)};`);
-    expect(page).toContain(`const __RESIDUUM_FEATURES__=${JSON.stringify(MOCK_FEATURES)};`);
-    expect(page).toContain("residuum");
+    expect(page).toContain(`const __BLAZE_VERSION__=${JSON.stringify(MOCK_BLAZE_VERSION)};`);
+    expect(page).toContain(`const __BLAZE_FEATURES__=${JSON.stringify(MOCK_FEATURES)};`);
+    expect(page).toContain("blaze");
     expect(page.endsWith("</script><title>T</title></head></html>")).toBe(true);
   });
 
   it("keeps the context constants in a block of their own, out of the page's global scope", () => {
     const page = scripted("<head></head>");
     expect(page.replaceAll("\r\n", "\n")).toMatch(/\n?\}<\/script><\/head>$/);
-    expect(page).toContain("<script>{const __RESIDUUM_ARTIFACT__");
+    expect(page).toContain("<script>{const __BLAZE_ARTIFACT__");
   });
 
   it("finds the head tag whatever its case, and not a header element", () => {
@@ -54,7 +54,7 @@ describe("the page an artifact is served as", () => {
 
   it("escapes a closing script tag in the name, so it can't end the block early", () => {
     expect(workbenchPage("<head></head>", "a</script>b")).toContain(
-      'const __RESIDUUM_ARTIFACT__="a<\\/script>b";',
+      'const __BLAZE_ARTIFACT__="a<\\/script>b";',
     );
   });
 });
@@ -122,7 +122,7 @@ describe("the artifacts listener", () => {
         expect(res.headers.get("cache-control")).toBe("no-store");
         expect(res.headers.get("x-content-type-options")).toBe("nosniff");
         const page = await res.text();
-        expect(page).toContain('const __RESIDUUM_ARTIFACT__="tip-splitter";');
+        expect(page).toContain('const __BLAZE_ARTIFACT__="tip-splitter";');
         expect(page).toContain("<title>Tip Splitter</title>");
       }
     });
@@ -165,7 +165,7 @@ describe("the artifacts listener", () => {
       const res = await get("/graph/");
       expect(res.status).toBe(200);
       const page = await res.text();
-      expect(page).toContain('const __RESIDUUM_ARTIFACT__="graph";');
+      expect(page).toContain('const __BLAZE_ARTIFACT__="graph";');
       expect(page).toMatch(/^<!doctype html><html><head><script>/);
     });
 
@@ -191,7 +191,7 @@ describe("the artifacts listener", () => {
 
     it("injects the SDK into any HTML file in it, and serves a trailing slash as that folder's index", async () => {
       const page = await (await get("/graph/docs/")).text();
-      expect(page).toMatch(/^<script>\{const __RESIDUUM_ARTIFACT__="graph";.*<p>docs<\/p>$/s);
+      expect(page).toMatch(/^<script>\{const __BLAZE_ARTIFACT__="graph";.*<p>docs<\/p>$/s);
       expect((await get("/graph/docs/index.html")).status).toBe(200);
     });
 
@@ -250,7 +250,7 @@ describe("the artifacts listener", () => {
       const res = await get("/");
       expect(res.status).toBe(200);
       expect(await res.text()).toContain(
-        "Workbench artifacts open from the Workbench page in Residuum.",
+        "Workbench artifacts open from the Workbench page in Blaze.",
       );
     });
 

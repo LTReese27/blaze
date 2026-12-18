@@ -66,7 +66,7 @@ pub fn fixture_assets(asset_path: &str) -> Option<WebAsset> {
         "manifest.webmanifest" => (Cow::Borrowed(br#"{"name":"fixture"}"#), 3),
         "sw.js" => (
             Cow::Borrowed(
-                b"/* residuum-sw fixture */\nself.addEventListener('fetch', () => {});\n",
+                b"/* blaze-sw fixture */\nself.addEventListener('fetch', () => {});\n",
             ),
             4,
         ),

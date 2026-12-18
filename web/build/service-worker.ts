@@ -56,7 +56,7 @@ async function bundleWorker(root: string, urls: string[], version: string): Prom
 export function serviceWorkerPlugin(): Plugin {
   let config: ResolvedConfig;
   return {
-    name: "residuum-service-worker",
+    name: "blaze-service-worker",
     apply: "build",
     configResolved(resolved) {
       config = resolved;
@@ -66,7 +66,7 @@ export function serviceWorkerPlugin(): Plugin {
       const { urls, version } = planPrecache(readShellFiles(outDir));
       const code = await bundleWorker(config.root, urls, version);
       // The first line names the version, which a test of an update reads to stand in for a rebuild.
-      writeFileSync(join(outDir, "sw.js"), `/* residuum-sw ${version} */\n${code}`);
+      writeFileSync(join(outDir, "sw.js"), `/* blaze-sw ${version} */\n${code}`);
       config.logger.info(
         `service worker: precaching ${String(urls.length)} files, version ${version}`,
       );

@@ -1,4 +1,4 @@
-project = "residuum"
+project = "blaze"
 
 # Entries under [checks.*] are exceptions to what the recorder works out itself.
 # Defaults: the kind comes from the words in the check id (a `gate-` prefix is a

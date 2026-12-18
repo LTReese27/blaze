@@ -66,12 +66,12 @@ impl SendMessageTool {
 }
 
 /// Per-platform attachment size limit for a `send_message` file, or `None`
-/// when the target endpoint has no platform-imposed limit residuum knows of.
+/// when the target endpoint has no platform-imposed limit blaze knows of.
 ///
 /// Discord's free/non-boosted upload limit is 20 MB; Telegram Bot API's
 /// `sendDocument` limit is 50 MB. Every other endpoint — the web UI, A2A,
 /// Teams, or a notify-only channel — has no size cap here: it's not a
-/// residuum-imposed number, so it isn't enforced as one.
+/// blaze-imposed number, so it isn't enforced as one.
 fn platform_attachment_limit(endpoint_name: &str) -> Option<u64> {
     if endpoint_name.contains("telegram") {
         Some(50 * 1024 * 1024)
@@ -858,7 +858,7 @@ mod tests {
         assert_eq!(
             platform_attachment_limit("teams"),
             None,
-            "Teams' attachment limit is not one residuum enforces here"
+            "Teams' attachment limit is not one blaze enforces here"
         );
         assert_eq!(
             platform_attachment_limit("my-ntfy"),

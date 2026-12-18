@@ -406,8 +406,8 @@ fn agent_failed_payload(
     let body = match kind {
         AgentErrorKind::Config => "Its settings need fixing before it can run.",
         AgentErrorKind::PortConflict => "Another agent is using its Teams port.",
-        AgentErrorKind::Crash => "It hit an internal error. Open Residuum to restart it.",
-        AgentErrorKind::Other => "Open Residuum to see what went wrong.",
+        AgentErrorKind::Crash => "It hit an internal error. Open Blaze to restart it.",
+        AgentErrorKind::Other => "Open Blaze to see what went wrong.",
     };
     PushPayload::new(
         PushEvent::AgentFailed,

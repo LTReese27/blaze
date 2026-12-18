@@ -462,10 +462,10 @@ pub struct SkillsConfig {
 /// Validated runtime tool PATH configuration.
 ///
 /// These directories are prepended to the `PATH` of every child process
-/// Residuum spawns (MCP stdio servers and the `exec` tool), so tools become
+/// Blaze spawns (MCP stdio servers and the `exec` tool), so tools become
 /// resolvable at runtime without rebuilding the image. Ordered highest
 /// precedence first: configured `[tools].path` entries, then the default
-/// persistent `~/.residuum/bin`.
+/// persistent `~/.blaze/bin`.
 #[derive(Debug, Clone, PartialEq)]
 pub struct ToolsConfig {
     /// Directories prepended to child `PATH` (resolved, expanded paths).
@@ -938,10 +938,10 @@ pub struct RoleOverrides {
 pub enum LogLevel {
     /// Standard operational logging.
     Info,
-    /// Detailed debugging for residuum crates.
+    /// Detailed debugging for workspace crates.
     #[default]
     Debug,
-    /// Maximum verbosity for residuum crates.
+    /// Maximum verbosity for workspace crates.
     Trace,
 }
 
@@ -951,8 +951,8 @@ impl LogLevel {
     pub fn filter_str(self) -> &'static str {
         match self {
             Self::Info => "info",
-            Self::Debug => "residuum=debug,warn",
-            Self::Trace => "residuum=trace,warn",
+            Self::Debug => "blaze=debug,residuum_=debug,warn",
+            Self::Trace => "blaze=trace,residuum_=trace,warn",
         }
     }
 }
@@ -1087,7 +1087,7 @@ pub struct Config {
     pub subconscious: Vec<ProviderSpec>,
     /// Fully resolved embedding provider (None if not configured).
     pub embedding: Option<ProviderSpec>,
-    /// Path to this agent's workspace root directory (`~/.residuum/<name>`).
+    /// Path to this agent's workspace root directory (`~/.blaze/<name>`).
     pub workspace_dir: PathBuf,
     /// Request timeout in seconds.
     pub timeout_secs: u64,
@@ -1279,7 +1279,7 @@ mod tests {
         let cfg = ToolsConfig {
             dirs: vec![
                 PathBuf::from("/opt/tools"),
-                PathBuf::from("/home/x/.residuum/bin"),
+                PathBuf::from("/home/x/.blaze/bin"),
             ],
         };
         let path = cfg.effective_path().unwrap();
@@ -1291,7 +1291,7 @@ mod tests {
         );
         assert_eq!(
             entries.get(1),
-            Some(&PathBuf::from("/home/x/.residuum/bin")),
+            Some(&PathBuf::from("/home/x/.blaze/bin")),
             "default bin comes after configured dirs"
         );
         // The inherited PATH (if any) follows the tool dirs.

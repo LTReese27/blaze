@@ -1161,7 +1161,7 @@ mod tests {
         std::fs::create_dir_all(&workspace).unwrap();
         let engine = new_engine(dir.path());
 
-        std::fs::write(workspace.join("notes.md"), "edited outside residuum").unwrap();
+        std::fs::write(workspace.join("notes.md"), "edited outside blaze").unwrap();
 
         engine.spawn_turn_start_checkpoint(ctx(
             CheckpointTrigger::TurnStart,

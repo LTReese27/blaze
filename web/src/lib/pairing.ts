@@ -1,6 +1,6 @@
 // ── Device pairing: the browser's side ───────────────────────────────
 //
-// Through Residuum Cloud the gateway answers only browsers it has paired.
+// Through Blaze Cloud the gateway answers only browsers it has paired.
 // An unpaired browser's navigations land on the pairing page, and its API
 // calls get a 401 carrying `device_required`, which sends the page there too.
 

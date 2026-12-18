@@ -24,7 +24,7 @@
   async function remove(pin: PinInfo): Promise<void> {
     const confirmed = await confirmations.ask({
       title: `Remove ${pin.slug}?`,
-      message: `${pin.slug} no longer exists in Residuum Cloud. Removing it stops that certificate account from getting new certificates. Certificates it already holds stay valid until they expire.`,
+      message: `${pin.slug} no longer exists in Blaze Cloud. Removing it stops that certificate account from getting new certificates. Certificates it already holds stay valid until they expire.`,
       confirmLabel: "Remove account",
       tone: "danger",
     });
@@ -51,7 +51,7 @@
   <section class="ri" aria-label="Certificate accounts to remove">
     <h4 class="ri-title">Instances that no longer exist</h4>
     <p class="ri-note">
-      Residuum Cloud no longer lists these instances, but their certificate accounts can still get
+      Blaze Cloud no longer lists these instances, but their certificate accounts can still get
       certificates for your addresses.
     </p>
     <ul class="ri-list">

@@ -34,11 +34,11 @@ OM fixes this by keeping compressed history in the context window at all times. 
 
 Good engineers try to anticipate and prevent every failure. Great engineers assume it will fail and make failure safe.
 
-The agent should act on its own: activating contexts, archiving completed projects, adjusting alert behavior, creating new PARA entries, and working through long-running tasks without checking in. Requiring user permission for routine decisions defeats the purpose of having an agent, and agents are trusted with more every year. Residuum's default is open.
+The agent should act on its own: activating contexts, archiving completed projects, adjusting alert behavior, creating new PARA entries, and working through long-running tasks without checking in. Requiring user permission for routine decisions defeats the purpose of having an agent, and agents are trusted with more every year. Blaze's default is open.
 
 An agent that does long-running work on its own will hit problems mid-run. The goal isn't a system that can't fail; it's one where failure is visible, contained, and recoverable. Every autonomous action should be visible: files the user can read and edit, a mention when something gets archived, a running view of how long the agent has been working and what it has spent. The user should be able to stop the agent mid-run and undo what it did. The agent has broad autonomy; the user has full visibility and the final say.
 
-Hard limits are reserved for failures that have actually happened. A limit built around an imagined risk blocks legitimate work, and it fails in ways that are harder to see than the problem it was meant to prevent. Users who want more oversight can opt into the guards they care about; Residuum doesn't impose them.
+Hard limits are reserved for failures that have actually happened. A limit built around an imagined risk blocks legitimate work, and it fails in ways that are harder to see than the problem it was meant to prevent. Users who want more oversight can opt into the guards they care about; Blaze doesn't impose them.
 
 ## File-first, always
 

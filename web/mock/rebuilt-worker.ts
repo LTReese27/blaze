@@ -3,7 +3,7 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { join } from "node:path";
 import type { MockHub } from "./state";
 
-const VERSION_BANNER = /^\/\* residuum-sw ([0-9a-f]+) \*\//;
+const VERSION_BANNER = /^\/\* blaze-sw ([0-9a-f]+) \*\//;
 
 export function workerAfterRebuilds(source: string, rebuilds: number): string {
   const version = VERSION_BANNER.exec(source)?.[1];

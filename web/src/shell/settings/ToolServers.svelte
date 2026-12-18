@@ -27,8 +27,8 @@
     { value: "http", label: "Web address" },
   ];
   const TRANSPORT_HINTS: Readonly<Record<Transport, string>> = {
-    stdio: "Residuum starts it on this computer.",
-    http: "It runs somewhere else, and Residuum connects to its address.",
+    stdio: "Blaze starts it on this computer.",
+    http: "It runs somewhere else, and Blaze connects to its address.",
   };
 
   const open = new SvelteSet<string>();
@@ -190,7 +190,7 @@
           error={nameProblem ?? undefined}
         />
         <SegmentedControl
-          label="How Residuum reaches it"
+          label="How Blaze reaches it"
           value={draftHttp ? "http" : "stdio"}
           options={TRANSPORTS}
           hint={TRANSPORT_HINTS[draftHttp ? "http" : "stdio"]}

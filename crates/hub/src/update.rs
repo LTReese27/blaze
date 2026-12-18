@@ -73,7 +73,7 @@ fn apply_fetch_result(s: &mut UpdateStatus, result: anyhow::Result<String>) {
 
 fn http_client() -> anyhow::Result<reqwest::Client> {
     reqwest::Client::builder()
-        .user_agent("residuum-updater")
+        .user_agent("blaze-updater")
         .build()
         .context("failed to build http client")
 }
@@ -83,7 +83,7 @@ pub async fn fetch_latest_version() -> anyhow::Result<String> {
     let client = http_client()?;
 
     let resp = client
-        .get("https://api.github.com/repos/grizzly-endeavors/residuum/releases/latest")
+        .get("https://api.github.com/repos/LTReese27/blaze/releases/latest")
         .header("Accept", "application/vnd.github+json")
         .send()
         .await
@@ -237,7 +237,7 @@ async fn download_release_bytes(version: &str, asset: &str) -> anyhow::Result<Ve
 }
 
 fn release_asset_url(version: &str, asset: &str) -> String {
-    format!("https://github.com/grizzly-endeavors/residuum/releases/download/{version}/{asset}")
+    format!("https://github.com/LTReese27/blaze/releases/download/{version}/{asset}")
 }
 
 async fn verify_downloaded_asset(
@@ -471,9 +471,9 @@ fn live_exe_path(exe: &Path) -> PathBuf {
 }
 
 #[cfg(unix)]
-const INSTALL_DIR_NOT_WRITABLE: &str = "residuum can't update itself because it's installed in a folder this account can't write to. Rerun the installer to move it somewhere it can: curl -fsSL https://agent-residuum.com/install | sh";
+const INSTALL_DIR_NOT_WRITABLE: &str = "blaze can't update itself because it's installed in a folder this account can't write to. Move the binary to a folder you own — or rerun scripts/install.sh from a Blaze checkout — so it can update itself.";
 #[cfg(not(unix))]
-const INSTALL_DIR_NOT_WRITABLE: &str = "residuum can't update itself because it's installed in a folder this account can't write to. Move residuum.exe to a folder you own and run it from there.";
+const INSTALL_DIR_NOT_WRITABLE: &str = "blaze can't update itself because it's installed in a folder this account can't write to. Move blaze.exe to a folder you own and run it from there.";
 
 fn check_install_dir_writable(exe_path: &Path) -> anyhow::Result<()> {
     let exe_dir = exe_path
@@ -677,7 +677,7 @@ fn install_path_of_previous_binary(previous: &Path) -> Option<PathBuf> {
 
 #[must_use]
 pub fn pending_rollback_path(config_dir: &Path) -> PathBuf {
-    config_dir.join("residuum.update-pending.json")
+    config_dir.join("blaze.update-pending.json")
 }
 
 fn write_pending_rollback(config_dir: &Path, pending: &PendingRollback) {
@@ -719,7 +719,7 @@ pub struct RollbackNotice {
 
 #[must_use]
 pub fn rollback_notice_path(config_dir: &Path) -> PathBuf {
-    config_dir.join("residuum.rollback-notice.json")
+    config_dir.join("blaze.rollback-notice.json")
 }
 
 pub fn write_rollback_notice(config_dir: &Path, notice: &RollbackNotice) {
@@ -745,7 +745,7 @@ pub struct UnverifiedUpdate {
 
 #[must_use]
 pub fn unverified_update_path(config_dir: &Path) -> PathBuf {
-    config_dir.join("residuum.update-unverified.json")
+    config_dir.join("blaze.update-unverified.json")
 }
 
 pub fn write_unverified_update(config_dir: &Path, notice: &UnverifiedUpdate) {
@@ -794,10 +794,10 @@ pub fn clear_rollback_notice(config_dir: &Path) {
 
 fn release_asset_name(os: &str, arch: &str) -> anyhow::Result<&'static str> {
     match (os, arch) {
-        ("linux", "x86_64") => Ok("residuum-linux-x86_64"),
-        ("linux", "aarch64") => Ok("residuum-linux-aarch64"),
-        ("macos", "aarch64") => Ok("residuum-macos-aarch64"),
-        ("windows", "x86_64") => Ok("residuum-windows-x86_64.exe"),
+        ("linux", "x86_64") => Ok("blaze-linux-x86_64"),
+        ("linux", "aarch64") => Ok("blaze-linux-aarch64"),
+        ("macos", "aarch64") => Ok("blaze-macos-aarch64"),
+        ("windows", "x86_64") => Ok("blaze-windows-x86_64.exe"),
         ("macos", "x86_64") => bail!("macOS x86_64 (Intel) is not supported — Apple Silicon only"),
         (os, arch) => {
             bail!("no release build exists for {os} on {arch}, so self-update isn't available")
@@ -935,12 +935,12 @@ mod tests {
     #[test]
     fn previous_binary_path_appends_suffix_without_replacing_extension() {
         assert_eq!(
-            previous_binary_path(Path::new("/opt/residuum/residuum")),
-            PathBuf::from("/opt/residuum/residuum.prev")
+            previous_binary_path(Path::new("/opt/blaze/blaze")),
+            PathBuf::from("/opt/blaze/blaze.prev")
         );
         assert_eq!(
-            previous_binary_path(Path::new(r"C:\residuum\residuum.exe")),
-            PathBuf::from(r"C:\residuum\residuum.exe.prev")
+            previous_binary_path(Path::new(r"C:\blaze\blaze.exe")),
+            PathBuf::from(r"C:\blaze\blaze.exe.prev")
         );
     }
 
@@ -950,7 +950,7 @@ mod tests {
         assert!(take_pending_rollback(dir.path()).is_none());
 
         let pending = PendingRollback {
-            gateway_binary: dir.path().join("residuum"),
+            gateway_binary: dir.path().join("blaze"),
             previous_version: "v2026.09.01".to_string(),
             target_version: "v2026.09.24".to_string(),
         };
@@ -975,7 +975,7 @@ mod tests {
     #[test]
     fn pending_rollback_reads_a_marker_naming_the_preserved_binary() {
         let dir = tempfile::tempdir().unwrap();
-        let install = dir.path().join("residuum");
+        let install = dir.path().join("blaze");
         let marker = serde_json::json!({
             "previous_binary": previous_binary_path(&install),
             "previous_version": "v2026.10.10",
@@ -994,7 +994,7 @@ mod tests {
     fn pending_rollback_ignores_a_preserved_binary_without_the_prev_suffix() {
         let dir = tempfile::tempdir().unwrap();
         let marker = serde_json::json!({
-            "previous_binary": dir.path().join("residuum"),
+            "previous_binary": dir.path().join("blaze"),
             "previous_version": "v2026.10.10",
             "target_version": "v2026.10.12",
         });
@@ -1005,8 +1005,8 @@ mod tests {
     #[test]
     fn install_path_of_previous_binary_undoes_previous_binary_path() {
         for install in [
-            Path::new("/opt/residuum/residuum"),
-            Path::new(r"C:\residuum\residuum.exe"),
+            Path::new("/opt/blaze/blaze"),
+            Path::new(r"C:\blaze\blaze.exe"),
         ] {
             assert_eq!(
                 install_path_of_previous_binary(&previous_binary_path(install)).as_deref(),
@@ -1052,8 +1052,8 @@ mod tests {
             "\
 # comment
 
-{linux}  residuum-linux-x86_64
-{windows_upper} *residuum-windows-x86_64.exe
+{linux}  blaze-linux-x86_64
+{windows_upper} *blaze-windows-x86_64.exe
 not-a-hash  ignored
 ",
             windows_upper = windows.to_ascii_uppercase()
@@ -1061,11 +1061,11 @@ not-a-hash  ignored
 
         let manifest = ChecksumManifest::parse(&body);
         assert_eq!(
-            manifest.hash_for("residuum-linux-x86_64"),
+            manifest.hash_for("blaze-linux-x86_64"),
             Some(linux.as_str())
         );
         assert_eq!(
-            manifest.hash_for("residuum-windows-x86_64.exe"),
+            manifest.hash_for("blaze-windows-x86_64.exe"),
             Some(windows.as_str()),
             "binary-mode lines and uppercase hex should parse"
         );
@@ -1074,18 +1074,18 @@ not-a-hash  ignored
             "a line that isn't a sha256 hash should be skipped"
         );
         assert!(
-            manifest.hash_for("residuum-linux-aarch64").is_none(),
+            manifest.hash_for("blaze-linux-aarch64").is_none(),
             "an asset the manifest doesn't list should be absent"
         );
     }
 
     #[test]
     fn checksum_mismatch_refuses_install_and_leaves_the_binary_untouched() {
-        let manifest = format!("{}  residuum-linux-x86_64\n", sha256_hex(b"good-bytes"));
-        let decision = verify_download(Some(&manifest), "residuum-linux-x86_64", b"corrupt");
+        let manifest = format!("{}  blaze-linux-x86_64\n", sha256_hex(b"good-bytes"));
+        let decision = verify_download(Some(&manifest), "blaze-linux-x86_64", b"corrupt");
 
         let dir = tempfile::tempdir().unwrap();
-        let exe = dir.path().join("residuum");
+        let exe = dir.path().join("blaze");
         std::fs::write(&exe, b"current").unwrap();
 
         let err = install_verified_bytes(&exe, b"corrupt", decision).unwrap_err();
@@ -1114,7 +1114,7 @@ not-a-hash  ignored
         use std::os::unix::fs::PermissionsExt;
 
         let dir = tempfile::tempdir().unwrap();
-        let exe = dir.path().join("residuum");
+        let exe = dir.path().join("blaze");
         std::fs::write(&exe, b"current").unwrap();
         std::fs::set_permissions(dir.path(), std::fs::Permissions::from_mode(0o555)).unwrap();
 
@@ -1129,7 +1129,7 @@ not-a-hash  ignored
     #[test]
     fn writable_install_dir_passes_and_leaves_nothing_behind() {
         let dir = tempfile::tempdir().unwrap();
-        let exe = dir.path().join("residuum");
+        let exe = dir.path().join("blaze");
         std::fs::write(&exe, b"current").unwrap();
 
         check_install_dir_writable(&exe).unwrap();
@@ -1138,7 +1138,7 @@ not-a-hash  ignored
 
     #[test]
     fn missing_manifest_installs_and_is_unverified() {
-        let decision = verify_download(None, "residuum-linux-x86_64", b"new-bytes");
+        let decision = verify_download(None, "blaze-linux-x86_64", b"new-bytes");
         assert_eq!(
             decision.as_ref().unwrap(),
             &ReleaseVerification::Unverified,
@@ -1146,7 +1146,7 @@ not-a-hash  ignored
         );
 
         let dir = tempfile::tempdir().unwrap();
-        let exe = dir.path().join("residuum");
+        let exe = dir.path().join("blaze");
         std::fs::write(&exe, b"current").unwrap();
 
         let installed = install_verified_bytes(&exe, b"new-bytes", decision).unwrap();
@@ -1162,11 +1162,11 @@ not-a-hash  ignored
     #[test]
     fn matching_manifest_installs_as_verified() {
         let bytes = b"new-bytes";
-        let manifest = format!("{}  residuum-linux-x86_64\n", sha256_hex(bytes));
-        let decision = verify_download(Some(&manifest), "residuum-linux-x86_64", bytes);
+        let manifest = format!("{}  blaze-linux-x86_64\n", sha256_hex(bytes));
+        let decision = verify_download(Some(&manifest), "blaze-linux-x86_64", bytes);
 
         let dir = tempfile::tempdir().unwrap();
-        let exe = dir.path().join("residuum");
+        let exe = dir.path().join("blaze");
         std::fs::write(&exe, b"current").unwrap();
 
         let installed = install_verified_bytes(&exe, bytes, decision).unwrap();
@@ -1178,7 +1178,7 @@ not-a-hash  ignored
     fn missing_checksum_asset_is_a_missing_manifest() {
         let manifest =
             manifest_from_response(reqwest::StatusCode::NOT_FOUND, String::new()).unwrap();
-        let decision = verify_download(manifest.as_deref(), "residuum-linux-x86_64", b"bytes");
+        let decision = verify_download(manifest.as_deref(), "blaze-linux-x86_64", b"bytes");
         assert_eq!(decision.unwrap(), ReleaseVerification::Unverified);
     }
 
@@ -1192,7 +1192,7 @@ not-a-hash  ignored
         );
 
         let dir = tempfile::tempdir().unwrap();
-        let exe = dir.path().join("residuum");
+        let exe = dir.path().join("blaze");
         std::fs::write(&exe, b"current").unwrap();
         let refused = install_verified_bytes(&exe, b"new", Err(err)).unwrap_err();
         assert!(rejection_message(&refused).is_some());
@@ -1201,15 +1201,15 @@ not-a-hash  ignored
 
     #[test]
     fn manifest_that_omits_the_asset_or_is_unreadable_refuses_install() {
-        let other = format!("{}  residuum-linux-aarch64\n", sha256_hex(b"other"));
-        let omitted = verify_download(Some(&other), "residuum-linux-x86_64", b"bytes").unwrap_err();
+        let other = format!("{}  blaze-linux-aarch64\n", sha256_hex(b"other"));
+        let omitted = verify_download(Some(&other), "blaze-linux-x86_64", b"bytes").unwrap_err();
         assert!(
             rejection_message(&omitted).is_some_and(|message| message.contains("doesn't include")),
             "a manifest that doesn't list this binary should refuse the install"
         );
 
         let unreadable =
-            verify_download(Some("not a manifest\n"), "residuum-linux-x86_64", b"bytes")
+            verify_download(Some("not a manifest\n"), "blaze-linux-x86_64", b"bytes")
                 .unwrap_err();
         assert!(
             rejection_message(&unreadable).is_some_and(|message| message.contains("unreadable")),
@@ -1261,20 +1261,20 @@ not-a-hash  ignored
     #[test]
     fn live_exe_path_strips_the_deleted_suffix() {
         assert_eq!(
-            live_exe_path(Path::new("/usr/bin/residuum (deleted)")),
-            PathBuf::from("/usr/bin/residuum")
+            live_exe_path(Path::new("/usr/bin/blaze (deleted)")),
+            PathBuf::from("/usr/bin/blaze")
         );
     }
 
     #[test]
     fn live_exe_path_leaves_a_plain_path_alone() {
         assert_eq!(
-            live_exe_path(Path::new("/usr/bin/residuum")),
-            PathBuf::from("/usr/bin/residuum")
+            live_exe_path(Path::new("/usr/bin/blaze")),
+            PathBuf::from("/usr/bin/blaze")
         );
     }
 
-    const SWAP_SCENARIO_DIR: &str = "RESIDUUM_TEST_SWAP_SCENARIO_DIR";
+    const SWAP_SCENARIO_DIR: &str = "BLAZE_TEST_SWAP_SCENARIO_DIR";
 
     /// A self-update renames the running binary aside, and on Linux the
     /// process's own `current_exe` follows the rename to the `.prev` file. A
@@ -1291,7 +1291,7 @@ not-a-hash  ignored
             .unwrap();
         let installed = install_dir
             .path()
-            .join(format!("residuum{}", std::env::consts::EXE_SUFFIX));
+            .join(format!("blaze{}", std::env::consts::EXE_SUFFIX));
         // A link rather than a copy: running a file this process just wrote
         // fails with "Text file busy" when another test thread forks while
         // it is still open for writing.

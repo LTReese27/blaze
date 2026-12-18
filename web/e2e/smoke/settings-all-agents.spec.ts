@@ -75,7 +75,7 @@ test.describe("General", () => {
   });
 });
 
-test.describe("Residuum Cloud", () => {
+test.describe("Blaze Cloud", () => {
   test("with no account it signs in at the relay the config names, and the account shows up when the relay hands the token back", async ({
     page,
     mock,
@@ -85,14 +85,14 @@ test.describe("Residuum Cloud", () => {
     await expect(page.getByText(/Opens agent-residuum.com in a new tab/)).toBeVisible();
     const opened = await recordOpenedTabs(page);
 
-    await page.getByRole("button", { name: "Connect to Residuum Cloud" }).click();
+    await page.getByRole("button", { name: "Connect to Blaze Cloud" }).click();
     await expect
       .poll(opened)
       .toEqual([expect.stringMatching(SIGN_IN_PAGE("https://agent-residuum.com"))]);
 
     await page.getByRole("button", { name: "More options" }).click();
     await page.getByLabel("Relay URL").fill("ws://127.0.0.1:8080/tunnel/v2/register");
-    await page.getByRole("button", { name: "Connect to Residuum Cloud" }).click();
+    await page.getByRole("button", { name: "Connect to Blaze Cloud" }).click();
     await expect
       .poll(opened)
       .toEqual([
@@ -204,7 +204,7 @@ test.describe("Residuum Cloud", () => {
     await expect(page.getByRole("button", { name: "Sign in again" })).toBeVisible();
   });
 
-  test("seen through Residuum Cloud there is no Disconnect, and the page says why", async ({
+  test("seen through Blaze Cloud there is no Disconnect, and the page says why", async ({
     page,
     mock,
   }) => {
@@ -219,7 +219,7 @@ test.describe("Residuum Cloud", () => {
 });
 
 test.describe("Updates", () => {
-  test("Check for updates reads the latest version and says Residuum is up to date", async ({
+  test("Check for updates reads the latest version and says Blaze is up to date", async ({
     page,
   }) => {
     await openSection(page, "updates");

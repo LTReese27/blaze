@@ -74,26 +74,26 @@ export function phaseOf(status: CloudStatusResponse): CloudPhase {
 
 class Refused extends Error {
   constructor(result: ValidateResponse) {
-    super(result.error ?? result.diagnostics?.[0]?.message ?? "Residuum refused the change.");
+    super(result.error ?? result.diagnostics?.[0]?.message ?? "Blaze refused the change.");
   }
 }
 
 type CloudAction = "sign-in" | "disconnect" | "reconnect" | "token";
 
 const ACTION_FAILED: Readonly<Record<CloudAction, string>> = {
-  "sign-in": "Couldn't start signing in to Residuum Cloud.",
-  disconnect: "Couldn't disconnect from Residuum Cloud.",
-  reconnect: "Couldn't reconnect to Residuum Cloud.",
+  "sign-in": "Couldn't start signing in to Blaze Cloud.",
+  disconnect: "Couldn't disconnect from Blaze Cloud.",
+  reconnect: "Couldn't reconnect to Blaze Cloud.",
   token: "Couldn't connect with that token.",
 };
 
 export const SIGN_IN_TAB_BLOCKED =
-  "Your browser blocked the Residuum Cloud sign-in tab. Allow pop-ups for this page (your browser offers it in or beside the address bar), then try again.";
+  "Your browser blocked the Blaze Cloud sign-in tab. Allow pop-ups for this page (your browser offers it in or beside the address bar), then try again.";
 
 function problemOf(kind: CloudAction, err: unknown): string {
   if (err instanceof Refused) return `${ACTION_FAILED[kind]} ${err.message}`;
   if (kind === "disconnect" && err instanceof ApiError && err.status === 403) {
-    return `${ACTION_FAILED[kind]} It can't be done remotely, because nothing could bring Residuum back. Do it on the machine running Residuum.`;
+    return `${ACTION_FAILED[kind]} It can't be done remotely, because nothing could bring Blaze back. Do it on the machine running Blaze.`;
   }
   return userErrorMessage(err, { action: ACTION_FAILED[kind] });
 }

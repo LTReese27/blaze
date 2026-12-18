@@ -30,7 +30,7 @@ describe("composer drafts", () => {
 
     saveDraft("atlas", "");
     expect(readDraft("atlas")).toBe("");
-    expect([...items.keys()]).toEqual(["residuum-draft:scout"]);
+    expect([...items.keys()]).toEqual(["blaze-draft:scout"]);
   });
 
   it("starts empty, and doesn't throw, when storage is blocked", () => {

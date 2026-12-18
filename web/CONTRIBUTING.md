@@ -1,6 +1,6 @@
-# Contributing to the Residuum Web UI
+# Contributing to the Blaze Web UI
 
-This guide covers the Residuum web app, the Svelte 5 single-page app the Rust binary embeds: how to run it without the backend, the checks every change passes, and how it is tested. [AESTHETIC.md](./AESTHETIC.md) covers the visual system.
+This guide covers the Blaze web app, the Svelte 5 single-page app the Rust binary embeds: how to run it without the backend, the checks every change passes, and how it is tested. [AESTHETIC.md](./AESTHETIC.md) covers the visual system.
 
 ## Prerequisites
 
@@ -212,7 +212,7 @@ A test that loads a page for each of many cases (a table of redirects) loops ove
 
 The suite must pass when other suites share the machine and every page load takes seconds longer. A spec that passes only because nothing was slow will fail there. So every step waits for the condition it depends on:
 
-- **Navigate with `page.goto` and `page.reload`.** The fixtures make them return only once the app is usable (`waitForApp` in `e2e/support/app.ts`): shell drawn, hub socket connected, overview loaded, fonts loaded, and the code behind a `?settings=` or `?panel=file:` URL mounted. You never need to wait for the shell before the first action. A test that cuts the hub off changes what "ready" means: later loads expect the "Can't reach Residuum" banner until the test restores it.
+- **Navigate with `page.goto` and `page.reload`.** The fixtures make them return only once the app is usable (`waitForApp` in `e2e/support/app.ts`): shell drawn, hub socket connected, overview loaded, fonts loaded, and the code behind a `?settings=` or `?panel=file:` URL mounted. You never need to wait for the shell before the first action. A test that cuts the hub off changes what "ready" means: later loads expect the "Can't reach Blaze" banner until the test restores it.
 - **Open lazy parts through `e2e/support/lazy.ts`**: `expectSettingsOpen`, `expectPaletteOpen`, `expectFileOpen`, `expectFileRendered` and `expectSetupOpen`. They wait with the longer bound code loading needs and return the part's locator.
 - **No fixed sleeps.** ESLint rejects `waitForTimeout` and any `setTimeout` in `e2e/`. Wait on an element, an attribute, a URL (`expect.poll`), or a response (`page.waitForResponse`, registered before the click that causes it).
 - **Act only on a ready trigger.** A control that opens a menu or dialog is ready once it is visible, enabled and closed (`aria-expanded="false"`), with anything that was closing over it gone.

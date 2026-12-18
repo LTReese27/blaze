@@ -56,7 +56,7 @@ impl Tool for AgentKeysListTool {
         let keys = snapshot.store.list();
         if keys.is_empty() {
             return Ok(ToolResult::success(
-                "no agent keys stored. The user can add one with `residuum agent-keys set <name>` \
+                "no agent keys stored. The user can add one with `blaze agent-keys set <name>` \
                  or in the web UI under Settings → All agents → Saved keys; you can mint one \
                  with exec's `store_output_as`.",
             ));
@@ -215,7 +215,7 @@ mod tests {
             .await
             .unwrap();
         assert!(
-            result.output.contains("residuum agent-keys set"),
+            result.output.contains("blaze agent-keys set"),
             "empty listing should say how keys get added: {}",
             result.output
         );

@@ -196,19 +196,19 @@ fn agent_unavailable_to_browser(agent: &str, error: &LifecycleError) -> Response
             &browser_landing::app_path(&page, &[("notice", AppNotice::AgentStopped.code())]),
             Fallback {
                 title: "Agent stopped",
-                message: "This link needs its agent running. Start the agent in Residuum, then open the link again.",
+                message: "This link needs its agent running. Start the agent in Blaze, then open the link again.",
             },
         ),
         (LifecycleError::NotFound(_), page) => browser_landing::app_redirect(
             page.as_deref().unwrap_or("/home"),
             Fallback {
                 title: "No such agent",
-                message: "There's no agent by that name in Residuum. It may have been renamed or deleted.",
+                message: "There's no agent by that name in Blaze. It may have been renamed or deleted.",
             },
         ),
         (LifecycleError::ShuttingDown(message), _) => browser_landing::fallback_page(
             StatusCode::SERVICE_UNAVAILABLE,
-            &Landing::new("Residuum is shutting down", message.clone()),
+            &Landing::new("Blaze is shutting down", message.clone()),
         ),
         (other, _) => {
             if matches!(other, LifecycleError::Failed(_)) {
@@ -220,7 +220,7 @@ fn agent_unavailable_to_browser(agent: &str, error: &LifecycleError) -> Response
                 StatusCode::INTERNAL_SERVER_ERROR,
                 &Landing::new(
                     "Couldn't open this link",
-                    "Residuum couldn't open this link. Try again, and if it keeps happening, Residuum's logs have the details.",
+                    "Blaze couldn't open this link. Try again, and if it keeps happening, Blaze's logs have the details.",
                 ),
             )
         }

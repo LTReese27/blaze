@@ -31,7 +31,7 @@ trap {
     break
 }
 
-$harnessRoot = 'C:\residuum-harness'
+$harnessRoot = 'C:\blaze-harness'
 New-Item -ItemType Directory -Force $harnessRoot | Out-Null
 
 # Permanent autologon, so a desktop session exists after every boot. The

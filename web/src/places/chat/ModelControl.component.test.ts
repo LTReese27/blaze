@@ -149,7 +149,7 @@ describe("the model and thinking popover", () => {
     });
 
     expect(notifications.history.map((entry) => [entry.kind, entry.message])).toEqual([
-      ["error", "Residuum couldn't apply the new settings and is still using the old ones."],
+      ["error", "Blaze couldn't apply the new settings and is still using the old ones."],
     ]);
   });
 

@@ -1,9 +1,9 @@
 ---
-name: residuum-system
-description: Reference documentation for all Residuum workspace systems — config, memory, heartbeats, inbox, actions, skills, MCP, notifications, background tasks, and subconscious.
+name: blaze-system
+description: Reference documentation for all Blaze workspace systems — config, memory, heartbeats, inbox, actions, skills, MCP, notifications, background tasks, and subconscious.
 ---
 
-# Residuum System Reference
+# Blaze System Reference
 
 This skill provides reference documentation for every major workspace system. Activate it when you need to understand how a system works, what tools are available, or what file formats to use.
 
@@ -13,16 +13,16 @@ This skill provides reference documentation for every major workspace system. Ac
 |--------|-------|-------------|-----------|
 | Config | `write_file`, `edit_file` | `config.toml`, `providers.toml` | [config](references/config.md) |
 | Memory | `memory_search`, `memory_get` | `memory/OBSERVER.md`, `memory/REFLECTOR.md` | [memory-system](references/memory-system.md) |
-| Checkpoints | `workspace_history`, `workspace_restore` | `~/.residuum/hub/checkpoints/` (outside the workspace) | [checkpoints](references/checkpoints.md) |
+| Checkpoints | `workspace_history`, `workspace_restore` | `~/.blaze/hub/checkpoints/` (outside the workspace) | [checkpoints](references/checkpoints.md) |
 | Wiki | `read_file`, `write_file`, `edit_file` | `team/wiki/` (your role page is `team/wiki/agents/<name>.md`) | the `wiki` skill |
 | Workbench | `read_file`, `write_file`, `edit_file` | `team/workbench/` (shared by every agent) | the `workbench` skill |
 | Heartbeats | *(none — runs automatically)* | `HEARTBEAT.yml` | [heartbeats](references/heartbeats.md) |
 | Inbox | `inbox_list`, `inbox_read`, `inbox_archive`, `inbox_restore`, `user_inbox_list` | `user_inbox_add` | [inbox](references/inbox.md) |
 | Scheduled Actions | `schedule_action`, `list_actions`, `cancel_action` | `scheduled_actions.json` | [scheduled-actions](references/scheduled-actions.md) |
 | Skills | `skill_activate`, `skill_deactivate` | per-skill `SKILL.md` | [skills](references/skills.md) |
-| Agent Keys | `agent_keys_list`, `agent_key_delete`, `exec` (`keys`, `store_output_as`) | `residuum agent-keys` CLI, Settings → All agents → Saved keys | [agent-keys](references/agent-keys.md) |
+| Agent Keys | `agent_keys_list`, `agent_key_delete`, `exec` (`keys`, `store_output_as`) | `blaze agent-keys` CLI, Settings → All agents → Saved keys | [agent-keys](references/agent-keys.md) |
 | Team files | `read_file`, `write_file`, `edit_file` (`team/...` paths) | `team/` (shared by every agent) | [team-files](references/team-files.md) |
-| Tool PATH | `exec` (uses it) | `[tools]` in config.toml, `~/.residuum/hub/bin` | [tools](references/tools.md) |
+| Tool PATH | `exec` (uses it) | `[tools]` in config.toml, `~/.blaze/hub/bin` | [tools](references/tools.md) |
 | MCP | *(none — surfaced as regular tools)* | `config/mcp.json` | [mcp](references/mcp.md) |
 | Notifications | `list_endpoints`, `list_conversations`, `switch_endpoint`, `send_message` | `config/channels.toml` | [notifications](references/notifications.md) |
 | Background Tasks | `subagent_spawn`, `list_agents`, `stop_agent`, `message_agent` (also teammates: `agent:<name>`), `agent_create`, `agent_delete` | `[background]` in config.toml (idle timeouts, depth cap; the shared budget and hop limits are in the hub config) | [background-tasks](references/background-tasks.md) |

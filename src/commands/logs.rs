@@ -1,4 +1,4 @@
-use residuum::logging::format::{
+use blaze::logging::format::{
     LogEntry, LogLevel, format_entry, format_entry_colored, meets_level, module_matches, parse_line,
 };
 use residuum_core::util::FatalError;
@@ -221,7 +221,7 @@ pub(super) async fn run_logs_command(args: &LogsArgs) -> Result<(), FatalError> 
                 Err(e) => {
                     println!("error reading log file: {e}");
                     println!(
-                        "  hint: the log file may have been rotated — re-run 'residuum logs --watch' to follow the new file"
+                        "  hint: the log file may have been rotated — re-run 'blaze logs --watch' to follow the new file"
                     );
                     break;
                 }
@@ -248,7 +248,7 @@ mod tests {
 
     fn line(level: &str, fields: &str, spans: &str) -> String {
         format!(
-            r#"{{"timestamp":"2026-09-29T10:00:00Z","level":"{level}","target":"residuum::x","fields":{fields},"spans":{spans}}}"#
+            r#"{{"timestamp":"2026-09-29T10:00:00Z","level":"{level}","target":"blaze::x","fields":{fields},"spans":{spans}}}"#
         )
     }
 

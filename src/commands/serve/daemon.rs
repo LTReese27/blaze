@@ -19,24 +19,24 @@ fn build_child_args(raw: &[String]) -> Vec<String> {
 
 #[tracing::instrument(skip_all)]
 pub(crate) fn run_serve_command(args: &ServeArgs) -> Result<(), FatalError> {
-    use residuum::daemon::read_pid_file;
+    use blaze::daemon::read_pid_file;
 
-    residuum::logging::init_default_tracing();
+    blaze::logging::init_default_tracing();
 
     let residuum_root = residuum_config::residuum_root()?;
     let hub_dir = residuum_config::paths::hub_dir(&residuum_root);
     let pid_path = residuum_config::HubPaths::new(&hub_dir).pid_file();
     let label = "gateway";
 
-    if residuum::daemon::is_pid_locked(&pid_path)? {
-        let pid_msg = residuum::daemon::read_pid_file(&pid_path)
+    if blaze::daemon::is_pid_locked(&pid_path)? {
+        let pid_msg = blaze::daemon::read_pid_file(&pid_path)
             .map_or_else(|_| String::new(), |pid| format!(" (pid {pid})"));
-        println!("residuum: {label} is already running{pid_msg}");
+        println!("blaze: {label} is already running{pid_msg}");
         return Ok(());
     }
 
     if pid_path.exists()
-        && let Err(e) = residuum::daemon::remove_pid_file(&pid_path)
+        && let Err(e) = blaze::daemon::remove_pid_file(&pid_path)
     {
         tracing::warn!(error = %e, "failed to clean stale pid file");
     }
@@ -51,11 +51,11 @@ pub(crate) fn run_serve_command(args: &ServeArgs) -> Result<(), FatalError> {
     }
 
     if needs_setup {
-        println!("welcome to residuum!");
+        println!("welcome to blaze!");
         println!();
-        println!("  it looks like this is your first time running residuum.");
+        println!("  it looks like this is your first time running blaze.");
         println!("  configure your agent at: http://{gateway_addr}");
-        println!("  or run: residuum setup");
+        println!("  or run: blaze setup");
         println!();
     }
 
@@ -65,10 +65,10 @@ pub(crate) fn run_serve_command(args: &ServeArgs) -> Result<(), FatalError> {
     let raw_args: Vec<String> = std::env::args().collect();
     let child_args = build_child_args(&raw_args);
 
-    residuum::daemon::remove_ready_file(&hub_dir);
-    residuum::daemon::clear_startup_error(&hub_dir);
+    blaze::daemon::remove_ready_file(&hub_dir);
+    blaze::daemon::clear_startup_error(&hub_dir);
 
-    let mut child = residuum::daemon::spawn_gateway_process(&exe, &child_args, &hub_dir)
+    let mut child = blaze::daemon::spawn_gateway_process(&exe, &child_args, &hub_dir)
         .map_err(|e| FatalError::Gateway(format!("failed to spawn daemon process: {e}")))?;
 
     if needs_setup {
@@ -85,7 +85,7 @@ pub(crate) fn run_serve_command(args: &ServeArgs) -> Result<(), FatalError> {
                 )));
             }
             Ok(None) => {
-                println!("residuum: setup server starting at http://{gateway_addr}");
+                println!("blaze: setup server starting at http://{gateway_addr}");
                 return Ok(());
             }
             Err(e) => {
@@ -96,34 +96,34 @@ pub(crate) fn run_serve_command(args: &ServeArgs) -> Result<(), FatalError> {
         }
     }
 
-    let ready_path = residuum::daemon::ready_file_path(&hub_dir);
-    let outcome = residuum::daemon::wait_for_ready(
+    let ready_path = blaze::daemon::ready_file_path(&hub_dir);
+    let outcome = blaze::daemon::wait_for_ready(
         &ready_path,
-        residuum::daemon::READINESS_TIMEOUT,
+        blaze::daemon::READINESS_TIMEOUT,
         std::time::Duration::from_millis(100),
         || matches!(child.try_wait(), Ok(None)),
     );
 
     match outcome {
-        residuum::daemon::ReadinessOutcome::Ready => {
+        blaze::daemon::ReadinessOutcome::Ready => {
             let pid_msg = read_pid_file(&pid_path)
                 .map_or_else(|_| String::new(), |pid| format!(" (pid {pid})"));
-            println!("residuum: {label} started at http://{gateway_addr}{pid_msg}");
+            println!("blaze: {label} started at http://{gateway_addr}{pid_msg}");
             Ok(())
         }
-        residuum::daemon::ReadinessOutcome::ProcessExited => {
+        blaze::daemon::ReadinessOutcome::ProcessExited => {
             report_startup_failure(&hub_dir, label, "crashed during startup");
             Err(FatalError::Gateway(format!(
                 "{label} crashed during startup"
             )))
         }
-        residuum::daemon::ReadinessOutcome::TimedOut => {
+        blaze::daemon::ReadinessOutcome::TimedOut => {
             report_startup_failure(
                 &hub_dir,
                 label,
                 &format!(
                     "did not become healthy within {}s",
-                    residuum::daemon::READINESS_TIMEOUT.as_secs()
+                    blaze::daemon::READINESS_TIMEOUT.as_secs()
                 ),
             );
             Err(FatalError::Gateway("daemon startup timed out".to_string()))
@@ -132,13 +132,13 @@ pub(crate) fn run_serve_command(args: &ServeArgs) -> Result<(), FatalError> {
 }
 
 fn report_startup_failure(config_dir: &std::path::Path, label: &str, generic_reason: &str) {
-    match residuum::daemon::read_startup_error(config_dir) {
-        Some(reason) => println!("residuum: {label} failed to start: {reason}"),
-        None => println!("residuum: {label} {generic_reason}"),
+    match blaze::daemon::read_startup_error(config_dir) {
+        Some(reason) => println!("blaze: {label} failed to start: {reason}"),
+        None => println!("blaze: {label} {generic_reason}"),
     }
     println!(
-        "  check logs: residuum logs (stderr also at {})",
-        residuum::daemon::stderr_log_path(config_dir).display()
+        "  check logs: blaze logs (stderr also at {})",
+        blaze::daemon::stderr_log_path(config_dir).display()
     );
 }
 
@@ -152,7 +152,7 @@ mod tests {
 
     #[test]
     fn build_child_args_with_serve_subcommand() {
-        let result = build_child_args(&args(&["residuum", "serve", "--extra", "foo"]));
+        let result = build_child_args(&args(&["blaze", "serve", "--extra", "foo"]));
         assert_eq!(
             result,
             args(&["serve", "--foreground", "--extra", "foo"]),
@@ -162,7 +162,7 @@ mod tests {
 
     #[test]
     fn build_child_args_without_serve_subcommand() {
-        let result = build_child_args(&args(&["residuum", "--extra", "foo"]));
+        let result = build_child_args(&args(&["blaze", "--extra", "foo"]));
         assert_eq!(
             result,
             args(&["serve", "--foreground", "--extra", "foo"]),
@@ -173,7 +173,7 @@ mod tests {
     #[test]
     fn build_child_args_deduplicates_foreground_flag() {
         let result = build_child_args(&args(&[
-            "residuum",
+            "blaze",
             "serve",
             "--foreground",
             "--extra",
@@ -188,7 +188,7 @@ mod tests {
 
     #[test]
     fn build_child_args_only_exe() {
-        let result = build_child_args(&args(&["residuum"]));
+        let result = build_child_args(&args(&["blaze"]));
         assert_eq!(
             result,
             args(&["serve", "--foreground"]),

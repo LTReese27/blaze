@@ -76,7 +76,7 @@ describe("defaultDeviceLabel", () => {
         "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Safari/604.1",
         true,
       ),
-    ).toBe("Residuum app on iPhone");
+    ).toBe("Blaze app on iPhone");
   });
 });
 

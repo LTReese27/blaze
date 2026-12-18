@@ -81,7 +81,7 @@ export function finishedOutcome(run: SessionSummary): string {
     run.completed_at === null ? "" : ` after ${runDuration(run, Date.parse(run.started_at))}`;
   if (run.outcome === "failed") return run.error ? `Failed: ${run.error}` : "Failed";
   if (run.outcome === "cancelled") return `Stopped${took}`;
-  if (run.interrupted) return "Cut short when Residuum stopped";
+  if (run.interrupted) return "Cut short when Blaze stopped";
   return `Finished${took}`;
 }
 

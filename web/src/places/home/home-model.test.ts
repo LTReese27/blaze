@@ -249,9 +249,9 @@ describe("team events", () => {
 
   it("splits a summary around the agent that leads it", () => {
     expect(splitSummary("atlas started", "atlas")).toEqual({ agent: "atlas", rest: " started" });
-    expect(splitSummary("Residuum started", null)).toEqual({
+    expect(splitSummary("Blaze started", null)).toEqual({
       agent: null,
-      rest: "Residuum started",
+      rest: "Blaze started",
     });
   });
 });

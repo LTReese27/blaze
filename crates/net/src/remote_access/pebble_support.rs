@@ -68,7 +68,7 @@ impl PebbleHarness {
 
         let sequence = CONTAINER_SEQUENCE.fetch_add(1, Ordering::Relaxed);
         let unique = format!(
-            "residuum-test-{}-{sequence}-{:08x}",
+            "blaze-test-{}-{sequence}-{:08x}",
             std::process::id(),
             rand::random::<u32>()
         );

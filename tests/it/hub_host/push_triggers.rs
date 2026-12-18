@@ -365,7 +365,7 @@ async fn an_agent_that_crashes_while_running_says_it_stopped_unexpectedly() {
     assert_eq!(str_at(&payload, "title"), "scout stopped unexpectedly");
     assert_eq!(
         str_at(&payload, "body"),
-        "It hit an internal error. Open Residuum to restart it."
+        "It hit an internal error. Open Blaze to restart it."
     );
     assert_eq!(str_at(&payload, "tag"), "failed:scout");
 }

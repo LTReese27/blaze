@@ -103,21 +103,21 @@ describe("model call route", () => {
 
   it("accepts a call from an artifact, and refuses a malformed artifact name", async () => {
     expect(
-      (await complete({ prompt: "hi" }, { "X-Residuum-Artifact": "tip-splitter" })).status,
+      (await complete({ prompt: "hi" }, { "X-Blaze-Artifact": "tip-splitter" })).status,
     ).toBe(200);
-    expect(await complete({ prompt: "hi" }, { "X-Residuum-Artifact": "Not An Artifact" })).toEqual({
+    expect(await complete({ prompt: "hi" }, { "X-Blaze-Artifact": "Not An Artifact" })).toEqual({
       status: 400,
-      body: { error: 'the x-residuum-artifact header must name an artifact, like "wiki-graph"' },
+      body: { error: 'the x-blaze-artifact header must name an artifact, like "wiki-graph"' },
     });
   });
 
   it("takes an artifact's name as the backend does: single hyphens between words, at most 64 characters", async () => {
     for (const name of ["x9", "wiki-graph", "a-b-c", "a".repeat(64)]) {
-      const res = await complete({ prompt: "hi" }, { "X-Residuum-Artifact": name });
+      const res = await complete({ prompt: "hi" }, { "X-Blaze-Artifact": name });
       expect(res.status, name).toBe(200);
     }
     for (const name of ["tip--splitter", "-tip", "tip-", "a".repeat(65), "tip_splitter"]) {
-      const res = await complete({ prompt: "hi" }, { "X-Residuum-Artifact": name });
+      const res = await complete({ prompt: "hi" }, { "X-Blaze-Artifact": name });
       expect(res.status, name).toBe(400);
     }
   });

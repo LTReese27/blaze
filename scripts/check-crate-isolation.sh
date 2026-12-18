@@ -26,8 +26,8 @@ run_check() {
     fi
 }
 
-echo "check-crate-isolation: residuum (root library and binary)"
-run_check cargo check --quiet -p residuum --lib --bins
+echo "check-crate-isolation: blaze (root library and binary)"
+run_check cargo check --quiet -p blaze --lib --bins
 
 for manifest in crates/*/Cargo.toml; do
     [ -f "$manifest" ] || continue

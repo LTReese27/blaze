@@ -191,7 +191,7 @@ async fn handle_atk_login(
         println!("  {url}");
         println!("Redirect port: {port}");
         println!("Once signed in, if remote, forward redirect with:");
-        println!("  residuum teams forward-redirect \"<pasted-url>\"");
+        println!("  blaze teams forward-redirect \"<pasted-url>\"");
     }
     Ok(())
 }
@@ -207,7 +207,7 @@ async fn handle_atk_scaffold(
                 derived
             } else {
                 return Err(FatalError::Config(
-                    "no --endpoint was specified and could not derive a cloud endpoint (is Residuum Cloud connected?); please provide --endpoint <URL>".to_string(),
+                    "no --endpoint was specified and could not derive a cloud endpoint (is Blaze Cloud connected?); please provide --endpoint <URL>".to_string(),
                 ));
             }
         }

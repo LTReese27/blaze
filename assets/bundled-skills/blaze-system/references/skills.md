@@ -72,7 +72,7 @@ Detailed instructions, workflows, and reference material.
 ## Gotchas
 
 - The skill body is injected verbatim — there is no templating or variable substitution.
-- Bundled skills (`residuum-system`, `residuum-getting-started`, `skill-authoring`) are written to `team/skills/` when missing and follow the same format.
+- Bundled skills (`blaze-system`, `blaze-getting-started`, `skill-authoring`) are written to `team/skills/` when missing and follow the same format.
 - Skill names must be unique across all layers. Your own skills override team skills, which override configured-directory skills, of the same name.
 
 When a pattern keeps recurring across conversations, the agent is expected to author a new skill itself rather than re-explaining the same instructions every time. Before authoring or editing a skill, activate the bundled **`skill-authoring`** skill — it holds the full doctrine (create-vs-patch decision, class-level shape, what not to capture, description-length limits) and is not repeated here.

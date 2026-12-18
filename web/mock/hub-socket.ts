@@ -21,7 +21,7 @@ import {
 } from "./sockets";
 
 const UNREADABLE_MESSAGE =
-  "Residuum couldn't read a message from this page. Reload the page if team files or sessions stop updating.";
+  "Blaze couldn't read a message from this page. Reload the page if team files or sessions stop updating.";
 
 export const PRESENCE_FRESH_MS = 60_000;
 

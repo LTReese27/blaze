@@ -11,16 +11,16 @@ async function setVisibility(page: Page, state: "visible" | "hidden"): Promise<v
 
 test("the tab is titled with the agent or place the page is on", async ({ page }) => {
   await page.goto("/agent/atlas");
-  await expect(page).toHaveTitle("atlas · Residuum");
+  await expect(page).toHaveTitle("atlas · Blaze");
 
   await page.goto("/home");
-  await expect(page).toHaveTitle("Residuum");
+  await expect(page).toHaveTitle("Blaze");
 
   await page.goto("/inbox");
-  await expect(page).toHaveTitle("Inbox · Residuum");
+  await expect(page).toHaveTitle("Inbox · Blaze");
 
   await page.goto("/agent/scout/files");
-  await expect(page).toHaveTitle("scout · Residuum");
+  await expect(page).toHaveTitle("scout · Blaze");
 });
 
 test("a hidden tab says the agent is working, then that it finished", async ({ page, mock }) => {
@@ -31,11 +31,11 @@ test("a hidden tab says the agent is working, then that it finished", async ({ p
   await sendFromComposer(composer);
 
   await setVisibility(page, "hidden");
-  await expect(page).toHaveTitle("(2) atlas is working · Residuum");
+  await expect(page).toHaveTitle("(2) atlas is working · Blaze");
 
   await mock.post("/api/mock/turn-hold", { data: { held: false } });
-  await expect(page).toHaveTitle("(2) atlas finished · Residuum");
+  await expect(page).toHaveTitle("(2) atlas finished · Blaze");
 
   await setVisibility(page, "visible");
-  await expect(page).toHaveTitle("atlas · Residuum");
+  await expect(page).toHaveTitle("atlas · Blaze");
 });

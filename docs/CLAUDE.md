@@ -13,7 +13,7 @@
 
 ## Where things go
 
-- A system's behavior changed → update the matching file in `systems-usage/`, and its mirror under `assets/bundled-skills/residuum-system/references/`.
+- A system's behavior changed → update the matching file in `systems-usage/`, and its mirror under `assets/bundled-skills/blaze-system/references/`.
 - Writing up work that hasn't been built → `design/`. Delete the design doc once the work ships and `systems-usage/` describes the result (git holds history).
 - A document no longer describes the system → delete it cleanly rather than annotating or archiving it.
 
@@ -21,5 +21,5 @@ Documents describe the system as it is now. Do not leave point-in-time content �
 
 ## Other current references
 
-- `assets/bundled-skills/residuum-system/references/` — bundled skill references, shipped in the binary and kept in sync with `systems-usage/`
+- `assets/bundled-skills/blaze-system/references/` — bundled skill references, shipped in the binary and kept in sync with `systems-usage/`
 - The code itself

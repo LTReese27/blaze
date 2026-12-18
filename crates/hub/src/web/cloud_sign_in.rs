@@ -1,4 +1,4 @@
-//! Sign-ins to Residuum Cloud that this install started.
+//! Sign-ins to Blaze Cloud that this install started.
 //!
 //! `/cloud/callback` stores the token it is handed and switches the tunnel on,
 //! and it is a plain `GET` that any web page can send the browser to. Without
@@ -158,7 +158,7 @@ pub(crate) async fn api_cloud_connect(
             );
             return connect_refused(
                 StatusCode::INTERNAL_SERVER_ERROR,
-                "Residuum couldn't start a sign-in, because this computer's random number source failed. Try again; if it keeps failing, the details are in Residuum's logs.",
+                "Blaze couldn't start a sign-in, because this computer's random number source failed. Try again; if it keeps failing, the details are in Blaze's logs.",
             );
         }
     };

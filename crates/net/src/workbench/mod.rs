@@ -246,7 +246,7 @@ pub(crate) fn inject_sdk(html: &str, artifact: &str, sdk: SdkContext) -> String 
         .unwrap_or(0);
 
     let context = format!(
-        "const __RESIDUUM_ARTIFACT__={};const __RESIDUUM_VERSION__={};const __RESIDUUM_FEATURES__={};",
+        "const __BLAZE_ARTIFACT__={};const __BLAZE_VERSION__={};const __BLAZE_FEATURES__={};",
         embed_as_script_json(artifact),
         embed_as_script_json(sdk.version),
         embed_as_script_json(sdk.features),
@@ -529,7 +529,7 @@ mod tests {
             out.get(..script_at).unwrap(),
             "<!doctype html><html><head lang=x>"
         );
-        assert!(out.contains("window.residuum"));
+        assert!(out.contains("window.blaze"));
         assert!(out.ends_with("<title>t</title></head></html>"));
     }
 
@@ -574,15 +574,15 @@ mod tests {
                 features: &["workspace-tree", "model-complete"],
             },
         );
-        assert!(out.contains(r#"<script>{const __RESIDUUM_ARTIFACT__="pricing-explorer";"#));
+        assert!(out.contains(r#"<script>{const __BLAZE_ARTIFACT__="pricing-explorer";"#));
         // Windows checkouts may give the SDK source CRLF line endings.
         assert!(
             out.replace("\r\n", "\n").contains("})();\n}</script>"),
             "context constants stay block-scoped to the SDK"
         );
-        assert!(out.contains(r#"const __RESIDUUM_VERSION__="2026.09.23";"#));
+        assert!(out.contains(r#"const __BLAZE_VERSION__="2026.09.23";"#));
         assert!(
-            out.contains(r#"const __RESIDUUM_FEATURES__=["workspace-tree","model-complete"];"#)
+            out.contains(r#"const __BLAZE_FEATURES__=["workspace-tree","model-complete"];"#)
         );
     }
 
@@ -717,7 +717,7 @@ mod tests {
         assert!(
             String::from_utf8(body_to_bytes(index.body).await)
                 .unwrap()
-                .contains("window.residuum")
+                .contains("window.blaze")
         );
 
         let script = read_artifact_file(p, "graph", "lib/app.js", SDK)
@@ -730,7 +730,7 @@ mod tests {
         assert!(
             String::from_utf8(body_to_bytes(nested.body).await)
                 .unwrap()
-                .contains("window.residuum")
+                .contains("window.blaze")
         );
 
         assert!(matches!(

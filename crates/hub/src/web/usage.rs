@@ -281,7 +281,7 @@ async fn load_records(
         .map_err(|e| {
             tracing::error!(error = ?e, "failed to read the usage records");
             FileRouteError::internal(
-                "couldn't read the usage records; the details are in Residuum's logs",
+                "couldn't read the usage records; the details are in Blaze's logs",
             )
         })
 }

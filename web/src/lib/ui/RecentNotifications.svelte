@@ -95,7 +95,7 @@
     <EmptyState>Cleared {plural(lastClear.count)}.</EmptyState>
   {:else}
     <EmptyState
-      >Nothing yet. Errors and notices from Residuum and your agents show up here.</EmptyState
+      >Nothing yet. Errors and notices from Blaze and your agents show up here.</EmptyState
     >
   {/if}
 </Dialog>

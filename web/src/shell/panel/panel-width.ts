@@ -5,7 +5,7 @@ export const PANEL_MAX_SHARE = 0.5;
 export const PANEL_STEP = 16;
 export const PANEL_LARGE_STEP = 64;
 
-const STORAGE_KEY = "residuum-panel-width";
+const STORAGE_KEY = "blaze-panel-width";
 
 export function panelMaxWidth(viewportWidth: number): number {
   return Math.max(PANEL_MIN_WIDTH, Math.floor(viewportWidth * PANEL_MAX_SHARE));

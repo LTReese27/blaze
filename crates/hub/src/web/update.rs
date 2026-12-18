@@ -123,7 +123,7 @@ pub(crate) async fn api_update_apply(
         tracing::error!(version = %version, "update installed but the restart signal could not be sent");
         (
             StatusCode::INTERNAL_SERVER_ERROR,
-            "The update was installed, but residuum couldn't restart itself. Restart it to finish updating.".to_string(),
+            "The update was installed, but blaze couldn't restart itself. Restart it to finish updating.".to_string(),
         )
     })?;
 

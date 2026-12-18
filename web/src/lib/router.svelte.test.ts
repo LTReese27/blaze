@@ -47,7 +47,7 @@ async function boot(url: string, lastAgent: string | null = null): Promise<Harne
   vi.restoreAllMocks();
   vi.resetModules();
   localStorage.clear();
-  if (lastAgent !== null) localStorage.setItem("residuum-last-agent", lastAgent);
+  if (lastAgent !== null) localStorage.setItem("blaze-last-agent", lastAgent);
   window.history.replaceState(null, "", url);
 
   const { router } = await import("./router.svelte");
@@ -306,15 +306,15 @@ describe("the bound agent", () => {
 
   it("remembers an agent once it is known to exist, not before", async () => {
     const page = await boot("/agent/atlas", "scout");
-    expect(localStorage.getItem("residuum-last-agent")).toBe("scout");
+    expect(localStorage.getItem("blaze-last-agent")).toBe("scout");
     page.router.setKnownAgents(["atlas", "scout"]);
-    expect(localStorage.getItem("residuum-last-agent")).toBe("atlas");
+    expect(localStorage.getItem("blaze-last-agent")).toBe("atlas");
   });
 
   it("remembers the agent the user navigates to", async () => {
     const page = await boot("/home");
     await page.router.openPlace(chat("atlas"));
-    expect(localStorage.getItem("residuum-last-agent")).toBe("atlas");
+    expect(localStorage.getItem("blaze-last-agent")).toBe("atlas");
   });
 });
 

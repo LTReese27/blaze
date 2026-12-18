@@ -122,7 +122,7 @@ impl PathPolicy {
                 .is_some_and(|name| REGENERATED_TEMPLATE_NAMES.contains(&name));
             if is_regenerated_template {
                 return Err(format!(
-                    "writes to {} are not allowed — Residuum regenerates this reference \
+                    "writes to {} are not allowed — Blaze regenerates this reference \
                      template from its own defaults on every startup, so an edit here would \
                      look like it worked and then be silently overwritten. Edit config.toml or \
                      providers.toml instead, which are writable",

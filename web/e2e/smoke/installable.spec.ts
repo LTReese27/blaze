@@ -267,7 +267,7 @@ test.describe("Install app on an iPhone", () => {
     await page.keyboard.press("Enter");
     await expect(palette).toBeHidden();
 
-    const steps = page.getByRole("dialog", { name: "Add Residuum to your Home Screen" });
+    const steps = page.getByRole("dialog", { name: "Add Blaze to your Home Screen" });
     await expect(steps).toBeVisible();
     await expect(steps.getByText("Add to Home Screen", { exact: true })).toBeVisible();
 

@@ -130,7 +130,7 @@ pub fn build_agent_card(file: &AgentCardFile, runtime: &CardRuntime) -> a2a::Age
         "bearer".to_string(),
         a2a::SecurityScheme::HttpAuth(a2a::HttpAuthSecurityScheme {
             scheme: "Bearer".to_string(),
-            description: Some("A caller key minted with `residuum a2a keys create`".to_string()),
+            description: Some("A caller key minted with `blaze a2a keys create`".to_string()),
             bearer_format: None,
         }),
     );
@@ -210,7 +210,7 @@ impl CardState {
                 "failed to load agent card; serving a minimal fallback until it's fixed"
             );
             let fallback = AgentCardFile {
-                name: "Residuum agent".to_string(),
+                name: "Blaze agent".to_string(),
                 description: "A personal AI agent.".to_string(),
                 skills: Vec::new(),
                 default_input_modes: None,

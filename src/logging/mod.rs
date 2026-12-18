@@ -214,7 +214,7 @@ mod tests {
             })
             .unwrap_or_default();
 
-        let mut names = vec!["residuum".to_string()];
+        let mut names = vec!["blaze".to_string()];
         for pattern in patterns {
             let member_dirs: Vec<PathBuf> = match pattern.strip_suffix("/*") {
                 Some(parent) => std::fs::read_dir(root.join(parent))
@@ -265,8 +265,14 @@ mod tests {
     #[test]
     fn log_level_filter_strings() {
         assert_eq!(LogLevel::Info.filter_str(), "info");
-        assert_eq!(LogLevel::Debug.filter_str(), "residuum=debug,warn");
-        assert_eq!(LogLevel::Trace.filter_str(), "residuum=trace,warn");
+        assert_eq!(
+            LogLevel::Debug.filter_str(),
+            "blaze=debug,residuum_=debug,warn"
+        );
+        assert_eq!(
+            LogLevel::Trace.filter_str(),
+            "blaze=trace,residuum_=trace,warn"
+        );
     }
 
     #[test]

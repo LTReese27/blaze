@@ -250,7 +250,7 @@ describe("the list", () => {
     listAnswer = () => fail(500);
     await store.show({ folder: "sent", agent: null });
     expect(store.loaded).toBe(false);
-    expect(store.loadError).toMatch(/^Couldn't load your sent messages\. Residuum ran into/);
+    expect(store.loadError).toMatch(/^Couldn't load your sent messages\. Blaze ran into/);
 
     listAnswer = () => page([summary(ID)]);
     await store.reload();
@@ -267,7 +267,7 @@ describe("the list", () => {
     await store.loadMore();
 
     expect(store.moreError).toMatch(
-      /^Couldn't load older conversations\. Residuum isn't reachable/,
+      /^Couldn't load older conversations\. Blaze isn't reachable/,
     );
     expect(store.threads).toHaveLength(1);
     expect(store.next).toBe("cursor-1");
@@ -673,7 +673,7 @@ describe("archiving and restoring", () => {
     expect(store.threads).toHaveLength(1);
     expect(store.problems[ID]).toEqual({
       action: "archive",
-      message: expect.stringMatching(/^Couldn't archive it\. Residuum ran into/) as string,
+      message: expect.stringMatching(/^Couldn't archive it\. Blaze ran into/) as string,
     });
 
     actionAnswer = () => new Response(null, { status: 204 });

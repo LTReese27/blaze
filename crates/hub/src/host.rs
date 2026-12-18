@@ -48,7 +48,7 @@ const PATCH_RELOAD_TIMEOUT: Duration = Duration::from_secs(30);
 
 const GRACEFUL_RESTART_TIMEOUT: Duration = Duration::from_secs(300);
 
-const SHUTTING_DOWN: &str = "Residuum is shutting down";
+const SHUTTING_DOWN: &str = "Blaze is shutting down";
 
 fn teams_section_is_configured(doc: &toml_edit::DocumentMut) -> bool {
     let Some(teams) = doc.get("teams") else {

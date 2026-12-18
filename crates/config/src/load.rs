@@ -207,7 +207,7 @@ fn find_providers_path(agent_config_dir: &Path) -> Result<PathBuf, FatalError> {
     }
 
     Err(FatalError::Config(format!(
-        "providers.toml not found at {}; run 'residuum setup' to create it",
+        "providers.toml not found at {}; run 'blaze setup' to create it",
         providers_path.display()
     )))
 }
@@ -292,7 +292,7 @@ mod tests {
             push: super::super::HubPushConfig::default(),
             system_one: None,
             pricing: std::collections::BTreeMap::new(),
-            config_dir: std::env::temp_dir().join("residuum-test-load-hub"),
+            config_dir: std::env::temp_dir().join("blaze-test-load-hub"),
             load_notices: Vec::new(),
         }
     }

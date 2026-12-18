@@ -12,36 +12,36 @@ pub(super) struct UpdateArgs {
 pub(super) async fn run_update_command(args: &UpdateArgs) -> Result<(), FatalError> {
     use residuum_hub::update;
 
-    let current = residuum::BUILD_INFO.version;
-    println!("residuum: checking for updates...");
+    let current = blaze::BUILD_INFO.version;
+    println!("blaze: checking for updates...");
 
     let latest = update::fetch_latest_version().await?;
 
     if update::is_up_to_date(current, &latest) {
-        println!("residuum: already up to date ({current})");
+        println!("blaze: already up to date ({current})");
         return Ok(());
     }
 
-    println!("residuum: current version: {current}");
-    println!("residuum: latest version:  {latest}");
+    println!("blaze: current version: {current}");
+    println!("blaze: latest version:  {latest}");
 
     if args.check {
         return Ok(());
     }
 
-    println!("residuum: downloading and installing {latest}...");
+    println!("blaze: downloading and installing {latest}...");
 
     let installed = update::download_and_install(current, &latest).await?;
-    println!("residuum: updated to {latest}");
+    println!("blaze: updated to {latest}");
     if installed.verification == update::ReleaseVerification::Unverified {
         println!(
-            "residuum: this update couldn't be verified — the release had no checksum to check the download against"
+            "blaze: this update couldn't be verified — the release had no checksum to check the download against"
         );
     }
 
-    if let Ok(pid_path) = residuum::daemon::pid_file_path()
-        && let Ok(pid) = residuum::daemon::read_pid_file(&pid_path)
-        && residuum::daemon::is_process_running(pid)
+    if let Ok(pid_path) = blaze::daemon::pid_file_path()
+        && let Ok(pid) = blaze::daemon::read_pid_file(&pid_path)
+        && blaze::daemon::is_process_running(pid)
     {
         if args.yes {
             let gateway_addr = super::resolve_gateway_addr(&residuum_config::residuum_root()?);
@@ -52,23 +52,23 @@ pub(super) async fn run_update_command(args: &UpdateArgs) -> Result<(), FatalErr
             };
             match response {
                 Ok(resp) if resp.status().is_success() => {
-                    println!("residuum: restart signal sent to gateway (pid {pid})");
+                    println!("blaze: restart signal sent to gateway (pid {pid})");
                 }
                 Ok(resp) => {
                     println!(
-                        "residuum: failed to signal gateway restart (status {}) — restart it manually",
+                        "blaze: failed to signal gateway restart (status {}) — restart it manually",
                         resp.status()
                     );
                 }
                 Err(e) => {
                     println!(
-                        "residuum: failed to signal gateway restart ({e}) — restart it manually"
+                        "blaze: failed to signal gateway restart ({e}) — restart it manually"
                     );
                 }
             }
         } else {
             println!(
-                "residuum: gateway is still running (pid {pid}) — restart it to use the new version"
+                "blaze: gateway is still running (pid {pid}) — restart it to use the new version"
             );
         }
     }

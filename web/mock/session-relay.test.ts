@@ -27,7 +27,7 @@ describe("the hub socket's session relay", () => {
   async function startSession(agent: string, artifact: string): Promise<string> {
     const res = await fetchJson(`${mock.baseUrl}/api/agents/${agent}/sessions`, {
       method: "POST",
-      headers: { "Content-Type": "application/json", "X-Residuum-Artifact": artifact },
+      headers: { "Content-Type": "application/json", "X-Blaze-Artifact": artifact },
       body: JSON.stringify({ prompt: "Draft the page." }),
     });
     expect(res.status).toBe(202);
@@ -185,7 +185,7 @@ describe("the hub socket's session relay", () => {
         `${mock.baseUrl}/api/agents/atlas/sessions/${followed}/messages`,
         {
           method: "POST",
-          headers: { "Content-Type": "application/json", "X-Residuum-Artifact": "tip-splitter" },
+          headers: { "Content-Type": "application/json", "X-Blaze-Artifact": "tip-splitter" },
           body: JSON.stringify({ content: "Add a tip field." }),
         },
       );
@@ -209,7 +209,7 @@ describe("the hub socket's session relay", () => {
 
       await fetchJson(`${mock.baseUrl}/api/agents/atlas/sessions/${address}/messages`, {
         method: "POST",
-        headers: { "Content-Type": "application/json", "X-Residuum-Artifact": "tip-splitter" },
+        headers: { "Content-Type": "application/json", "X-Blaze-Artifact": "tip-splitter" },
         body: JSON.stringify({ content: "Add a tip field." }),
       });
       expect(await relayedWithin(hubSocket, 200)).toEqual([]);

@@ -12,27 +12,27 @@ const QUIET: TabTitleInput = {
 
 describe("tabTitle", () => {
   it("names the subject and the app", () => {
-    expect(tabTitle(QUIET)).toBe("atlas · Residuum");
-    expect(tabTitle({ ...QUIET, subject: null })).toBe("Residuum");
+    expect(tabTitle(QUIET)).toBe("atlas · Blaze");
+    expect(tabTitle({ ...QUIET, subject: null })).toBe("Blaze");
   });
 
   it("adds no markers while the tab is visible, whatever is going on", () => {
     expect(tabTitle({ ...QUIET, unread: 4, working: true, finished: true })).toBe(
-      "atlas · Residuum",
+      "atlas · Blaze",
     );
   });
 
   it("leads with the unread count while the tab is hidden", () => {
-    expect(tabTitle({ ...QUIET, hidden: true, unread: 2 })).toBe("(2) atlas · Residuum");
-    expect(tabTitle({ ...QUIET, hidden: true, unread: 2, subject: null })).toBe("(2) Residuum");
-    expect(tabTitle({ ...QUIET, hidden: true, unread: 0 })).toBe("atlas · Residuum");
+    expect(tabTitle({ ...QUIET, hidden: true, unread: 2 })).toBe("(2) atlas · Blaze");
+    expect(tabTitle({ ...QUIET, hidden: true, unread: 2, subject: null })).toBe("(2) Blaze");
+    expect(tabTitle({ ...QUIET, hidden: true, unread: 0 })).toBe("atlas · Blaze");
   });
 
   it("says the agent is working, or has finished, while the tab is hidden", () => {
-    expect(tabTitle({ ...QUIET, hidden: true, working: true })).toBe("atlas is working · Residuum");
-    expect(tabTitle({ ...QUIET, hidden: true, finished: true })).toBe("atlas finished · Residuum");
+    expect(tabTitle({ ...QUIET, hidden: true, working: true })).toBe("atlas is working · Blaze");
+    expect(tabTitle({ ...QUIET, hidden: true, finished: true })).toBe("atlas finished · Blaze");
     expect(tabTitle({ ...QUIET, hidden: true, working: true, finished: true, unread: 1 })).toBe(
-      "(1) atlas is working · Residuum",
+      "(1) atlas is working · Blaze",
     );
   });
 });

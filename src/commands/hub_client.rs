@@ -3,7 +3,7 @@ use serde::de::DeserializeOwned;
 
 use residuum_core::util::FatalError;
 
-const NOT_RUNNING_MESSAGE: &str = "Residuum isn't running. Start it with `residuum serve`.";
+const NOT_RUNNING_MESSAGE: &str = "Blaze isn't running. Start it with `blaze serve`.";
 
 const REQUEST_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(180);
 
@@ -23,7 +23,7 @@ impl HubClient {
             .build()
             .map_err(|e| {
                 tracing::error!(error = %e, "failed to build HTTP client");
-                user_error("Couldn't set up the connection to Residuum.".to_string())
+                user_error("Couldn't set up the connection to Blaze.".to_string())
             })?;
         Ok(Self {
             addr: addr.to_string(),
@@ -58,7 +58,7 @@ impl HubClient {
         response.json::<T>().await.map_err(|e| {
             tracing::error!(error = %e, path, "failed to decode hub response");
             user_error(
-                "Residuum sent a response this version of the CLI doesn't understand. Update the CLI and the daemon to the same version."
+                "Blaze sent a response this version of the CLI doesn't understand. Update the CLI and the daemon to the same version."
                     .to_string(),
             )
         })
@@ -80,7 +80,7 @@ impl HubClient {
             tracing::warn!(error = %e, addr = %self.addr, path, %method, "hub request failed");
             if e.is_timeout() {
                 user_error(
-                    "Residuum didn't respond in time. Check `residuum logs` for details."
+                    "Blaze didn't respond in time. Check `blaze logs` for details."
                         .to_string(),
                 )
             } else {
@@ -104,11 +104,11 @@ impl HubClient {
             return Err(user_error(match (status.as_u16(), server_message) {
                 (400 | 404 | 409, Some(message)) => capitalize(&message),
                 (_, Some(message)) => format!(
-                    "Residuum couldn't complete the request ({}): {message}",
+                    "Blaze couldn't complete the request ({}): {message}",
                     status.as_u16()
                 ),
                 (code, None) => format!(
-                    "Residuum couldn't complete the request (status {code}). Check `residuum logs` for details."
+                    "Blaze couldn't complete the request (status {code}). Check `blaze logs` for details."
                 ),
             }));
         }

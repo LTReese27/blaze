@@ -47,7 +47,7 @@ pub struct HubHttpState {
     pub overview: Arc<TeamOverview>,
     pub agent_changes: Arc<AgentChangeFeed>,
     pub system_one: Arc<SystemOneService>,
-    /// Which browsers may reach this install through Residuum Cloud.
+    /// Which browsers may reach this install through Blaze Cloud.
     pub pairing: residuum_net::pairing::DevicePairing,
     pub remote_access: residuum_net::remote_access::slot::RemoteAccessSlot,
     pub uploads: UploadStore,

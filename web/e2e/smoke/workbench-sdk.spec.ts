@@ -3,7 +3,7 @@ import { ARTIFACT_REFUSAL_MESSAGE } from "../../mock/artifacts-origin";
 import type { Frame, Sdk } from "../../src/test/workbench-sdk";
 import { artifactsOrigin, expect, test, type MockControls } from "../support/fixtures";
 
-type ProbeWindow = Window & { residuum: Sdk; seen: Frame[]; marker?: string };
+type ProbeWindow = Window & { blaze: Sdk; seen: Frame[]; marker?: string };
 
 const PROBE = "sdk-probe";
 const PROBE_FILE = `team/workbench/${PROBE}.html`;
@@ -20,7 +20,7 @@ async function connected(page: Page): Promise<void> {
   await page.evaluate(
     () =>
       new Promise<void>((resolve) => {
-        (window as unknown as ProbeWindow).residuum.on("connection", (frame) => {
+        (window as unknown as ProbeWindow).blaze.on("connection", (frame) => {
           if (frame.state === "connected") resolve();
         });
       }),
@@ -52,7 +52,7 @@ async function seen(page: Page): Promise<Frame[]> {
   return page.evaluate(() => (window as unknown as ProbeWindow).seen);
 }
 
-test.describe("residuum.fetch", () => {
+test.describe("blaze.fetch", () => {
   test("reaches the hub, the team and a named agent on the page's own origin", async ({
     page,
     mock,
@@ -60,9 +60,9 @@ test.describe("residuum.fetch", () => {
     const sent = apiRequests(page);
     await openProbe(page, mock);
     const answers = await page.evaluate(async () => {
-      const { residuum } = window as unknown as ProbeWindow;
-      const statusOf = async (path: string): Promise<number> => (await residuum.fetch(path)).status;
-      const artifacts = (await (await residuum.fetch("/api/team/workbench/artifacts")).json()) as {
+      const { blaze } = window as unknown as ProbeWindow;
+      const statusOf = async (path: string): Promise<number> => (await blaze.fetch(path)).status;
+      const artifacts = (await (await blaze.fetch("/api/team/workbench/artifacts")).json()) as {
         name: string;
       }[];
       return {
@@ -87,7 +87,7 @@ test.describe("residuum.fetch", () => {
     ]);
     for (const request of calls) {
       expect(new URL(request.url()).origin).toBe(artifactsOrigin());
-      expect(request.headers()["x-residuum-artifact"]).toBe(PROBE);
+      expect(request.headers()["x-blaze-artifact"]).toBe(PROBE);
     }
   });
 
@@ -98,7 +98,7 @@ test.describe("residuum.fetch", () => {
     const sent = apiRequests(page);
     await openProbe(page, mock);
     const answer = await page.evaluate(async () => {
-      const resp = await (window as unknown as ProbeWindow).residuum.fetch("/api/status");
+      const resp = await (window as unknown as ProbeWindow).blaze.fetch("/api/status");
       return { status: resp.status, body: (await resp.json()) as { error: string } };
     });
     expect(answer.status).toBe(400);
@@ -109,9 +109,9 @@ test.describe("residuum.fetch", () => {
   test("gets 403 from a route on the block list", async ({ page, mock }) => {
     await openProbe(page, mock);
     const answers = await page.evaluate(async () => {
-      const { residuum } = window as unknown as ProbeWindow;
+      const { blaze } = window as unknown as ProbeWindow;
       const refused = async (path: string): Promise<[number, unknown]> => {
-        const resp = await residuum.fetch(path, { method: "POST" });
+        const resp = await blaze.fetch(path, { method: "POST" });
         return [resp.status, await resp.json()];
       };
       return [await refused("/api/hub/shutdown"), await refused("/api/shutdown")];
@@ -133,10 +133,10 @@ test.describe("residuum.fetch", () => {
       modelCalls.push(route);
     });
     await page.evaluate(() => {
-      const { residuum } = window as unknown as ProbeWindow;
-      for (let i = 0; i < 10; i += 1) void residuum.fetch(`/api/hub/status?n=${String(i)}`);
+      const { blaze } = window as unknown as ProbeWindow;
+      for (let i = 0; i < 10; i += 1) void blaze.fetch(`/api/hub/status?n=${String(i)}`);
       for (let i = 0; i < 6; i += 1) {
-        void residuum.ask(`Question ${String(i)}`, { agent: "atlas" }).catch(() => undefined);
+        void blaze.ask(`Question ${String(i)}`, { agent: "atlas" }).catch(() => undefined);
       }
     });
     await expect.poll(() => ordinary.length).toBe(8);
@@ -156,7 +156,7 @@ test.describe("residuum.fetch", () => {
   });
 });
 
-test.describe("residuum.on and residuum.watch", () => {
+test.describe("blaze.on and blaze.watch", () => {
   test("a top-level on of an agent's frame type throws, pointing at agent(name).on", async ({
     page,
     mock,
@@ -164,14 +164,14 @@ test.describe("residuum.on and residuum.watch", () => {
     await openProbe(page, mock);
     const thrown = await page.evaluate(() => {
       try {
-        (window as unknown as ProbeWindow).residuum.on("turn_started", () => undefined);
+        (window as unknown as ProbeWindow).blaze.on("turn_started", () => undefined);
         return null;
       } catch (err) {
         return { name: (err as Error).name, message: (err as Error).message };
       }
     });
     expect(thrown?.name).toBe("TypeError");
-    expect(thrown?.message).toContain('residuum.agent("<name>").on("turn_started", handler)');
+    expect(thrown?.message).toContain('blaze.agent("<name>").on("turn_started", handler)');
   });
 
   test("a top-level watch of a path outside the team throws, pointing at agent(name).watch", async ({
@@ -181,14 +181,14 @@ test.describe("residuum.on and residuum.watch", () => {
     await openProbe(page, mock);
     const thrown = await page.evaluate(() => {
       try {
-        (window as unknown as ProbeWindow).residuum.watch("notes", () => undefined);
+        (window as unknown as ProbeWindow).blaze.watch("notes", () => undefined);
         return null;
       } catch (err) {
         return { name: (err as Error).name, message: (err as Error).message };
       }
     });
     expect(thrown?.name).toBe("TypeError");
-    expect(thrown?.message).toContain('residuum.agent("<name>").watch("notes", handler)');
+    expect(thrown?.message).toContain('blaze.agent("<name>").watch("notes", handler)');
   });
 
   test("watch follows a team prefix with no agent involved", async ({ page, mock }) => {
@@ -196,7 +196,7 @@ test.describe("residuum.on and residuum.watch", () => {
     await page.evaluate(() => {
       const w = window as unknown as ProbeWindow;
       w.seen = [];
-      w.residuum.watch("team/notes", (frame) => w.seen.push(frame));
+      w.blaze.watch("team/notes", (frame) => w.seen.push(frame));
     });
     let edit = 0;
     await expect
@@ -235,7 +235,7 @@ test.describe("residuum.on and residuum.watch", () => {
         new Promise<void>((resolve) => {
           const w = window as unknown as ProbeWindow;
           w.seen = [];
-          const atlas = w.residuum.agent("atlas");
+          const atlas = w.blaze.agent("atlas");
           atlas.on("*", (frame) => w.seen.push(frame));
           atlas.on("connection", (frame) => {
             if (frame.state === "connected") resolve();
@@ -285,7 +285,7 @@ test.describe("residuum.on and residuum.watch", () => {
     await page.evaluate(() => {
       const w = window as unknown as ProbeWindow;
       w.seen = [];
-      w.residuum.agent("atlas").watch("notes", (frame) => w.seen.push(frame));
+      w.blaze.agent("atlas").watch("notes", (frame) => w.seen.push(frame));
     });
     let edit = 0;
     await expect
@@ -319,7 +319,7 @@ test.describe("residuum.on and residuum.watch", () => {
   });
 });
 
-test.describe("residuum.sessions", () => {
+test.describe("blaze.sessions", () => {
   test("start follows a session on an agent the page has no socket to, from its first frame", async ({
     page,
     mock,
@@ -330,7 +330,7 @@ test.describe("residuum.sessions", () => {
     const handle = await page.evaluate(async () => {
       const w = window as unknown as ProbeWindow;
       w.seen = [];
-      const session = await w.residuum.sessions.start({
+      const session = await w.blaze.sessions.start({
         agent: "atlas",
         prompt: "Tidy the wiki index.",
       });
@@ -365,7 +365,7 @@ test.describe("residuum.sessions", () => {
     const state = await page.evaluate(
       () =>
         new Promise<unknown>((resolve) => {
-          (window as unknown as ProbeWindow).residuum.on("connection", (frame) => {
+          (window as unknown as ProbeWindow).blaze.on("connection", (frame) => {
             resolve(frame.state);
           });
         }),
@@ -373,7 +373,7 @@ test.describe("residuum.sessions", () => {
     expect(state).toBe("disconnected");
 
     const outcome = page.evaluate(() =>
-      (window as unknown as ProbeWindow).residuum.sessions
+      (window as unknown as ProbeWindow).blaze.sessions
         .start({ agent: "atlas", prompt: "Tidy the wiki index." })
         .then(
           () => "started",
@@ -393,7 +393,7 @@ test.describe("residuum.sessions", () => {
     const address = await page.evaluate(async () => {
       const w = window as unknown as ProbeWindow;
       w.seen = [];
-      const session = await w.residuum.sessions.start({
+      const session = await w.blaze.sessions.start({
         agent: "atlas",
         prompt: "Watch the wiki.",
       });
@@ -435,7 +435,7 @@ test.describe("live reload", () => {
       const w = window as unknown as ProbeWindow;
       w.seen = [];
       w.marker = "first load";
-      w.residuum.on("artifact_updated", (frame) => w.seen.push(frame));
+      w.blaze.on("artifact_updated", (frame) => w.seen.push(frame));
     });
     await writeProbe(mock, "SDK probe, edited");
     await expect.poll(() => seen(page)).toEqual([{ type: "artifact_updated", name: PROBE }]);

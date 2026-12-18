@@ -23,7 +23,7 @@ const PRE_AUTH_POSTS: [&str; 4] = [
 ];
 const HANDOFF_API_PATH: &str = "/api/hub/pairing/handoff";
 
-const CROSS_SITE_MESSAGE: &str = "This request came from another website and was blocked. Open Residuum directly to make changes.";
+const CROSS_SITE_MESSAGE: &str = "This request came from another website and was blocked. Open Blaze directly to make changes.";
 
 pub(crate) const DEVICE_REQUIRED_CODE: &str = "device_required";
 
@@ -62,7 +62,7 @@ pub async fn device_gate(State(gate): State<GateState>, mut req: Request, next: 
             path = %req.uri().path(),
             sec_fetch_site = ?req.headers().get("sec-fetch-site"),
             origin = ?req.headers().get(header::ORIGIN),
-            "rejected a cross-site request that arrived through Residuum Cloud"
+            "rejected a cross-site request that arrived through Blaze Cloud"
         );
         return (StatusCode::FORBIDDEN, CROSS_SITE_MESSAGE).into_response();
     }
@@ -129,13 +129,13 @@ fn unauthorized(gate: &GateState, req: &Request) -> Response {
     tracing::debug!(
         method = %req.method(),
         path = %req.uri().path(),
-        "refused a request through Residuum Cloud from a browser that isn't paired"
+        "refused a request through Blaze Cloud from a browser that isn't paired"
     );
     let error = match gate.pairing.origin_of(Surface::Ui) {
         Some(ui_origin) => format!(
-            "This browser isn't paired with Residuum yet. Pair it at {ui_origin}{PAIRING_PAGE_PATH}."
+            "This browser isn't paired with Blaze yet. Pair it at {ui_origin}{PAIRING_PAGE_PATH}."
         ),
-        None => "This browser isn't paired with Residuum yet. Open Residuum's address in this browser to pair it.".to_string(),
+        None => "This browser isn't paired with Blaze yet. Open Blaze's address in this browser to pair it.".to_string(),
     };
     (
         StatusCode::UNAUTHORIZED,
@@ -166,8 +166,8 @@ fn workbench_navigation_redirect(gate: &GateState, req: &Request) -> Response {
     browser_landing::fallback_page(
         StatusCode::UNAUTHORIZED,
         &Landing::new(
-            "Open this from Residuum",
-            "This artifact opens from the Workbench in Residuum, once this browser is paired with it.",
+            "Open this from Blaze",
+            "This artifact opens from the Workbench in Blaze, once this browser is paired with it.",
         )
         .with_app_link(link.as_deref(), "Open the Workbench"),
     )

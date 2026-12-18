@@ -11,7 +11,7 @@
 //!
 //! Artifact files are read-only: `GET`/`HEAD` of pages and the files they load.
 //! Everything under `/api` is forwarded in-process to the hub router (see
-//! [`super::forward`]), so a page on this origin reaches Residuum's API and
+//! [`super::forward`]), so a page on this origin reaches Blaze's API and
 //! sockets directly.
 //!
 //! URL layout: `/{artifact}/` is the artifact's page, `/{artifact}/{path}` a file in a
@@ -65,7 +65,7 @@ pub async fn start(
             return (
                 WorkbenchServing::Unavailable {
                     reason: format!(
-                        "Residuum couldn't start the workbench artifacts listener: {reason}."
+                        "Blaze couldn't start the workbench artifacts listener: {reason}."
                     ),
                 },
                 None,
@@ -176,7 +176,7 @@ fn unavailable(request: &Parts, ui_origin: Option<String>) -> Response {
         StatusCode::SERVICE_UNAVAILABLE,
         &Landing::new(
             "Workbench unavailable",
-            "Workbench artifacts aren't available on this Residuum instance right now. Check Residuum's logs for why its artifacts listener couldn't start.",
+            "Workbench artifacts aren't available on this Blaze instance right now. Check Blaze's logs for why its artifacts listener couldn't start.",
         )
         .with_app_link(link.as_deref(), "Open the Workbench"),
     )
@@ -297,7 +297,7 @@ const HANDOFF_SCRIPT: &str = r#"
   var next = params.get("next") || "/";
   history.replaceState(null, "", location.pathname);
   if (!token) {
-    fail("This link is missing its token. Open the workbench again from Residuum.");
+    fail("This link is missing its token. Open the workbench again from Blaze.");
     return;
   }
   if (!/^\/[A-Za-z0-9._~\/-]*$/.test(next) || next.indexOf("//") === 0) next = "/";
@@ -309,12 +309,12 @@ const HANDOFF_SCRIPT: &str = r#"
   }).then(function (response) {
     if (response.ok) { location.replace(next); return; }
     return response.json().then(function (body) {
-      fail(body && body.error ? body.error : "The workbench couldn't be opened. Open it again from Residuum.");
+      fail(body && body.error ? body.error : "The workbench couldn't be opened. Open it again from Blaze.");
     }, function () {
-      fail("The workbench couldn't be opened. Open it again from Residuum.");
+      fail("The workbench couldn't be opened. Open it again from Blaze.");
     });
   }, function () {
-    fail("Couldn't reach Residuum. Check your connection, then open the workbench again.");
+    fail("Couldn't reach Blaze. Check your connection, then open the workbench again.");
   });
 })();
 "#;
@@ -327,7 +327,7 @@ async fn home(State(state): State<ArtifactsState>, request: Parts) -> Response {
         WORKBENCH_APP_PATH,
         Landing::new(
             "Workbench artifacts",
-            "Workbench artifacts open from the Workbench in Residuum.",
+            "Workbench artifacts open from the Workbench in Blaze.",
         ),
     )
 }
@@ -340,7 +340,7 @@ async fn nothing_here(State(state): State<ArtifactsState>, request: Parts) -> Re
         &missing_artifact_target(None),
         Landing::new(
             "Nothing here",
-            "Nothing is served at this address. Workbench artifacts open from the Workbench in Residuum.",
+            "Nothing is served at this address. Workbench artifacts open from the Workbench in Blaze.",
         ),
     )
 }
@@ -431,7 +431,7 @@ async fn serve(state: &ArtifactsState, request: &Parts, name: &str, rest: &str) 
                 StatusCode::INTERNAL_SERVER_ERROR,
                 &Landing::new(
                     "Couldn't open this artifact",
-                    "Couldn't read this artifact's files. Try again, and if it keeps happening, Residuum's logs have the details.",
+                    "Couldn't read this artifact's files. Try again, and if it keeps happening, Blaze's logs have the details.",
                 )
                 .with_app_link(link.as_deref(), "Open the Workbench"),
             )
@@ -525,7 +525,7 @@ mod tests {
             index.headers().get(header::CACHE_CONTROL).unwrap(),
             "no-store"
         );
-        assert!(body_text(index).await.contains("window.residuum"));
+        assert!(body_text(index).await.contains("window.blaze"));
 
         let script = get_path(dir.path(), "/graph/app.js").await;
         assert_eq!(script.status(), StatusCode::OK);
@@ -806,7 +806,7 @@ mod tests {
         assert_eq!(resp.status(), StatusCode::OK, "the listener's own page");
         let page = body_text(resp).await;
         assert!(
-            page.contains("Workbench artifacts open from the Workbench in Residuum."),
+            page.contains("Workbench artifacts open from the Workbench in Blaze."),
             "{page}"
         );
         assert!(!page.contains("<a "), "no link to an unknown app: {page}");
@@ -882,7 +882,7 @@ mod tests {
         );
     }
 
-    const UNAVAILABLE_TEXT: &str = "Workbench artifacts aren't available on this Residuum instance right now. Check Residuum's logs for why its artifacts listener couldn't start.\n";
+    const UNAVAILABLE_TEXT: &str = "Workbench artifacts aren't available on this Blaze instance right now. Check Blaze's logs for why its artifacts listener couldn't start.\n";
 
     #[tokio::test]
     async fn unavailable_answers_every_path_and_method_with_503_text() {

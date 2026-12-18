@@ -3,9 +3,9 @@ import { ApiError } from "./api";
 import { userErrorMessage, userErrorReason } from "./errors";
 
 describe("userErrorReason", () => {
-  it("reports Residuum as unreachable for a fetch TypeError", () => {
+  it("reports Blaze as unreachable for a fetch TypeError", () => {
     expect(userErrorReason(new TypeError("Failed to fetch"), { action: "Couldn't load." })).toBe(
-      "Residuum isn't reachable. Check that it's running, then try again.",
+      "Blaze isn't reachable. Check that it's running, then try again.",
     );
   });
 
@@ -32,7 +32,7 @@ describe("userErrorReason", () => {
     for (const status of [401, 403]) {
       const err = new ApiError(status, "Unauthorized", "");
       expect(userErrorReason(err, { action: "Couldn't load." })).toBe(
-        "Residuum refused the request. Reload the page and try again.",
+        "Blaze refused the request. Reload the page and try again.",
       );
     }
   });
@@ -49,7 +49,7 @@ describe("userErrorReason", () => {
   it("uses the caller's serverFault override on a 5xx, else the generic server-fault message", () => {
     const err = new ApiError(500, "Internal Server Error", "stack trace garbage");
     expect(userErrorReason(err, { action: "Couldn't load." })).toBe(
-      "Residuum ran into a problem on its end. Try again; if it keeps happening, Residuum's logs have the details.",
+      "Blaze ran into a problem on its end. Try again; if it keeps happening, Blaze's logs have the details.",
     );
     expect(
       userErrorReason(err, {
@@ -110,7 +110,7 @@ describe("userErrorReason", () => {
       "<!DOCTYPE html><html><body><h1>502 Bad Gateway</h1></body></html>",
     );
     expect(userErrorReason(doctype, { action: "Couldn't load." })).toBe(
-      "Residuum ran into a problem on its end. Try again; if it keeps happening, Residuum's logs have the details.",
+      "Blaze ran into a problem on its end. Try again; if it keeps happening, Blaze's logs have the details.",
     );
 
     const bareHtml = new ApiError(400, "Bad Request", "<html><body>nginx error page</body></html>");

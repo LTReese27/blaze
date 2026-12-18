@@ -88,7 +88,7 @@ impl SystemOneError {
                 "{provider} couldn't evaluate this request, usually because it was too large."
             ),
             Self::InvalidResponse { provider, .. } => format!(
-                "{provider} answered in a way Residuum couldn't read. Check that the model is a decision (System 1) model."
+                "{provider} answered in a way Blaze couldn't read. Check that the model is a decision (System 1) model."
             ),
         }
     }

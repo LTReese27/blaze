@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { fetchJson, fetchText, startMockServer, type MockServerHarness } from "./test-support";
 
-describe("the Residuum Cloud routes", () => {
+describe("the Blaze Cloud routes", () => {
   let harness: MockServerHarness;
 
   const call = (method: string, path: string, body?: unknown): ReturnType<typeof fetchJson> =>

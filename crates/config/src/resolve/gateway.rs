@@ -9,7 +9,7 @@ use super::super::types::{
 };
 
 pub(super) fn resolve_timezone(file: Option<&HubConfigFile>) -> Result<chrono_tz::Tz, FatalError> {
-    let Some(tz_name) = std::env::var("RESIDUUM_TIMEZONE")
+    let Some(tz_name) = std::env::var("BLAZE_TIMEZONE")
         .ok()
         .filter(|name| !name.is_empty())
         .or_else(|| {
@@ -18,7 +18,7 @@ pub(super) fn resolve_timezone(file: Option<&HubConfigFile>) -> Result<chrono_tz
         })
     else {
         return Err(FatalError::Config(
-            "timezone is required: set RESIDUUM_TIMEZONE env var or 'timezone' in hub/config.toml \
+            "timezone is required: set BLAZE_TIMEZONE env var or 'timezone' in hub/config.toml \
              (IANA name, e.g. \"America/New_York\")"
                 .to_string(),
         ));
@@ -44,25 +44,25 @@ pub(super) fn machine_timezone() -> chrono_tz::Tz {
 pub(super) fn resolve_gateway_config(section: Option<&GatewayConfigFile>) -> GatewayConfig {
     let mut cfg = GatewayConfig::default();
 
-    if let Ok(val) = std::env::var("RESIDUUM_GATEWAY_BIND") {
-        tracing::debug!(env = "RESIDUUM_GATEWAY_BIND", value = %val, "gateway bind overridden by env var");
+    if let Ok(val) = std::env::var("BLAZE_GATEWAY_BIND") {
+        tracing::debug!(env = "BLAZE_GATEWAY_BIND", value = %val, "gateway bind overridden by env var");
         cfg.bind = val;
     } else if let Some(val) = section.and_then(|s| s.bind.clone()) {
         cfg.bind = val;
     }
 
-    match std::env::var("RESIDUUM_GATEWAY_PORT") {
+    match std::env::var("BLAZE_GATEWAY_PORT") {
         Ok(val) => match val.parse::<u16>() {
             Ok(p) => {
                 tracing::debug!(
-                    env = "RESIDUUM_GATEWAY_PORT",
+                    env = "BLAZE_GATEWAY_PORT",
                     value = p,
                     "gateway port overridden by env var"
                 );
                 cfg.port = p;
             }
             Err(e) => {
-                tracing::warn!(%val, error = %e, "RESIDUUM_GATEWAY_PORT is not a valid port");
+                tracing::warn!(%val, error = %e, "BLAZE_GATEWAY_PORT is not a valid port");
             }
         },
         Err(_) => {
@@ -85,7 +85,7 @@ pub(super) fn resolve_cloud_config(
         return None;
     }
 
-    let token = std::env::var("RESIDUUM_CLOUD_TOKEN")
+    let token = std::env::var("BLAZE_CLOUD_TOKEN")
         .ok()
         .or_else(|| super::channels::resolve_bot_token(section.token.as_deref(), secrets));
 
@@ -103,7 +103,7 @@ pub(super) fn resolve_cloud_config(
     } else {
         tracing::warn!(
             section = "cloud",
-            "section present but no token found; set RESIDUUM_CLOUD_TOKEN or token in config"
+            "section present but no token found; set BLAZE_CLOUD_TOKEN or token in config"
         );
         None
     }
@@ -112,12 +112,12 @@ pub(super) fn resolve_cloud_config(
 fn warn_ignored_keys(section: &CloudConfigFile) {
     if section.remote_access == Some(false) {
         tracing::warn!(
-            "[cloud] remote_access = false has no effect: Residuum Cloud always uses the end-to-end encrypted tunnel. Set enabled = false or remove the [cloud] section to stay off the cloud"
+            "[cloud] remote_access = false has no effect: Blaze Cloud always uses the end-to-end encrypted tunnel. Set enabled = false or remove the [cloud] section to stay off the cloud"
         );
     }
     if section.local_port.is_some() {
         tracing::warn!(
-            "[cloud] local_port has no effect and can be removed: Residuum serves remote traffic itself"
+            "[cloud] local_port has no effect and can be removed: Blaze serves remote traffic itself"
         );
     }
 }

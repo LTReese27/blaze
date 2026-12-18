@@ -12,7 +12,7 @@ use opentelemetry_sdk::trace::{SpanData, SpanEvents, SpanLinks};
 use residuum_config::OtelEndpoint;
 use residuum_core::util::telemetry::CompletedSpan;
 
-const SERVICE_NAME: &str = "residuum";
+const SERVICE_NAME: &str = "blaze";
 
 pub(super) struct OtlpExporter {
     pub(super) exporter: opentelemetry_otlp::SpanExporter,

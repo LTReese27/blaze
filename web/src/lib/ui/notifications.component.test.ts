@@ -93,7 +93,7 @@ describe("ToastRegion", () => {
     render(NotificationsHarness);
     toast.info("Reloaded settings.");
     toast.success("Removed the key.", { label: "Undo", onClick: () => {} });
-    toast.error("Couldn't reach Residuum.");
+    toast.error("Couldn't reach Blaze.");
     await act();
     await act(() => vi.advanceTimersByTime(4001));
     expect(politeRegion()).not.toHaveTextContent("Reloaded settings.");
@@ -101,7 +101,7 @@ describe("ToastRegion", () => {
     await act(() => vi.advanceTimersByTime(6000));
     expect(politeRegion()).not.toHaveTextContent("Removed the key.");
     await act(() => vi.advanceTimersByTime(60_000));
-    expect(errorRegion()).toHaveTextContent("Couldn't reach Residuum.");
+    expect(errorRegion()).toHaveTextContent("Couldn't reach Blaze.");
   });
 
   it("runs a toast's action once and dismisses it, and dismisses from its close button", async () => {
@@ -109,7 +109,7 @@ describe("ToastRegion", () => {
     const onClick = vi.fn();
     render(NotificationsHarness);
     toast.success("Removed the key.", { label: "Undo", onClick });
-    toast.error("Couldn't reach Residuum.");
+    toast.error("Couldn't reach Blaze.");
     await act();
     await user.click(within(politeRegion()).getByRole("button", { name: "Undo" }));
     expect(onClick).toHaveBeenCalledTimes(1);

@@ -18,7 +18,7 @@ use super::types::{
 };
 use residuum_config::HubPaths;
 
-pub const DEFAULT_CONTACT: &str = "https://github.com/Grizzly-Endeavors/residuum";
+pub const DEFAULT_CONTACT: &str = "https://github.com/LTReese27/blaze";
 
 const RETRY_DELAY: Duration = Duration::from_secs(30);
 
@@ -270,7 +270,7 @@ impl PushService {
         let message = PushMessage::new(PushPayload::new(
             PushEvent::Test,
             "",
-            "Residuum test notification",
+            "Blaze test notification",
             &format!("Notifications are working on {}.", stored.device.label),
             "/home",
             "test",
@@ -447,7 +447,7 @@ impl PushService {
                 if self.remove_gone(&device.id).await && background {
                     self.tell_user(format!(
                         "{} no longer receives notifications: its browser turned them off or its \
-                         subscription expired, so Residuum removed it. Turn notifications on \
+                         subscription expired, so Blaze removed it. Turn notifications on \
                          again on that device.",
                         device.label
                     ));
@@ -481,7 +481,7 @@ impl PushService {
                 let began = self.record_failure(&device.id, recorded).await;
                 if began && background {
                     self.tell_user(format!(
-                        "A notification to {} couldn't be delivered. {} Residuum tries again \
+                        "A notification to {} couldn't be delivered. {} Blaze tries again \
                          with the next notification, and the device's notification settings show \
                          the latest failure.",
                         device.label, failure.message
@@ -950,7 +950,7 @@ mod tests {
                 "v": 1,
                 "event": "test",
                 "agent": "",
-                "title": "Residuum test notification",
+                "title": "Blaze test notification",
                 "body": "Notifications are working on Laptop.",
                 "target": "/home",
                 "tag": "test",

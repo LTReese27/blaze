@@ -4,7 +4,7 @@ const HASHED_DIR = "/assets/";
 
 const HUB_SEGMENTS: ReadonlySet<string> = new Set(["api", "ws", "webhook", "cloud"]);
 
-const SHELL_CACHE_PREFIX = "residuum-shell:";
+const SHELL_CACHE_PREFIX = "blaze-shell:";
 
 export type Handling = "pass" | "navigate" | "cache-first";
 
@@ -38,7 +38,7 @@ export function handlingOf(
 }
 
 /**
- * Whether a page load's answer says the hub isn't there. Residuum Cloud's
+ * Whether a page load's answer says the hub isn't there. Blaze Cloud's
  * relay answers 503 for an instance that is offline and 504 for one that
  * doesn't answer, and a reverse proxy in front of a hub that is down answers
  * 502 or 503. The shell and its banner explain that better than the bare

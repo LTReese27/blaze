@@ -110,7 +110,7 @@
 
 <nav class="shell-rail" aria-label="Places and agents">
   <div class="rail-top">
-    <span class="rail-mark"><Icon name="mark" size={16} />Residuum</span>
+    <span class="rail-mark"><Icon name="mark" size={16} />Blaze</span>
     {#if onclose}
       <IconButton icon="close" label="Close menu" data-overlay-close onclick={onclose} />
     {/if}

@@ -9,7 +9,7 @@ import { allocateSlug, canonicalAgentName, displayNameKey, slugBase } from "../s
 import { agentNameProblem } from "./agent-name";
 import { checkpointBeforeAction } from "./checkpoints";
 import { cloudStatusOf } from "./cloud";
-import { MOCK_RESIDUUM_VERSION, providersStartFailure } from "./constants";
+import { MOCK_BLAZE_VERSION, providersStartFailure } from "./constants";
 import { json, readJsonObject, stringField, type JsonObject } from "./http";
 import { decodedParam, type Route, type RouteContext } from "./routes";
 import { modelProblems } from "./provider-models";
@@ -169,7 +169,7 @@ function hubStatus(ctx: RouteContext): void {
   const counts = { starting: 0, running: 0, stopped: 0, failed: 0 };
   for (const agent of ctx.hub.agents.values()) counts[agent.runState]++;
   json(ctx.res, 200, {
-    version: MOCK_RESIDUUM_VERSION,
+    version: MOCK_BLAZE_VERSION,
     uptime_secs: Math.floor(ctx.hub.env.clock.elapsedMs() / 1000),
     tunnel: cloudStatusOf(ctx.hub.hubState),
     agents: counts,

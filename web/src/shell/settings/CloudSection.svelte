@@ -93,7 +93,7 @@
 <SettingsSection
   {scope}
   {section}
-  title="Residuum Cloud"
+  title="Blaze Cloud"
   lede="Reach your agents from anywhere through a personal web address, with no port forwarding or VPN."
 >
   <SettingsGroup title="Connection" status={mark}>
@@ -123,7 +123,7 @@
     {:else if phase === "connected"}
       <p class="cloud-line">
         {#if status.user_id !== null}Connected as <strong>{status.user_id}</strong>.{/if}
-        Your agents can be reached through your Residuum Cloud address.
+        Your agents can be reached through your Blaze Cloud address.
       </p>
       {#if account !== null}
         <a class="cloud-account" href={account.url} target="_blank" rel="noopener noreferrer">
@@ -134,21 +134,21 @@
       {/if}
     {:else if phase === "connecting"}
       <p class="cloud-line">
-        Connecting to Residuum Cloud. This usually takes a few seconds, and Residuum keeps trying if
+        Connecting to Blaze Cloud. This usually takes a few seconds, and Blaze keeps trying if
         it can't get through.
       </p>
     {:else if phase === "refused"}
       <p class="cloud-line">
-        Residuum Cloud no longer accepts this install's sign-in, so it can't connect. Sign in again
+        Blaze Cloud no longer accepts this install's sign-in, so it can't connect. Sign in again
         to reconnect.
       </p>
     {:else if phase === "disconnected"}
       <p class="cloud-line">
-        This install is signed in to Residuum Cloud, but the connection is switched off.
+        This install is signed in to Blaze Cloud, but the connection is switched off.
       </p>
     {:else}
       <p class="cloud-line">
-        Sign in to Residuum Cloud to give this install a personal web address. The sign-in opens in
+        Sign in to Blaze Cloud to give this install a personal web address. The sign-in opens in
         a new tab; come back here when you're done.
       </p>
     {/if}
@@ -160,8 +160,8 @@
     {#if phase === "connected" || phase === "connecting"}
       {#if viaTunnel}
         <Banner>
-          You're viewing Residuum through Residuum Cloud, so it can't be {stopped} from here. Do that
-          on the machine running Residuum.
+          You're viewing Blaze through Blaze Cloud, so it can't be {stopped} from here. Do that
+          on the machine running Blaze.
         </Banner>
       {:else}
         <div class="cloud-actions">
@@ -217,7 +217,7 @@
           loading={cloud.busy === "sign-in"}
           onclick={openSignIn}
         >
-          Connect to Residuum Cloud
+          Connect to Blaze Cloud
         </Button>
       </div>
       {#if signIn === null}
@@ -239,7 +239,7 @@
             source={{ kind: "none" }}
             bind:value={token}
             placeholder="rst_…"
-            hint="A token from your Residuum Cloud account. It is stored as a secret, not in the config file."
+            hint="A token from your Blaze Cloud account. It is stored as a secret, not in the config file."
           />
           <div class="cloud-actions">
             <Button
@@ -265,7 +265,7 @@
   <Disclosure summary="More options" bind:open={moreOpen}>
     <SettingsGroup
       title="Relay"
-      lede="Where the tunnel connects. Leave it empty to use Residuum Cloud."
+      lede="Where the tunnel connects. Leave it empty to use Blaze Cloud."
     >
       <TextField
         label="Relay URL"

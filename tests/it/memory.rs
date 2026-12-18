@@ -715,7 +715,7 @@ fn filter_end_to_end() {
         timestamp: chrono::Utc::now().naive_utc(),
         source_episodes: Some("ep-001".to_string()),
         visibility: Visibility::User,
-        content: "residuum uses tantivy for search".to_string(),
+        content: "blaze uses tantivy for search".to_string(),
         source: SourceTag::main(),
     }];
     std::fs::write(

@@ -1,7 +1,7 @@
 const memory = new Map<string, unknown>();
 const inflight = new Map<string, Promise<unknown>>();
 
-const STALE_STORAGE_PREFIX = "residuum:cache:";
+const STALE_STORAGE_PREFIX = "blaze:cache:";
 
 function clearStaleStorage(): void {
   try {

@@ -37,8 +37,8 @@ COPY --from=web-builder /app/web/dist /app/web/dist
 # git here; `just docker-build` and docker-compose.yml pass them from the
 # checkout. Without them the version is `dev` and the commit unknown.
 # Declared just before the build so a new commit keeps the layers above cached.
-ARG RESIDUUM_VERSION=""
-ARG RESIDUUM_GIT_COMMIT=""
+ARG BLAZE_VERSION=""
+ARG BLAZE_GIT_COMMIT=""
 
 # build backend
 RUN cargo build --release
@@ -48,7 +48,7 @@ FROM debian:trixie-slim
 
 WORKDIR /app
 
-ENV RESIDUUM_GATEWAY_BIND=0.0.0.0
+ENV BLAZE_GATEWAY_BIND=0.0.0.0
 
 # ca-certificates: rustls-platform-verifier reads the system trust store, so
 # HTTPS to model providers fails without it. git: the agent shells out and
@@ -57,20 +57,20 @@ ENV RESIDUUM_GATEWAY_BIND=0.0.0.0
 # Kept ahead of the COPY so this layer stays cached across releases.
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates git && rm -rf /var/lib/apt/lists/*
 
-COPY --from=builder /app/target/release/residuum /app/residuum
+COPY --from=builder /app/target/release/blaze /app/blaze
 
-RUN chmod +x residuum
+RUN chmod +x blaze
 
-RUN useradd -m residuum
+RUN useradd -m blaze
 
-USER residuum
+USER blaze
 
 # A volume mounted where the image has no directory starts out owned by root,
-# which the residuum user can't write to; one the image has takes its owner.
-RUN mkdir -p /home/residuum/.residuum
+# which the blaze user can't write to; one the image has takes its owner.
+RUN mkdir -p /home/blaze/.blaze
 
-VOLUME [ "/home/residuum/.residuum" ]
+VOLUME [ "/home/blaze/.blaze" ]
 
 EXPOSE 7700
 
-CMD ["./residuum", "serve", "--foreground"]
+CMD ["./blaze", "serve", "--foreground"]

@@ -39,4 +39,4 @@ pub fn assert_native_watch(health: WatchHealth, what: &str) {
     }
 }
 
-pub const LIVE_UPDATES_OFF_MESSAGE: &str = "Live updates are off: Residuum couldn't watch the workspace for changes, so open artifacts won't refresh on their own. Reload an artifact to see the latest files, and check Residuum's logs for the cause.";
+pub const LIVE_UPDATES_OFF_MESSAGE: &str = "Live updates are off: Blaze couldn't watch the workspace for changes, so open artifacts won't refresh on their own. Reload an artifact to see the latest files, and check Blaze's logs for the cause.";

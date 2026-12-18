@@ -16,7 +16,7 @@ export const MOCK_WORKBENCH_ARTIFACT = `<!doctype html>
   <label for="bill">Bill</label><input id="bill" type="number" value="84">
   <label for="people">People</label><input id="people" type="number" value="3">
   <output id="each"></output>
-  <button id="ask">Ask Residuum about this split</button>
+  <button id="ask">Ask Blaze about this split</button>
   <button id="burst">Fire 3 calls at once</button>
   <button id="spawn">Start a background session</button>
   <script>
@@ -30,20 +30,20 @@ export const MOCK_WORKBENCH_ARTIFACT = `<!doctype html>
     document.querySelectorAll("input").forEach((i) => i.addEventListener("input", update));
     update();
     document.getElementById("ask").addEventListener("click", () =>
-      residuum
+      blaze
         .ask("Is " + each.textContent + " right? Answer in one short sentence.", { agent })
         .then((r) => alert(r.content))
         .catch((e) => alert(e.message)),
     );
     document.getElementById("burst").addEventListener("click", () => {
       for (let i = 0; i < 3; i++) {
-        residuum
+        blaze
           .ask("Sanity check #" + (i + 1) + " on " + each.textContent, { agent })
           .catch(() => {});
       }
     });
     document.getElementById("spawn").addEventListener("click", () =>
-      residuum.sessions
+      blaze.sessions
         .start({
           agent,
           prompt: "Double check this tip split against last month's dinner out.",

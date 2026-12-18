@@ -46,7 +46,7 @@ default_category = "alerts"
 default_priority = "time_sensitive"
 throttle_window_secs = 10
 sound = true
-app_name = "Residuum"
+app_name = "Blaze"
 web_url = "http://localhost:3000"
 "#;
 
@@ -70,7 +70,7 @@ web_url = "http://localhost:3000"
             assert_eq!(default_priority.as_deref(), Some("time_sensitive"));
             assert_eq!(*throttle_window_secs, Some(10));
             assert_eq!(*sound, Some(true));
-            assert_eq!(app_name.as_deref(), Some("Residuum"));
+            assert_eq!(app_name.as_deref(), Some("Blaze"));
             assert_eq!(web_url.as_deref(), Some("http://localhost:3000"));
         }
         _ => panic!("expected Macos channel kind"),

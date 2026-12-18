@@ -40,14 +40,14 @@ describe("Setup tool servers step", () => {
       wizardState: wizard(),
       catalog: [],
       catalogLoading: false,
-      catalogError: "Couldn't load the MCP server catalog. Residuum isn't reachable.",
+      catalogError: "Couldn't load the MCP server catalog. Blaze isn't reachable.",
       onRetryCatalog,
       onNext: () => {},
       onBack: () => {},
     });
 
     expect(screen.getByRole("alert")).toHaveTextContent(
-      "Couldn't load the MCP server catalog. Residuum isn't reachable.",
+      "Couldn't load the MCP server catalog. Blaze isn't reachable.",
     );
     expect(screen.queryByText(/has no tool servers/)).toBeNull();
 

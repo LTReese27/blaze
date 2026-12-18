@@ -203,8 +203,8 @@ describe("the artifacts origin", () => {
       const forged = await fetchJson(url(app, "/api/hub/stop-all"), {
         method: "POST",
         headers: {
-          "X-Residuum-Artifacts-Origin": "1",
-          "X-Residuum-Artifact": "chart",
+          "X-Blaze-Artifacts-Origin": "1",
+          "X-Blaze-Artifact": "chart",
           Origin: `http://${artifacts}`,
         },
       });

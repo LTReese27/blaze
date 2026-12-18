@@ -8,8 +8,8 @@ use super::types::{ChangeKind, ChangedPath, CheckpointError, CheckpointTrigger};
 
 const REF_NAME: &str = "refs/heads/checkpoints";
 
-const COMMITTER_NAME: &str = "Residuum";
-const COMMITTER_EMAIL: &str = "checkpoints@residuum.local";
+const COMMITTER_NAME: &str = "Blaze";
+const COMMITTER_EMAIL: &str = "checkpoints@blaze.local";
 
 const COMMIT_LOCK_FILE: &str = "checkpoint.lock";
 

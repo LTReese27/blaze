@@ -4,7 +4,7 @@
 //! an instance that no longer exists, and switching the active instance.
 //!
 //! The recovery code and the two ways to reset the pins are for the machine
-//! Residuum runs on: a request that arrived through Residuum Cloud can read
+//! Blaze runs on: a request that arrived through Blaze Cloud can read
 //! the status, cancel a reset by email (which only protects the address), and
 //! act on siblings, pins and the switcher, but is refused those. Pages on the
 //! artifacts origin are refused every route here (see `artifacts_origin`).
@@ -23,7 +23,7 @@ use residuum_net::pairing::remote_context;
 use residuum_net::remote_access::manager::{ActionError, ResetError};
 use residuum_net::remote_access::slot::RemoteAccessSlot;
 
-const LOCAL_ONLY: &str = "This can only be done on the machine running Residuum, because it handles the recovery code that protects your address.";
+const LOCAL_ONLY: &str = "This can only be done on the machine running Blaze, because it handles the recovery code that protects your address.";
 
 pub(super) fn routes(slot: RemoteAccessSlot) -> Router {
     Router::new()
@@ -82,7 +82,7 @@ async fn recovery_code_saved(State(slot): State<RemoteAccessSlot>, parts: Parts)
             tracing::error!(error = %format!("{e:#}"), "couldn't forget the saved recovery code");
             json_error(
                 StatusCode::INTERNAL_SERVER_ERROR,
-                format!("Residuum couldn't update its record of the recovery code: {e:#}"),
+                format!("Blaze couldn't update its record of the recovery code: {e:#}"),
             )
         }
     }

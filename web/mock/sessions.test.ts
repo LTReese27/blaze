@@ -19,7 +19,7 @@ import {
   type RouteHarness,
 } from "./test-support";
 
-const ARTIFACT_HEADER = { "X-Residuum-Artifact": "tip-splitter" };
+const ARTIFACT_HEADER = { "X-Blaze-Artifact": "tip-splitter" };
 const DISCORD = "external-discord-4f1c9a2e7b3d0856";
 const TELEGRAM = "external-telegram-a07d3e5519c2b4f8";
 const RESEARCH = "spawned-research-3f9a";
@@ -141,10 +141,10 @@ describe("sessions endpoints", () => {
         harness,
         "/api/sessions",
         { prompt: "hi" },
-        { "X-Residuum-Artifact": "Not A Name" },
+        { "X-Blaze-Artifact": "Not A Name" },
       );
       expect(malformed.status).toBe(400);
-      expect(String(malformed.body.error)).toContain("x-residuum-artifact");
+      expect(String(malformed.body.error)).toContain("x-blaze-artifact");
       expect((await list()).body.live).toHaveLength(3);
     });
 

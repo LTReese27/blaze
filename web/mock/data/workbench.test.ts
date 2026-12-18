@@ -50,7 +50,7 @@ function openSamplePage(): SamplePage {
       getElementById: (id: string) => elements.get(id),
       querySelectorAll: () => [elements.get("bill"), elements.get("people")],
     },
-    residuum: { ask, sessions: { start: startSession } },
+    blaze: { ask, sessions: { start: startSession } },
     alert: vi.fn(),
   });
   return {
@@ -111,7 +111,7 @@ describe("the sample artifact", () => {
     ): Promise<{ status: number; body: unknown }> =>
       fetchJson(`${mock.baseUrl}${path}`, {
         method: "POST",
-        headers: { "X-Residuum-Artifact": "tip-splitter" },
+        headers: { "X-Blaze-Artifact": "tip-splitter" },
         body: JSON.stringify(body),
       });
 

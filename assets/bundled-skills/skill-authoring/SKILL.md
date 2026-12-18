@@ -1,6 +1,6 @@
 ---
 name: skill-authoring
-description: Author, extend, and maintain Residuum skills.
+description: Author, extend, and maintain Blaze skills.
 ---
 
 # Skill Authoring

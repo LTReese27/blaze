@@ -39,7 +39,7 @@ async fn every_blocked_route_is_refused_through_the_artifacts_origin() {
             assert_eq!(status, StatusCode::FORBIDDEN, "{method} {uri}");
             let body: Value = serde_json::from_slice(&body).unwrap();
             let message = body["error"].as_str().unwrap();
-            assert!(message.contains("Residuum app"), "{uri}: {message}");
+            assert!(message.contains("Blaze app"), "{uri}: {message}");
         }
     }
     assert!(h.directory.calls().is_empty(), "no agent was stopped");
@@ -127,8 +127,8 @@ async fn a_header_imitating_the_marker_changes_nothing() {
     let forged = Request::builder()
         .method(Method::POST)
         .uri("/api/hub/stop-all")
-        .header("x-residuum-artifacts-origin", "1")
-        .header("x-residuum-artifact", "chart")
+        .header("x-blaze-artifacts-origin", "1")
+        .header("x-blaze-artifact", "chart")
         .header("origin", "http://localhost:7702")
         .header("host", "localhost:7702")
         .header("sec-fetch-site", "same-origin")

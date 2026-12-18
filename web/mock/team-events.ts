@@ -305,7 +305,7 @@ export function createTeamEvents(
         agent: null,
         kind: "hub_started",
         level: "info",
-        summary: "Residuum started",
+        summary: "Blaze started",
         target: null,
       });
       for (const agent of agents) onState(agent);

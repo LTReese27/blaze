@@ -56,7 +56,7 @@ pub(super) async fn send_once(
         Ok(client) => client,
         Err(e) => {
             return Attempt::Rejected(Failure::local(format!(
-                "Residuum couldn't prepare a connection to the push service: {}.",
+                "Blaze couldn't prepare a connection to the push service: {}.",
                 e.without_url()
             )));
         }
@@ -100,16 +100,16 @@ fn build_request(
         .map_err(|e| damaged(&format!("its push address isn't a web address: {e}")))?;
     let recipient = Recipient::parse(&subscription.keys).map_err(|reason| damaged(&reason))?;
     let plaintext = serde_json::to_vec(&message.payload)
-        .map_err(|e| Failure::local(format!("Residuum couldn't write the notification: {e}.")))?;
+        .map_err(|e| Failure::local(format!("Blaze couldn't write the notification: {e}.")))?;
     let body = encrypt(&recipient, &plaintext).map_err(|e| {
         Failure::local(format!(
-            "Residuum couldn't encrypt the notification: {e:#}."
+            "Blaze couldn't encrypt the notification: {e:#}."
         ))
     })?;
     let audience = url.origin().ascii_serialization();
     let authorization = key
         .authorization(&audience, subject, now_unix)
-        .map_err(|e| Failure::local(format!("Residuum couldn't sign the request: {e:#}.")))?;
+        .map_err(|e| Failure::local(format!("Blaze couldn't sign the request: {e:#}.")))?;
     Ok(PreparedRequest {
         url,
         authorization,
@@ -166,11 +166,11 @@ fn describe_transport(error: reqwest::Error) -> String {
     if error.is_timeout() {
         "The push service didn't answer in time.".to_string()
     } else if error.is_connect() {
-        "Residuum couldn't reach the push service. Check this computer's internet connection."
+        "Blaze couldn't reach the push service. Check this computer's internet connection."
             .to_string()
     } else {
         format!(
-            "Residuum couldn't send to the push service: {}.",
+            "Blaze couldn't send to the push service: {}.",
             error.without_url()
         )
     }

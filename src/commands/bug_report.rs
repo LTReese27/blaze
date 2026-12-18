@@ -56,7 +56,7 @@ pub(super) async fn run_bug_report_command(
     ) {
         (Some(h), Some(e), Some(d), Some(s)) => build_body(h, e, d, s.as_wire()),
         _ if !std::io::stdin().is_terminal() => parse_markdown(&read_stdin()?)?,
-        _ => parse_markdown(&open_editor(residuum::BUILD_INFO)?)?,
+        _ => parse_markdown(&open_editor(blaze::BUILD_INFO)?)?,
     };
 
     let url = format!("http://{gateway_addr}/api/hub/tracing/bug-report");
@@ -67,7 +67,7 @@ pub(super) async fn run_bug_report_command(
 
     let resp = client.post(&url).json(&body).send().await.map_err(|e| {
         FatalError::Gateway(format!(
-            "failed to reach gateway at {gateway_addr}: {e}\nhint: is the gateway running? try 'residuum serve'"
+            "failed to reach gateway at {gateway_addr}: {e}\nhint: is the gateway running? try 'blaze serve'"
         ))
     })?;
 
@@ -123,7 +123,7 @@ fn open_editor(build: BuildInfo) -> Result<String, FatalError> {
 
     let template = editor_template(build);
     let tmp = tempfile::Builder::new()
-        .prefix("residuum-bug-report-")
+        .prefix("blaze-bug-report-")
         .suffix(".md")
         .tempfile()
         .map_err(|e| FatalError::Gateway(format!("failed to create temp file: {e}")))?;

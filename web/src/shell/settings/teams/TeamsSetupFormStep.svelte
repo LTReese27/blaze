@@ -87,7 +87,7 @@
 
   {#if state.messagingEndpoint.trim() !== "" && !state.messagingEndpoint.startsWith("https://")}
     <Banner tone="warn">
-      Microsoft Teams requires an HTTPS messaging endpoint. Residuum Cloud or an HTTPS tunnel is
+      Microsoft Teams requires an HTTPS messaging endpoint. Blaze Cloud or an HTTPS tunnel is
       needed.
     </Banner>
   {/if}

@@ -40,7 +40,7 @@ pub(crate) enum ApproveError {
     )]
     Pins(PinError),
     #[error(
-        "Residuum couldn't save the new sibling: {0:#} The request is still waiting; try approving again."
+        "Blaze couldn't save the new sibling: {0:#} The request is still waiting; try approving again."
     )]
     Storage(anyhow::Error),
 }
@@ -265,12 +265,12 @@ impl SiblingService {
                 inbound_key: submitted.issued_key.clone(),
             })
             .await
-            .map_err(|e| refused(format!("Residuum couldn't save it: {e:#}")))?;
+            .map_err(|e| refused(format!("Blaze couldn't save it: {e:#}")))?;
         joiner
             .store
             .add_known(&submitted.host_account_uri)
             .await
-            .map_err(|e| refused(format!("Residuum couldn't save it: {e:#}")))?;
+            .map_err(|e| refused(format!("Blaze couldn't save it: {e:#}")))?;
         Ok(())
     }
 }

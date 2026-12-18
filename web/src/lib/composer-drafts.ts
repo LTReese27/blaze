@@ -1,6 +1,6 @@
 import { StagedAttachments, type StagedAttachment } from "./staged-attachments.svelte";
 
-const STORAGE_PREFIX = "residuum-draft:";
+const STORAGE_PREFIX = "blaze-draft:";
 
 const attachments = new Map<string, StagedAttachments>();
 

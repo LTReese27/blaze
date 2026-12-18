@@ -133,7 +133,7 @@ describe("forking the conversation", () => {
     await waitFor(() => {
       expect(ctx.surface).toHaveBeenCalledWith(
         "error",
-        "Couldn't fork the conversation. Residuum isn't reachable. Check that it's running, then try again.",
+        "Couldn't fork the conversation. Blaze isn't reachable. Check that it's running, then try again.",
       );
     });
   });

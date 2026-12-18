@@ -621,7 +621,7 @@ describe("hub socket", () => {
         type: "notice",
         level: "warn",
         message:
-          "Residuum couldn't read a message from this page. Reload the page if team files or sessions stop updating.",
+          "Blaze couldn't read a message from this page. Reload the page if team files or sessions stop updating.",
       });
     });
   });
@@ -712,7 +712,7 @@ describe("hub socket", () => {
         type: "notice",
         level: "warn",
         message:
-          "Residuum couldn't read a message from this page. Reload the page if team files or sessions stop updating.",
+          "Blaze couldn't read a message from this page. Reload the page if team files or sessions stop updating.",
       });
       expect(harness.hub.presentPushDevices()).toEqual([]);
     });

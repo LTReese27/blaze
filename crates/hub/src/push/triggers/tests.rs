@@ -492,11 +492,11 @@ fn an_agent_failure_push_names_the_agent_and_a_line_by_the_kind_of_error() {
         ),
         (
             AgentErrorKind::Crash,
-            "It hit an internal error. Open Residuum to restart it.",
+            "It hit an internal error. Open Blaze to restart it.",
         ),
         (
             AgentErrorKind::Other,
-            "Open Residuum to see what went wrong.",
+            "Open Blaze to see what went wrong.",
         ),
     ] {
         let payload = agent_failed_payload("scout", kind, false, 3);

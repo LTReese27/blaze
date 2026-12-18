@@ -169,7 +169,7 @@ impl RequestHandler for ResiduumA2aHandler {
         self.inner.get_task(params, req).await
     }
 
-    /// Scoped to the caller: only tasks whose `residuum.caller` metadata
+    /// Scoped to the caller: only tasks whose `blaze.caller` metadata
     /// matches the request's caller are ever considered, before the SDK's
     /// own context/status filtering and paging (`ListTasks` isn't
     /// caller-scoped in the SDK — see the plan's "SDK gaps" note).
@@ -305,7 +305,7 @@ pub fn continuation_request(task: &Task) -> SendMessageRequest {
 
 fn continuation_text(task: &Task) -> String {
     let mut text = String::from(
-        "[Residuum restarted while this A2A task was in progress. Continue it where you \
+        "[Blaze restarted while this A2A task was in progress. Continue it where you \
          left off, then report the outcome with a2a_task_update.]",
     );
     let requests: Vec<String> = task
@@ -429,7 +429,7 @@ mod tests {
     fn continuation_repeats_the_callers_messages_but_not_earlier_continuations() {
         let task = task_with_history(vec![
             user_message("write a poem about lighthouses", false),
-            user_message("[Residuum restarted while ...]", true),
+            user_message("[Blaze restarted while ...]", true),
             a2a::Message::new(a2a::Role::Agent, vec![a2a::Part::text("working on it")]),
             user_message("make it rhyme", false),
         ]);
@@ -441,7 +441,7 @@ mod tests {
             "agent messages are not repeated: {text}"
         );
         assert_eq!(
-            text.matches("Residuum restarted").count(),
+            text.matches("Blaze restarted").count(),
             1,
             "earlier synthetic continuations are not repeated: {text}"
         );

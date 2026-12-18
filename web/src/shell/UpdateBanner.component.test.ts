@@ -25,7 +25,7 @@ describe("UpdateBanner", () => {
     appUpdate.ready = true;
     render(UpdateBanner);
     expect(screen.getByRole("status")).toHaveTextContent(
-      "Update ready. Reload to use the latest version of Residuum.",
+      "Update ready. Reload to use the latest version of Blaze.",
     );
     expect(screen.getByRole("button", { name: "Reload" })).toBeInTheDocument();
   });

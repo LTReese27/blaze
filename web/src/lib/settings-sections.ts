@@ -66,7 +66,7 @@ export const AGENT_SECTIONS: readonly SectionEntry<AgentSectionId>[] = [
 export const ALL_SECTIONS: readonly SectionEntry<AllSectionId>[] = [
   listed("general", "General", "Your timezone and where the app listens"),
   listed("notifications", "Notifications", "Alerts on this device"),
-  listed("cloud", "Residuum Cloud", "Reach your agents from anywhere"),
+  listed("cloud", "Blaze Cloud", "Reach your agents from anywhere"),
   listed("keys", "Saved keys", "Keys and passwords your agents use"),
   listed("system_one", "Decision model", "The fast model behind Auto Mode"),
   listed("updates", "Updates", "Get the latest version"),

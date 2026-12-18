@@ -18,7 +18,7 @@
   {scope}
   {section}
   title="Diagnostics"
-  lede="Logs, and what Residuum sends to the developer when something goes wrong."
+  lede="Logs, and what Blaze sends to the developer when something goes wrong."
 >
   <SettingsGroup title="Logs">
     <SelectField

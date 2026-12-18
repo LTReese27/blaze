@@ -11,7 +11,7 @@ import { expect, test } from "../support/fixtures";
  * preview server then serves the worker as another version.
  */
 
-const SHELL_CACHE_PREFIX = "residuum-shell:";
+const SHELL_CACHE_PREFIX = "blaze-shell:";
 
 /** Open the app and wait until the worker controls the page and holds the shell. */
 async function openWithWorker(page: Page): Promise<void> {
@@ -50,7 +50,7 @@ async function shellCaches(page: Page): Promise<string[]> {
 /** The shell versions the worker has activated: the one active now, and the one it replaced. */
 function activatedVersions(page: Page): Promise<{ current: string; previous: string | null }> {
   return page.evaluate(async () => {
-    const stored = await (await caches.open("residuum-generations")).match("/generations");
+    const stored = await (await caches.open("blaze-generations")).match("/generations");
     return (await stored?.json()) as { current: string; previous: string | null };
   });
 }
@@ -78,7 +78,7 @@ test.describe("the service worker", { tag: "@preview" }, () => {
     expect(response.status()).toBe(200);
     expect(response.headers()["content-type"]).toMatch(/javascript/);
     expect(response.headers()["cache-control"]).toBe("no-cache");
-    expect(await response.text()).toMatch(/^\/\* residuum-sw [0-9a-f]{12} \*\//);
+    expect(await response.text()).toMatch(/^\/\* blaze-sw [0-9a-f]{12} \*\//);
   });
 
   test("registers after the first load, controls the whole app and holds the shell", async ({
@@ -156,7 +156,7 @@ test.describe("the service worker", { tag: "@preview" }, () => {
       await page.reload();
 
       await expect(page.getByRole("heading", { name: "Home", level: 1 })).toBeVisible();
-      const banner = page.getByRole("status").filter({ hasText: "Can't reach Residuum." });
+      const banner = page.getByRole("status").filter({ hasText: "Can't reach Blaze." });
       await expect(banner).toBeVisible();
 
       // Back online, Retry reconnects and the banner goes.
@@ -176,7 +176,7 @@ test.describe("the service worker", { tag: "@preview" }, () => {
     await context.setOffline(true);
     await page.goto("/agent/atlas/files");
     await expect(
-      page.getByRole("status").filter({ hasText: "Can't reach Residuum." }),
+      page.getByRole("status").filter({ hasText: "Can't reach Blaze." }),
     ).toBeVisible();
     expect(new URL(page.url()).pathname).toBe("/agent/atlas/files");
   });
@@ -189,7 +189,7 @@ test.describe("the service worker", { tag: "@preview" }, () => {
     await context.setOffline(true);
     await page.goto("/foo.json");
     await expect(
-      page.getByRole("status").filter({ hasText: "Can't reach Residuum." }),
+      page.getByRole("status").filter({ hasText: "Can't reach Blaze." }),
     ).toBeVisible();
     await expect(page.getByRole("heading", { name: "Page not found", level: 1 })).toBeVisible();
     expect(new URL(page.url()).pathname).toBe("/foo.json");

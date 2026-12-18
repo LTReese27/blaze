@@ -341,7 +341,7 @@ describe("agent places in the context panel", () => {
 
   it("remembers the panel width across Maximize and Restore", async () => {
     setViewedAgent("atlas");
-    localStorage.removeItem("residuum-panel-width");
+    localStorage.removeItem("blaze-panel-width");
     vi.stubGlobal("innerWidth", 1400);
     render(PanelHost);
 

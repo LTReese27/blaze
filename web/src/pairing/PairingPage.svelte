@@ -21,7 +21,7 @@
 
 <main class="pair">
   <header class="pair-bar">
-    <span class="pair-wordmark"><Icon name="mark" size={18} />Residuum</span>
+    <span class="pair-wordmark"><Icon name="mark" size={18} />Blaze</span>
   </header>
 
   <div class="pair-scroller">
@@ -30,7 +30,7 @@
         <div class="pair-wait" role="status">
           <Spinner size={16} />
           <VisuallyHidden>
-            {flow.phase === "done" ? "Opening Residuum" : "Checking this browser"}
+            {flow.phase === "done" ? "Opening Blaze" : "Checking this browser"}
           </VisuallyHidden>
         </div>
       {:else}
@@ -42,8 +42,8 @@
 
         {#if flow.phase === "link"}
           <p class="pair-lede">
-            You opened a pairing link from Residuum. Pairing lets this browser use your agents
-            through Residuum Cloud.
+            You opened a pairing link from Blaze. Pairing lets this browser use your agents
+            through Blaze Cloud.
           </p>
           <TextField label="Name for this browser" bind:value={flow.deviceName} maxlength={64} />
           <div class="pair-actions">
@@ -53,8 +53,8 @@
           </div>
         {:else if flow.phase === "waiting"}
           <p class="pair-lede">
-            Open Residuum on a paired device, or on the machine it runs on, and approve the request
-            that shows this code (Settings, All agents, Residuum Cloud).
+            Open Blaze on a paired device, or on the machine it runs on, and approve the request
+            that shows this code (Settings, All agents, Blaze Cloud).
           </p>
           <p class="pair-code" aria-label="Pairing code {flow.code.split('').join(' ')}">
             {flow.code}
@@ -67,7 +67,7 @@
           </div>
         {:else}
           <p class="pair-lede">
-            This Residuum only answers browsers it has paired with. Ask for approval from a device
+            This Blaze only answers browsers it has paired with. Ask for approval from a device
             that is already paired.
           </p>
           <TextField label="Name for this browser" bind:value={flow.deviceName} maxlength={64} />

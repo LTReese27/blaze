@@ -237,7 +237,7 @@ export class PushStore {
 
 export const push = new PushStore();
 
-const STORAGE_KEY = "residuum-push-device";
+const STORAGE_KEY = "blaze-push-device";
 
 const WORKER_WAIT_MS = 10_000;
 

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { MOCK_RESIDUUM_VERSION } from "./constants";
+import { MOCK_BLAZE_VERSION } from "./constants";
 import { createMockEnv } from "./env";
 import { fetchJson, fetchText, startRouteHarness, type RouteHarness } from "./test-support";
 import { updateRoutes } from "./update";
@@ -21,7 +21,7 @@ describe("the update routes", () => {
     expect(await fetchJson(url("/status"))).toEqual({
       status: 200,
       body: {
-        current: MOCK_RESIDUUM_VERSION,
+        current: MOCK_BLAZE_VERSION,
         latest: null,
         update_available: false,
         last_checked: null,
@@ -35,7 +35,7 @@ describe("the update routes", () => {
   it("records a check, and reports the version as up to date", async () => {
     const res = await fetchJson(url("/check"), { method: "POST" });
     expect(res.body).toMatchObject({
-      latest: MOCK_RESIDUUM_VERSION,
+      latest: MOCK_BLAZE_VERSION,
       update_available: false,
       last_checked: harness.state.env.clock.iso(),
     });

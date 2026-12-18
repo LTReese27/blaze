@@ -195,7 +195,7 @@ fn default_models_source(agents: &[AgentSummary]) -> Result<String, FatalError> 
             "No agent is running to copy model settings from. Start one, or pass `--models-from <agent>`."
         ))),
         (Some(_), Some(_)) => Err(FatalError::Other(anyhow::anyhow!(
-            "More than one agent is running, so Residuum can't tell which model settings to copy. Pass `--models-from <agent>`."
+            "More than one agent is running, so Blaze can't tell which model settings to copy. Pass `--models-from <agent>`."
         ))),
     }
 }
@@ -206,10 +206,10 @@ async fn delete(client: &HubClient, name: &str) -> Result<String, FatalError> {
     tracing::info!(agent = name, checkpoint_id = ?response.checkpoint_id, "deleted agent");
     Ok(match response.checkpoint_id {
         Some(id) => format!(
-            "Deleted agent '{name}'.\nCheckpoint id: {id}\nThe agent's files are kept in the hub's checkpoint history. Bring it back with `residuum agent restore {name}`."
+            "Deleted agent '{name}'.\nCheckpoint id: {id}\nThe agent's files are kept in the hub's checkpoint history. Bring it back with `blaze agent restore {name}`."
         ),
         None => format!(
-            "Deleted agent '{name}'. The server reported no checkpoint for it, so `residuum agent restore {name}` may have nothing to restore from."
+            "Deleted agent '{name}'. The server reported no checkpoint for it, so `blaze agent restore {name}` may have nothing to restore from."
         ),
     })
 }
@@ -273,7 +273,7 @@ fn render_deleted(agents: &[DeletedAgent]) -> String {
             agent.checkpoint_id
         );
     }
-    _ = write!(out, "\nRestore one with `residuum agent restore <name>`.");
+    _ = write!(out, "\nRestore one with `blaze agent restore <name>`.");
     out
 }
 
@@ -342,7 +342,7 @@ async fn autostart(
         "updated autostart"
     );
     Ok(format!(
-        "Agent '{}' will {} when Residuum starts.",
+        "Agent '{}' will {} when Blaze starts.",
         summary.name,
         if summary.autostart {
             "start"
@@ -387,7 +387,7 @@ fn agent_url(name: &str) -> String {
 
 fn render_table(agents: &[AgentSummary]) -> String {
     if agents.is_empty() {
-        return "No agents yet. Create one with `residuum agent create <name>`.".to_string();
+        return "No agents yet. Create one with `blaze agent create <name>`.".to_string();
     }
 
     let name_width = agents
@@ -654,7 +654,7 @@ mod tests {
     async fn list_with_no_agents_points_at_create() {
         let (addr, _) = mock_hub(vec![]).await;
         let out = execute(&AgentCommand::List, &addr).await.unwrap();
-        assert!(out.contains("residuum agent create"));
+        assert!(out.contains("blaze agent create"));
     }
 
     #[tokio::test]
@@ -665,7 +665,7 @@ mod tests {
         let out = message(execute(&AgentCommand::List, &addr).await);
         assert_eq!(
             out,
-            "Residuum isn't running. Start it with `residuum serve`."
+            "Blaze isn't running. Start it with `blaze serve`."
         );
         drop(reserved);
     }
@@ -772,7 +772,7 @@ mod tests {
         assert!(out.contains("Deleted agent 'scout'"));
         assert!(out.contains("Checkpoint id: abc123"));
         assert!(
-            out.contains("`residuum agent restore scout`"),
+            out.contains("`blaze agent restore scout`"),
             "the output names the command that undoes it: {out}"
         );
         let requests = mock.lock().unwrap().requests.clone();
@@ -815,7 +815,7 @@ mod tests {
         assert_eq!(lines[0], "NAME  DELETED               CHECKPOINT");
         assert_eq!(lines[1], "nova  2026-09-29T10:00:00Z  abc123");
         assert_eq!(lines[2], "kit   2026-09-28T09:30:00Z  def456");
-        assert!(lines[3].contains("residuum agent restore <name>"));
+        assert!(lines[3].contains("blaze agent restore <name>"));
         let requests = mock.lock().unwrap().requests.clone();
         assert_eq!(requests[0].1, "/api/hub/agents/deleted");
     }
@@ -1028,7 +1028,7 @@ mod tests {
         )
         .await
         .unwrap();
-        assert_eq!(on, "Agent 'scout' will start when Residuum starts.");
+        assert_eq!(on, "Agent 'scout' will start when Blaze starts.");
         let off = execute(
             &AgentCommand::Autostart {
                 name: "scout".into(),
@@ -1038,7 +1038,7 @@ mod tests {
         )
         .await
         .unwrap();
-        assert_eq!(off, "Agent 'scout' will not start when Residuum starts.");
+        assert_eq!(off, "Agent 'scout' will not start when Blaze starts.");
 
         let requests = mock.lock().unwrap().requests.clone();
         assert_eq!(requests[0].0, "PATCH");

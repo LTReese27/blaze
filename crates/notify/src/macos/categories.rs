@@ -4,11 +4,11 @@ use std::fmt;
 
 use serde::{Deserialize, Serialize};
 
-/// The single `UNNotificationCategory` Residuum registers.
+/// The single `UNNotificationCategory` Blaze registers.
 ///
 /// macOS silently drops action buttons for notifications whose category is not
 /// registered, so the identifier used when posting must match the one
-/// registered at startup. One category is enough: every Residuum notification
+/// registered at startup. One category is enough: every Blaze notification
 /// carries the same Open/Dismiss actions.
 pub const NOTIFICATION_CATEGORY_ID: &str = "background-results";
 

@@ -84,9 +84,9 @@ describe("the remembered width", () => {
 
   it("ignores a stored value that isn't a width", () => {
     const items = stubStorage();
-    items.set("residuum-panel-width", "wide");
+    items.set("blaze-panel-width", "wide");
     expect(readPanelWidth()).toBeNull();
-    items.set("residuum-panel-width", "-20");
+    items.set("blaze-panel-width", "-20");
     expect(readPanelWidth()).toBeNull();
   });
 

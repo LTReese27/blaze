@@ -30,11 +30,11 @@ declare const __SW_PRECACHE__: readonly string[];
 declare const __SW_VERSION__: string;
 
 const CACHE = shellCacheName(__SW_VERSION__);
-const GENERATIONS_CACHE = "residuum-generations";
+const GENERATIONS_CACHE = "blaze-generations";
 const GENERATIONS_KEY = "/generations";
 
 /**
- * Files fetched at once while installing. Residuum Cloud's relay lets 50
+ * Files fetched at once while installing. Blaze Cloud's relay lets 50
  * requests through a tunnel at a time and answers the rest 503, and the page
  * is loading its own files meanwhile.
  */

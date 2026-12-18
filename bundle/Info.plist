@@ -4,11 +4,11 @@
 <plist version="1.0">
 <dict>
     <key>CFBundleIdentifier</key>
-    <string>com.residuum.agent</string>
+    <string>com.blaze.agent</string>
     <key>CFBundleExecutable</key>
-    <string>residuum</string>
+    <string>blaze</string>
     <key>CFBundleName</key>
-    <string>Residuum</string>
+    <string>Blaze</string>
     <key>LSUIElement</key>
     <true/>
     <key>CFBundleInfoDictionaryVersion</key>

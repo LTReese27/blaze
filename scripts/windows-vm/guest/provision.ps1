@@ -1,4 +1,4 @@
-# Installs the residuum build toolchain in the Windows VM. Safe to re-run:
+# Installs the blaze build toolchain in the Windows VM. Safe to re-run:
 # anything already present is left alone unless -Upgrade is given.
 # Run from the host with scripts/windows-vm/vm.sh provision, which passes the
 # Rust version that rust-toolchain.toml pins as -RustToolchain.
@@ -13,7 +13,7 @@ $ProgressPreference = 'SilentlyContinue'
 $InformationPreference = 'Continue'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
-$harnessRoot = 'C:\residuum-harness'
+$harnessRoot = 'C:\blaze-harness'
 $downloads = Join-Path $harnessRoot 'downloads'
 New-Item -ItemType Directory -Force $downloads | Out-Null
 

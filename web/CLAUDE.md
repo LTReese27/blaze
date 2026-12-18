@@ -1,4 +1,4 @@
-# CLAUDE.md | Residuum Web UI
+# CLAUDE.md | Blaze Web UI
 
 ## Key References
 

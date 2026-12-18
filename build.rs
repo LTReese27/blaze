@@ -13,7 +13,7 @@ fn configure_web_dist(is_release: bool) {
     );
     let dist_dir = std::path::Path::new(&manifest_dir).join("web/dist");
     if dist_dir.join("index.html").exists() {
-        println!("cargo:rustc-env=RESIDUUM_WEB_DIST={}", dist_dir.display());
+        println!("cargo:rustc-env=BLAZE_WEB_DIST={}", dist_dir.display());
         println!("cargo:rerun-if-changed=web/dist/");
     } else {
         assert!(
@@ -30,7 +30,7 @@ fn configure_web_dist(is_release: bool) {
             empty_dir.display(),
             created.err()
         );
-        println!("cargo:rustc-env=RESIDUUM_WEB_DIST={}", empty_dir.display());
+        println!("cargo:rustc-env=BLAZE_WEB_DIST={}", empty_dir.display());
         if dist_dir.exists() {
             println!("cargo:rerun-if-changed=web/dist");
         } else {
@@ -40,22 +40,22 @@ fn configure_web_dist(is_release: bool) {
 }
 
 fn configure_build_info(is_release: bool) {
-    let env_version = from_build_env("RESIDUUM_VERSION");
-    let env_commit = from_build_env("RESIDUUM_GIT_COMMIT");
+    let env_version = from_build_env("BLAZE_VERSION");
+    let env_commit = from_build_env("BLAZE_GIT_COMMIT");
 
     if !is_release && env_version.is_none() && env_commit.is_none() {
-        println!("cargo:rustc-env=RESIDUUM_VERSION=dev");
-        println!("cargo:rustc-env=RESIDUUM_GIT_COMMIT=dev");
+        println!("cargo:rustc-env=BLAZE_VERSION=dev");
+        println!("cargo:rustc-env=BLAZE_GIT_COMMIT=dev");
         return;
     }
 
     let version = env_version
         .or_else(|| git_stdout(&["describe", "--tags", "--always"]))
         .unwrap_or_else(|| "dev".to_string());
-    println!("cargo:rustc-env=RESIDUUM_VERSION={version}");
+    println!("cargo:rustc-env=BLAZE_VERSION={version}");
 
     if let Some(commit) = env_commit.or_else(|| git_stdout(&["rev-parse", "--short=12", "HEAD"])) {
-        println!("cargo:rustc-env=RESIDUUM_GIT_COMMIT={commit}");
+        println!("cargo:rustc-env=BLAZE_GIT_COMMIT={commit}");
     }
 
     watch_git_state();

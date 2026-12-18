@@ -1,4 +1,4 @@
-const AGENT_STORAGE_KEY = "residuum-last-agent";
+const AGENT_STORAGE_KEY = "blaze-last-agent";
 
 export function readLastAgent(): string | null {
   try {

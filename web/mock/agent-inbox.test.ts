@@ -42,7 +42,7 @@ describe("the agent inbox route", () => {
   it("takes the title it is given, and names the artifact that sent it as the source", async () => {
     await add(
       { title: "Tip report", body: "Split 3 ways." },
-      { "X-Residuum-Artifact": "tip-splitter" },
+      { "X-Blaze-Artifact": "tip-splitter" },
     );
     expect(harness.state.agentInbox[0]).toMatchObject({
       title: "Tip report",
@@ -78,7 +78,7 @@ describe("the agent inbox route", () => {
   it("refuses an artifact header that names no artifact", async () => {
     const res = await fetchText(`${harness.baseUrl}/api/agent-inbox`, {
       ...postJson({ body: "hello" }),
-      headers: { "Content-Type": "application/json", "X-Residuum-Artifact": "Not A Name" },
+      headers: { "Content-Type": "application/json", "X-Blaze-Artifact": "Not A Name" },
     });
     expect(res.status).toBe(400);
     expect(res.body).toContain("must name an artifact");

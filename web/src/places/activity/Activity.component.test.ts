@@ -170,7 +170,7 @@ describe("Activity", () => {
 
   it("shows a failed listing with Try again", async () => {
     setViewedAgent("atlas");
-    ws.sessions.listError = "Couldn't load what's running. Residuum isn't reachable.";
+    ws.sessions.listError = "Couldn't load what's running. Blaze isn't reachable.";
     render(Activity, { agent: "atlas" });
     await settle();
     expect(screen.getByText(/^Couldn't load what's running\./)).toBeVisible();

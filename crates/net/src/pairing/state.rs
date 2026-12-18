@@ -115,7 +115,7 @@ impl State {
                 "Too many pairing attempts from this address. Wait a minute, then try again ({PER_PEER_LIMIT} a minute are allowed)."
             )),
             LimitHit::Instance => PairingError::RateLimited(format!(
-                "Residuum is getting too many pairing attempts at once. Wait a minute, then try again ({PER_INSTANCE_LIMIT} a minute are allowed in all)."
+                "Blaze is getting too many pairing attempts at once. Wait a minute, then try again ({PER_INSTANCE_LIMIT} a minute are allowed in all)."
             )),
         })
     }
@@ -135,7 +135,7 @@ impl State {
         match self.pair_tokens.remove(token_hash) {
             Some(expires) if expires > now => Ok(()),
             _ => Err(PairingError::Rejected(
-                "This pairing link has expired or was already used. Make a new one from Residuum on the machine it runs on."
+                "This pairing link has expired or was already used. Make a new one from Blaze on the machine it runs on."
                     .to_string(),
             )),
         }
@@ -166,7 +166,7 @@ impl State {
         match self.handoffs.remove(token_hash) {
             Some(handoff) if handoff.expires_at > now => Ok(handoff.device_id),
             _ => Err(PairingError::Rejected(
-                "This link has expired or was already used. Open the workbench again from Residuum."
+                "This link has expired or was already used. Open the workbench again from Blaze."
                     .to_string(),
             )),
         }
@@ -355,7 +355,7 @@ impl State {
             .find(|d| d.id == device_id)
             .ok_or_else(|| {
                 PairingError::Rejected(
-                    "The device that opened this link is no longer paired. Pair it again from Residuum."
+                    "The device that opened this link is no longer paired. Pair it again from Blaze."
                         .to_string(),
                 )
             })?;

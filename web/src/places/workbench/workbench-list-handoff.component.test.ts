@@ -45,7 +45,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe("opening an artifact through Residuum Cloud", () => {
+describe("opening an artifact through Blaze Cloud", () => {
   it("opens the handoff page, with the token and the artifact in the fragment", async () => {
     const bench = list(RELAY.ui_origin);
     await bench.load();
@@ -71,7 +71,7 @@ describe("opening an artifact through Residuum Cloud", () => {
     expect(tab.location.href).toBe("");
   });
 
-  it("leaves the link alone on a page that isn't served through Residuum Cloud", async () => {
+  it("leaves the link alone on a page that isn't served through Blaze Cloud", async () => {
     info = { port: 7702, unavailable_reason: null, relay: null };
     const bench = list("http://localhost:7700");
     await bench.load();

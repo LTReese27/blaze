@@ -835,7 +835,7 @@ fn the_start_of_the_hub_is_the_first_entry_and_points_nowhere() {
     let event = page.events.first().unwrap();
     assert_eq!(event.kind, TeamEventKind::HubStarted);
     assert_eq!(event.level, TeamEventLevel::Info);
-    assert_eq!(event.summary, "Residuum started");
+    assert_eq!(event.summary, "Blaze started");
     assert_eq!((event.agent.as_deref(), &event.target), (None, &None));
 }
 

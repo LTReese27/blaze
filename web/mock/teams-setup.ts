@@ -22,13 +22,13 @@ export function defaultTeamsSetupPrereqs(state: MockState): TeamsSetupPrereqs {
       version: null,
       path: null,
       pinned_version: "1.1.17",
-      install_dir: "~/.residuum/hub/tools/m365agentstoolkit",
+      install_dir: "~/.blaze/hub/tools/m365agentstoolkit",
     },
     min_node_version: "12.0.0",
     teams_already_configured: teamsAlreadyConfigured,
-    suggested_endpoint: "https://my-hub.residuum.cloud/api/teams/messages",
+    suggested_endpoint: "https://my-hub.blaze.cloud/api/teams/messages",
     suggested_endpoint_source: "residuum_cloud",
-    manual_guide_url: "https://residuum.dev/docs/guides/teams-setup",
+    manual_guide_url: "https://blaze.dev/docs/guides/teams-setup",
   };
 }
 
@@ -88,7 +88,7 @@ function advanceJob(state: MockState, job: TeamsSetupJob): void {
         }
         prereqs.atk.installed = true;
         prereqs.atk.version = "1.1.17";
-        prereqs.atk.path = "~/.residuum/hub/tools/m365agentstoolkit/node_modules/.bin/atk";
+        prereqs.atk.path = "~/.blaze/hub/tools/m365agentstoolkit/node_modules/.bin/atk";
       }
       job.phase = "sign_in";
       job.phase_started_at = state.env.clock.iso();
@@ -110,7 +110,7 @@ function advanceJob(state: MockState, job: TeamsSetupJob): void {
       const prereqs = getPrereqsForState(state);
       prereqs.atk.installed = true;
       prereqs.atk.version = "1.1.17";
-      prereqs.atk.path = "~/.residuum/hub/tools/m365agentstoolkit/node_modules/.bin/atk";
+      prereqs.atk.path = "~/.blaze/hub/tools/m365agentstoolkit/node_modules/.bin/atk";
 
       job.phase = "sign_in";
       job.phase_started_at = state.env.clock.iso();
@@ -163,7 +163,7 @@ function advanceJob(state: MockState, job: TeamsSetupJob): void {
       }
       job.phase = "import";
       job.phase_started_at = state.env.clock.iso();
-      addLog(state, "info", "Importing credentials into Residuum SecretStore...");
+      addLog(state, "info", "Importing credentials into Blaze SecretStore...");
       break;
     }
     case "import": {
@@ -174,8 +174,8 @@ function advanceJob(state: MockState, job: TeamsSetupJob): void {
         bot_id: job.created.bot_id ?? "bot-default-id",
         tenant_id: job.created.tenant_id ?? "tenant-default-id",
         teams_app_id: job.created.teams_app_id,
-        package_path: `/home/user/.residuum/${job.agent}/teams-app/appPackage/build/appPackage.residuum.zip`,
-        project_dir: `/home/user/.residuum/${job.agent}/teams-app`,
+        package_path: `/home/user/.blaze/${job.agent}/teams-app/appPackage/build/appPackage.residuum.zip`,
+        project_dir: `/home/user/.blaze/${job.agent}/teams-app`,
       };
       job.state = "succeeded";
       addLog(state, "info", "Teams configuration saved and checkpointed.");

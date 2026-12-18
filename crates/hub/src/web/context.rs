@@ -21,7 +21,7 @@ pub(super) async fn api_context(
         Err(e) => {
             tracing::error!(error = ?e, path = %path.display(), "failed to read the context breakdown");
             Err(FileRouteError::internal(
-                "couldn't read the context breakdown; the details are in Residuum's logs",
+                "couldn't read the context breakdown; the details are in Blaze's logs",
             ))
         }
     }

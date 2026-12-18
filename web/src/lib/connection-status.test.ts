@@ -16,9 +16,9 @@ function facts(overrides: Partial<ConnectionFacts> = {}): ConnectionFacts {
 }
 
 describe("connectionStatusRows", () => {
-  it("names Residuum, the agent and its connection", () => {
+  it("names Blaze, the agent and its connection", () => {
     expect(connectionStatusRows(facts())).toEqual([
-      { label: "Residuum", value: "Connected" },
+      { label: "Blaze", value: "Connected" },
       { label: "Agent", value: "atlas" },
       { label: "Connection", value: "Connected" },
     ]);
@@ -35,16 +35,16 @@ describe("connectionStatusRows", () => {
     });
   });
 
-  it("says when Residuum itself can't be reached, and when no agent is open", () => {
+  it("says when Blaze itself can't be reached, and when no agent is open", () => {
     expect(connectionStatusRows(facts({ hubConnection: "disconnected", agent: null }))).toEqual([
-      { label: "Residuum", value: "Can't reach Residuum right now. Trying again." },
+      { label: "Blaze", value: "Can't reach Blaze right now. Trying again." },
       { label: "Agent", value: "None open" },
     ]);
   });
 
   it("copies as one line per row", () => {
     expect(connectionStatusText(connectionStatusRows(facts()))).toBe(
-      "Residuum: Connected\nAgent: atlas\nConnection: Connected",
+      "Blaze: Connected\nAgent: atlas\nConnection: Connected",
     );
   });
 });

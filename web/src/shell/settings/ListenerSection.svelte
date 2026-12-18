@@ -43,7 +43,7 @@
       autocomplete="off"
       spellcheck={false}
       code
-      hint="Only needed if you run your own tunnel: Residuum Cloud gives each agent its own address. Each agent is served under /agents/name at this address."
+      hint="Only needed if you run your own tunnel: Blaze Cloud gives each agent its own address. Each agent is served under /agents/name at this address."
       error={fieldError(scope, { kind: "config", field: "a2a_public_url" })}
     />
   </SettingsGroup>

@@ -30,7 +30,7 @@ pub(super) async fn run_feedback_command(
 
     let resp = client.post(&url).json(&body).send().await.map_err(|e| {
         FatalError::Gateway(format!(
-            "failed to reach gateway at {gateway_addr}: {e}\nhint: is the gateway running? try 'residuum serve'"
+            "failed to reach gateway at {gateway_addr}: {e}\nhint: is the gateway running? try 'blaze serve'"
         ))
     })?;
 

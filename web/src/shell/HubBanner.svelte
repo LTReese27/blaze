@@ -4,7 +4,7 @@
 </script>
 
 {#if hub.transport.lost}
-  <Banner tone="warn" edge title="Can't reach Residuum.">
+  <Banner tone="warn" edge title="Can't reach Blaze.">
     Trying again on its own. Agent states and counts may be out of date until it's back.
     {#snippet actions()}
       <Button

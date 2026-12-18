@@ -5853,7 +5853,7 @@ mod tests {
                 "state:idle",
                 "state:completing",
                 "completed:failed: Something went wrong while the agent was working. Try \
-                 again; if it keeps happening, check Residuum's logs for details.",
+                 again; if it keeps happening, check Blaze's logs for details.",
             ],
             "an unclassified session failure gets a plain-language message, never the raw cause"
         );

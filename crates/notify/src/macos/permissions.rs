@@ -28,14 +28,14 @@ fn check_permissions_sync() {
             if !error.is_null() {
                 tracing::warn!(
                     "macOS notification permission request failed. \
-                     To enable: System Settings > Notifications > Residuum > Allow Notifications"
+                     To enable: System Settings > Notifications > Blaze > Allow Notifications"
                 );
             } else if granted.as_bool() {
                 tracing::info!("macOS notification permissions granted");
             } else {
                 tracing::warn!(
-                    "macOS notification permissions not granted for Residuum. \
-                     To enable: System Settings > Notifications > Residuum > Allow Notifications. \
+                    "macOS notification permissions not granted for Blaze. \
+                     To enable: System Settings > Notifications > Blaze > Allow Notifications. \
                      Notifications will not be delivered until permissions are granted."
                 );
             }

@@ -212,7 +212,7 @@ pub(crate) fn session_affinity_key(workspace_dir: &Path, role: &str) -> String {
         .iter()
         .take(8)
         .fold(0_u64, |acc, byte| (acc << 8) | u64::from(*byte));
-    format!("residuum-{role}-{hash:016x}")
+    format!("blaze-{role}-{hash:016x}")
 }
 
 fn scope_session_affinity(specs: &mut [ProviderSpec], workspace_dir: &Path, role: &str) {
@@ -783,14 +783,14 @@ default = "openai/gpt-4o"
         let _guard = ENV_MUTEX.lock().unwrap();
         let secrets = empty_secrets();
         // SAFETY: test-only, single-threaded test environment
-        unsafe { std::env::set_var("RESIDUUM_TEST_PROVIDER_KEY", "expanded-key") };
+        unsafe { std::env::set_var("BLAZE_TEST_PROVIDER_KEY", "expanded-key") };
 
         let mut providers = HashMap::new();
         providers.insert(
             "test-prov".to_string(),
             ProviderEntryFile {
                 kind: "openai".to_string(),
-                api_key: Some("${RESIDUUM_TEST_PROVIDER_KEY}".to_string()),
+                api_key: Some("${BLAZE_TEST_PROVIDER_KEY}".to_string()),
                 url: None,
                 keep_alive: None,
                 models: None,
@@ -803,7 +803,7 @@ default = "openai/gpt-4o"
             Some("expanded-key"),
             "env var in api_key should expand"
         );
-        unsafe { std::env::remove_var("RESIDUUM_TEST_PROVIDER_KEY") };
+        unsafe { std::env::remove_var("BLAZE_TEST_PROVIDER_KEY") };
     }
 
     #[test]

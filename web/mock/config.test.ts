@@ -322,11 +322,11 @@ describe("config routes", () => {
 
     it("describes the card from the workspace file", async () => {
       const { body } = await request("GET", "/api/a2a/card");
-      expect(body).toMatchObject({ name: "Residuum agent" });
+      expect(body).toMatchObject({ name: "Blaze agent" });
       expect(Array.isArray(body.skills)).toBe(true);
       harness.state.workspaceFileContents["config/agent-card.json"] = "{}";
       expect((await request("GET", "/api/a2a/card")).body).toEqual({
-        name: "Residuum agent",
+        name: "Blaze agent",
         description: "",
         skills: [],
       });
@@ -433,7 +433,7 @@ describe("config routes", () => {
       const other = await complete({ agent_name: "newbie" });
       expect(other.status).toBe(409);
       expect(other.body.error).toBe(
-        "This residuum already has an agent ('atlas'). Setup only creates the first agent.",
+        "This blaze already has an agent ('atlas'). Setup only creates the first agent.",
       );
       const same = await complete({ agent_name: "atlas" });
       expect(same.status).toBe(409);

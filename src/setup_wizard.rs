@@ -24,11 +24,11 @@ pub struct WizardAnswers {
 }
 
 pub fn run_interactive() -> Result<WizardAnswers, FatalError> {
-    println!("residuum setup");
+    println!("blaze setup");
     println!("==============");
     println!();
 
-    print!("  what should residuum call you? (optional, press enter to skip): ");
+    print!("  what should blaze call you? (optional, press enter to skip): ");
     std::io::stdout().flush().ok();
     let mut name_input = String::new();
     std::io::stdin()

@@ -153,7 +153,7 @@ fn degradation_notice(degradations: &[String]) -> Option<String> {
     let count = degradations.len();
     let plural = if count == 1 { "" } else { "s" };
     Some(format!(
-        "Residuum started with {count} thing{plural} degraded: {}.",
+        "Blaze started with {count} thing{plural} degraded: {}.",
         degradations.join("; ")
     ))
 }
@@ -1288,7 +1288,7 @@ mod tests {
     fn workspace_entry(name: &str) -> residuum_mcp::types::McpServerEntry {
         residuum_mcp::types::McpServerEntry {
             name: name.to_string(),
-            command: "residuum-test-no-such-command".to_string(),
+            command: "blaze-test-no-such-command".to_string(),
             args: vec![],
             env: std::collections::BTreeMap::new(),
             transport: residuum_mcp::types::McpTransport::Stdio,
@@ -1332,7 +1332,7 @@ mod tests {
         assert_eq!(desired.len(), 1);
         assert_eq!(
             desired.first().map(|s| s.command.as_str()),
-            Some("residuum-test-no-such-command")
+            Some("blaze-test-no-such-command")
         );
     }
 
@@ -1372,7 +1372,7 @@ mod tests {
                 .expect("one degradation should produce a notice");
         assert_eq!(
             message,
-            "Residuum started with 1 thing degraded: skills couldn't be scanned and started \
+            "Blaze started with 1 thing degraded: skills couldn't be scanned and started \
              empty: boom."
         );
     }
@@ -1386,7 +1386,7 @@ mod tests {
         ])
         .expect("degradations should produce a notice");
         assert!(
-            message.starts_with("Residuum started with 2 things degraded: "),
+            message.starts_with("Blaze started with 2 things degraded: "),
             "should pluralize and count every degradation: {message}"
         );
         assert!(message.contains("skills couldn't be scanned"));

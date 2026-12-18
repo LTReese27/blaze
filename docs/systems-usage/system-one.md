@@ -1,6 +1,6 @@
 # Decision Model (System 1)
 
-A decision model is a fast model that answers typed questions about some text instead of writing text: the probability that a yes/no question is true (a *noul*), which of a set of options fits (a *choice*), or where something sits on an ordered scale (a *score*). TypeSafe calls these System 1 models, and its Jev models are the first. Ollama 0.35 and later serves the same API for decision models that run locally (Nimble, Tev1, Clef and others). Residuum has one decision model per install, shared by every agent. [Auto Mode](auto-mode.md) is its first user.
+A decision model is a fast model that answers typed questions about some text instead of writing text: the probability that a yes/no question is true (a *noul*), which of a set of options fits (a *choice*), or where something sits on an ordered scale (a *score*). TypeSafe calls these System 1 models, and its Jev models are the first. Ollama 0.35 and later serves the same API for decision models that run locally (Nimble, Tev1, Clef and others). Blaze has one decision model per install, shared by every agent. [Auto Mode](auto-mode.md) is its first user.
 
 ## Configuration
 

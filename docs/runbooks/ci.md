@@ -20,21 +20,21 @@ Use `gh run view <run-id> --log-failed` (or `gh run list --branch <branch>` to f
 Apply a change after its PR merges:
 
 ```bash
-id=$(gh api repos/Grizzly-Endeavors/residuum/rulesets --jq '.[] | select(.name == "main") | .id')
-gh api --method PUT "repos/Grizzly-Endeavors/residuum/rulesets/$id" --input .github/rulesets/main.json
+id=$(gh api repos/LTReese27/blaze/rulesets --jq '.[] | select(.name == "main") | .id')
+gh api --method PUT "repos/LTReese27/blaze/rulesets/$id" --input .github/rulesets/main.json
 ```
 
-A repository without the ruleset gets it with `gh api --method POST repos/Grizzly-Endeavors/residuum/rulesets --input .github/rulesets/main.json`. The flow also needs auto-merge allowed and head branches deleted on merge:
+A repository without the ruleset gets it with `gh api --method POST repos/LTReese27/blaze/rulesets --input .github/rulesets/main.json`. The flow also needs auto-merge allowed and head branches deleted on merge:
 
 ```bash
-gh api --method PATCH repos/Grizzly-Endeavors/residuum -F allow_auto_merge=true -F delete_branch_on_merge=true
+gh api --method PATCH repos/LTReese27/blaze -F allow_auto_merge=true -F delete_branch_on_merge=true
 ```
 
 ## Build caching on the runners
 
 - The lab runners' `github-runner` image sets `RUSTC_WRAPPER=sccache` with an S3-compatible shared store. That configuration lives with the runner pools in grizzly-platform.
 - `rust-checks.yml`, `nightly-stress.yml` (`rust-nightly-audit`, `cross-clippy-linux`, `cross-clippy-macos`), `release.yml` (`build`), and `cross-compile.yml` (`cross-check`) set `CARGO_INCREMENTAL=0`, because sccache does not cache incrementally compiled crates and CI checkouts are fresh anyway.
-- Checkouts sit at the fixed path `/home/runner/_work/residuum/residuum`. **No CI job may set `CARGO_TARGET_DIR`**: sccache hashes its value, so a per-job target dir misses every crate.
+- Checkouts sit at the fixed path `/home/runner/_work/blaze/blaze`. **No CI job may set `CARGO_TARGET_DIR`**: sccache hashes its value, so a per-job target dir misses every crate.
 - Local builds keep incremental compilation; reuse there comes from the build-dir pool ([build-dirs.md](./build-dirs.md)), not sccache.
 
 ## Reading CI metrics
@@ -43,5 +43,5 @@ The `rust-lint` and `rust-test` job summaries print `sccache --show-stats`. Job 
 
 ```bash
 gh run view <run-id> --log | sed -n '/BEGIN CI METRICS/,/END CI METRICS/p'
-gh api repos/Grizzly-Endeavors/residuum/actions/jobs/<job-id>/logs   # one job
+gh api repos/LTReese27/blaze/actions/jobs/<job-id>/logs   # one job
 ```

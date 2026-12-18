@@ -1,4 +1,4 @@
-# Residuum agent example configuration — all options with defaults shown.
+# Blaze agent example configuration — all options with defaults shown.
 # Copy to <agent>/config/config.toml and edit as needed.
 #
 # Provider and model configuration lives in providers.toml, in this same
@@ -146,12 +146,12 @@ enabled = true
 # runtime with no rebuild. Drop a static single-file binary (gh, kubectl, uv,
 # most Go/Rust CLIs) into one of these dirs and the agent can use it.
 #
-# The default persistent dir ~/.residuum/hub/bin is always included (shared
+# The default persistent dir ~/.blaze/hub/bin is always included (shared
 # across every agent the hub hosts) and is created at first run. In
 # containers it lives under the state volume, so tools placed there survive
 # restarts and image upgrades.
 #
-# Entries below take precedence over ~/.residuum/hub/bin (both come before the
+# Entries below take precedence over ~/.blaze/hub/bin (both come before the
 # inherited system PATH). A dir can be mounted read-only to give the agent a
 # toolbox it can use but not modify.
 #

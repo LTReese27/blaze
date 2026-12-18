@@ -3,7 +3,7 @@ import type { Route, RouteContext } from "./routes";
 
 const MODEL_CALL_DELAY_MS = 3000;
 
-const ARTIFACT_HEADER = "x-residuum-artifact";
+const ARTIFACT_HEADER = "x-blaze-artifact";
 
 interface ModelCompleteResponse {
   content: string;

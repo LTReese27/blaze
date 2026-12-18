@@ -43,10 +43,10 @@
             Says it is <strong>{join.slug}</strong>, named <strong>{join.display_name}</strong>.
           </p>
           {#if join.in_relay_list === true}
-            <p class="pj-hint">Residuum Cloud lists this instance.</p>
+            <p class="pj-hint">Blaze Cloud lists this instance.</p>
           {:else if join.in_relay_list === false}
             <p class="pj-hint" data-warn>
-              Residuum Cloud does not list an instance with this name.
+              Blaze Cloud does not list an instance with this name.
             </p>
           {/if}
           <div class="pj-actions">

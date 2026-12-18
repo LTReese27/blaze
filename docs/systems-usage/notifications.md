@@ -94,9 +94,9 @@ Input-only. Items arrive from the notification router, webhook routing, and the 
 
 ## Web Push
 
-Web Push delivers notifications to the user's browsers and installed apps through their push services (Google, Apple, Mozilla), whether or not a Residuum window is open. It belongs to the hub, not to an agent: one signing key and one list of devices serve every agent, and the routes that manage them are under `/api/hub/push/` (see [hub-http.md](hub-http.md#web-push-devices)).
+Web Push delivers notifications to the user's browsers and installed apps through their push services (Google, Apple, Mozilla), whether or not a Blaze window is open. It belongs to the hub, not to an agent: one signing key and one list of devices serve every agent, and the routes that manage them are under `/api/hub/push/` (see [hub-http.md](hub-http.md#web-push-devices)).
 
-In the web UI, Settings → All agents → Notifications turns push on for the browser it runs in (the browser asks for permission, and the subscription is registered under a name), sets that device's name and preferences, sends the test notification, shows how delivery to each device is going, removes other devices, and edits `[push] contact` under More options. Push needs a secure connection (HTTPS, Residuum Cloud, or localhost), and on iPhone and iPad the app added to the Home Screen. The app's service worker shows every push as a notification and sets the app icon's badge to `badge`; a click brings a Residuum window to the notification's `target`, or opens one there.
+In the web UI, Settings → All agents → Notifications turns push on for the browser it runs in (the browser asks for permission, and the subscription is registered under a name), sets that device's name and preferences, sends the test notification, shows how delivery to each device is going, removes other devices, and edits `[push] contact` under More options. Push needs a secure connection (HTTPS, Blaze Cloud, or localhost), and on iPhone and iPad the app added to the Home Screen. The app's service worker shows every push as a notification and sets the app icon's badge to `badge`; a click brings a Blaze window to the notification's `target`, or opens one there.
 
 ### Devices
 
@@ -107,7 +107,7 @@ A **device** is one browser or installed app registered for notifications. The w
 | `inbox_item` | an agent filed an item in the user inbox | on |
 | `agent_failed` | an agent failed to start or crashed | on |
 | `outbound_unreachable` | a task sent to a remote agent can't reach it | off |
-| `reply_while_away` | an agent replied while no Residuum window was open | off |
+| `reply_while_away` | an agent replied while no Blaze window was open | off |
 
 A message is sent only to devices whose preference for its event is on. The test notification is the exception: it goes to the device that asked, whatever its preferences say.
 
@@ -119,7 +119,7 @@ The device list is `hub/push-devices.json`, readable only by its owner because a
 
 Push services identify the hub by a VAPID key pair (RFC 8292), kept in `hub/push-vapid.key` (readable only by its owner). It is created the first time it is needed and is never regenerated automatically: each subscription is bound to the public key it was created with, so replacing the key would end notifications on every device. A key file that can't be read is reported and left alone; to start over, move it away, and every device then has to turn notifications on again.
 
-Each push carries a short-lived token signed with this key, naming a contact the push service can reach about misbehaving traffic: the hub config's `[push] contact` (a `mailto:` address or an `https:` URL), or `https://github.com/Grizzly-Endeavors/residuum` when it is unset. A contact that is neither is dropped with a notice and the default is used until it is fixed. A changed contact applies to the next push without a restart.
+Each push carries a short-lived token signed with this key, naming a contact the push service can reach about misbehaving traffic: the hub config's `[push] contact` (a `mailto:` address or an `https:` URL), or `https://github.com/LTReese27/blaze` when it is unset. A contact that is neither is dropped with a notice and the default is used until it is fixed. A changed contact applies to the next push without a restart.
 
 Neither file is in the hub checkpoint allowlist, so a restore never rolls them back, and the file tools refuse every agent write to both.
 
@@ -130,7 +130,7 @@ Four things send a push, each once by its own rule. A message goes to the device
 | Event | Sent when | Title | Body | A click opens | Tag |
 |-------|-----------|-------|------|---------------|-----|
 | `inbox_item` | an agent files an item with `user_inbox_add` | the item's title | "From <agent>: " and the start of the item's body | the item's thread in the inbox, `/inbox?thread=<agent>%2Fuser%2F<id>` | `inbox:<agent>:<id>` |
-| `agent_failed` | an agent enters the `failed` state, whether starting or running | "<agent> couldn't start", or "<agent> stopped unexpectedly" when it was running | a line chosen by the kind of error: its settings need fixing, another agent is using its Teams port, an internal error, or a pointer to Residuum for anything else | the agent's chat, `/agent/<agent>` | `failed:<agent>` |
+| `agent_failed` | an agent enters the `failed` state, whether starting or running | "<agent> couldn't start", or "<agent> stopped unexpectedly" when it was running | a line chosen by the kind of error: its settings need fixing, another agent is using its Teams port, an internal error, or a pointer to Blaze for anything else | the agent's chat, `/agent/<agent>` | `failed:<agent>` |
 | `outbound_unreachable` | a task the agent sent to a remote agent has been unreachable past the tracker's 10-minute threshold, once per streak, when the tracker's notice for it goes out | "<agent> can't reach <remote>" | "A task has been waiting since <time>.", the time the streak began in the hub's timezone, with the date when it isn't today | the agent's Activity, `/agent/<agent>/activity` | `outbound:<agent>:<task id>` |
 | `reply_while_away` | a main turn the user was part of ends with a reply no client was there to see, once per turn | "<agent> replied" | the reply as a one-line plain preview | the agent's chat, `/agent/<agent>` | `reply:<agent>` (a later reply replaces an earlier one) |
 
@@ -144,7 +144,7 @@ Four things send a push, each once by its own rule. A message goes to the device
 
 ### Presence
 
-A Residuum window tells the hub when it is in front of the user, so the hub doesn't push what the user is already looking at. Over the hub WebSocket (see [hub-http.md](hub-http.md#hub-websocket)), a client sends `{ "type": "presence", "device_id": "<the device's id>", "active": true }` while a window is visible and focused on a device with push turned on, and again every 30 seconds while it stays so. It sends `active: false` when the window hides or loses focus.
+A Blaze window tells the hub when it is in front of the user, so the hub doesn't push what the user is already looking at. Over the hub WebSocket (see [hub-http.md](hub-http.md#hub-websocket)), a client sends `{ "type": "presence", "device_id": "<the device's id>", "active": true }` while a window is visible and focused on a device with push turned on, and again every 30 seconds while it stays so. It sends `active: false` when the window hides or loses focus.
 
 - A device is skipped, whatever the event, while it has a report of `active: true` from the last 60 seconds that came from a connection that is still open.
 - A report ends early when its connection closes, so a closed tab or a lost network never silences a phone for the rest of the minute, and one that isn't repeated goes stale after 60 seconds.
@@ -178,7 +178,7 @@ The user is told when a push sent in the background shows that a device has stop
 
 Delivery never blocks or fails what triggered it: a background send returns at once and each device's delivery runs on its own. A device removed or re-registered while its retry waits is not retried, and its delivery ends at once instead of holding the wait. In-process, `PushService::subscribe_deliveries` reports each background delivery's steps (a retry scheduled, then delivered, failed, the device gone, or dropped because the device changed), and `deliveries_pending` counts the deliveries still under way. Only an `https:` subscription address is accepted when a device registers.
 
-`POST /api/hub/push/devices/{id}/test` sends the test notification (`event: "test"`, title "Residuum test notification", target `/home`) to one device and waits for the answer. It tries once, without the 30-second retry, since a person is waiting. The answer is `{ delivered, error }`, with `error` in plain words when the push service refused it, and a device the push service no longer knows is removed.
+`POST /api/hub/push/devices/{id}/test` sends the test notification (`event: "test"`, title "Blaze test notification", target `/home`) to one device and waits for the answer. It tries once, without the 30-second retry, since a person is waiting. The answer is `{ delivered, error }`, with `error` in plain words when the push service refused it, and a device the push service no longer knows is removed.
 
 ## Tools
 

@@ -627,12 +627,12 @@ mod tests {
             "channelId": "msteams",
             "from": { "id": format!("29:{}", from.1), "name": from.0, "aadObjectId": from.1 },
             "conversation": conversation,
-            "recipient": { "id": "28:bot", "name": "Residuum" },
+            "recipient": { "id": "28:bot", "name": "Blaze" },
             "text": text,
             "entities": [{
                 "type": "mention",
-                "text": "<at>Residuum</at>",
-                "mentioned": { "id": "28:bot", "name": "Residuum" }
+                "text": "<at>Blaze</at>",
+                "mentioned": { "id": "28:bot", "name": "Blaze" }
             }],
             "channelData": { "tenant": { "id": TENANT } }
         })
@@ -776,7 +776,7 @@ mod tests {
         .await;
         deliver(
             &mut h,
-            &group("3", ("Bear", "aad-bear"), "<at>Residuum</at> can you look?"),
+            &group("3", ("Bear", "aad-bear"), "<at>Blaze</at> can you look?"),
         )
         .await;
         let event = next_user_message(&mut h, "mention published").await;
@@ -802,7 +802,7 @@ mod tests {
 
         deliver(
             &mut h,
-            &group("4", ("Bear", "aad-bear"), "<at>Residuum</at> thanks"),
+            &group("4", ("Bear", "aad-bear"), "<at>Blaze</at> thanks"),
         )
         .await;
         let again = next_user_message(&mut h, "second mention").await;
@@ -823,7 +823,7 @@ mod tests {
             &group(
                 "2",
                 ("Sam", "aad-sam"),
-                "<at>Residuum</at> summarize this thread",
+                "<at>Blaze</at> summarize this thread",
             ),
         )
         .await;

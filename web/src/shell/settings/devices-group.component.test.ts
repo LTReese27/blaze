@@ -69,7 +69,7 @@ describe("Paired browsers", () => {
 
   it("explains why a link couldn't be made", async () => {
     linkAnswer = () =>
-      jsonResponse({ error: "Residuum Cloud hasn't told this install its web address yet." }, 409);
+      jsonResponse({ error: "Blaze Cloud hasn't told this install its web address yet." }, 409);
     render(DevicesGroup);
     await settle();
     await fireEvent.click(screen.getByRole("button", { name: "Enable remote access" }));

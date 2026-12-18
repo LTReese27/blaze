@@ -11,7 +11,7 @@ pub enum PairingError {
     #[error("{0}")]
     Storage(String),
     #[error(
-        "Residuum couldn't generate a secure random value. Try again, and check Residuum's logs if it keeps failing."
+        "Blaze couldn't generate a secure random value. Try again, and check Blaze's logs if it keeps failing."
     )]
     Random,
 }

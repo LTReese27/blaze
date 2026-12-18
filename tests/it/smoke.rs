@@ -3,7 +3,7 @@
 //! The binary will exit with an error (no config), which is expected.
 //! We only check stderr for panic indicators.
 //!
-//! covers: residuum
+//! covers: blaze
 
 use std::io::Read;
 use std::process::{Command, Stdio};
@@ -11,7 +11,7 @@ use std::time::Duration;
 
 #[test]
 fn binary_starts_without_panic() {
-    let mut child = Command::new(env!("CARGO_BIN_EXE_residuum"))
+    let mut child = Command::new(env!("CARGO_BIN_EXE_blaze"))
         .args(["serve", "--foreground"])
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())

@@ -561,7 +561,7 @@ Names are up to 32 characters: letters from any language, numbers, spaces, hyphe
 
 ## agent_delete
 
-Stop a teammate and remove its directory, role page, and roster entry. Its files are checkpointed first; the result gives the checkpoint id. The user can restore the teammate from Recently deleted on the web UI's Home or with `residuum agent restore <name>`; you have no tool to restore one.
+Stop a teammate and remove its directory, role page, and roster entry. Its files are checkpointed first; the result gives the checkpoint id. The user can restore the teammate from Recently deleted on the web UI's Home or with `blaze agent restore <name>`; you have no tool to restore one.
 
 You can delete yourself. That stops your turn the moment this call returns, so send your messages and save your files first, and call it last.
 
@@ -700,7 +700,7 @@ Fetch a web page or other textual URL and extract its readable content. HTML is 
 
 ## file_bug_report
 
-File a structured bug report when you observe broken behavior in residuum itself (a crash, a tool returning the wrong result, a model reply that violates a hard constraint, etc.). Use this for things that are clearly wrong, not for confusion or usability friction — use submit_feedback for those. Returns a public reference ID.
+File a structured bug report when you observe broken behavior in blaze itself (a crash, a tool returning the wrong result, a model reply that violates a hard constraint, etc.). Use this for things that are clearly wrong, not for confusion or usability friction — use submit_feedback for those. Returns a public reference ID.
 
 {
   "properties": {

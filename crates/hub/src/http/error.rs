@@ -45,7 +45,7 @@ mod tests {
     #[test]
     fn shutdown_refusal_is_503_not_500() {
         let response = lifecycle_error_response(&LifecycleError::ShuttingDown(
-            "Residuum is shutting down".to_string(),
+            "Blaze is shutting down".to_string(),
         ));
         assert_eq!(response.status(), StatusCode::SERVICE_UNAVAILABLE);
     }

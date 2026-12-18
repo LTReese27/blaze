@@ -1,7 +1,7 @@
 {
   "id": "/home",
-  "name": "Residuum",
-  "short_name": "Residuum",
+  "name": "Blaze",
+  "short_name": "Blaze",
   "description": "Your team of agents: chat, inbox, schedule and files.",
   "start_url": "/home",
   "scope": "/",

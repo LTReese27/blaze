@@ -3,7 +3,7 @@ version: v1.13
 
 provision:
   # The service principal lets the bot get Bot Connector tokens from the
-  # tenant's own token endpoint, which is where Residuum asks for them.
+  # tenant's own token endpoint, which is where Blaze asks for them.
   - uses: aadApp/create
     with:
       name: ${{BOT_DISPLAY_NAME}}

@@ -3,20 +3,20 @@
 HARNESS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(git -C "$HARNESS_DIR" rev-parse --show-toplevel)"
 
-VM_NAME="${RESIDUUM_WINVM_NAME:-residuum-win11}"
-VM_DIR="${RESIDUUM_WINVM_DIR:-$HOME/vms/$VM_NAME}"
+VM_NAME="${BLAZE_WINVM_NAME:-blaze-win11}"
+VM_DIR="${BLAZE_WINVM_DIR:-$HOME/vms/$VM_NAME}"
 # shellcheck disable=SC2034 # read by the scripts that source this file
-WIN_ISO="${RESIDUUM_WINVM_ISO:-$HOME/vms/win11-enterprise-eval.iso}"
-SSH_PORT="${RESIDUUM_WINVM_SSH_PORT:-2222}"
-VNC_DISPLAY="${RESIDUUM_WINVM_VNC_DISPLAY:-59}"
-VM_CPUS="${RESIDUUM_WINVM_CPUS:-4}"
-VM_MEMORY_MIB="${RESIDUUM_WINVM_MEMORY_MIB:-16384}"
+WIN_ISO="${BLAZE_WINVM_ISO:-$HOME/vms/win11-enterprise-eval.iso}"
+SSH_PORT="${BLAZE_WINVM_SSH_PORT:-2222}"
+VNC_DISPLAY="${BLAZE_WINVM_VNC_DISPLAY:-59}"
+VM_CPUS="${BLAZE_WINVM_CPUS:-4}"
+VM_MEMORY_MIB="${BLAZE_WINVM_MEMORY_MIB:-16384}"
 # shellcheck disable=SC2034 # read by the scripts that source this file
-VM_DISK_SIZE="${RESIDUUM_WINVM_DISK_SIZE:-80G}"
+VM_DISK_SIZE="${BLAZE_WINVM_DISK_SIZE:-80G}"
 
 GUEST_USER="dev"
-GUEST_ROOT='C:\residuum-harness'
-GUEST_ROOT_FWD="C:/residuum-harness"
+GUEST_ROOT='C:\blaze-harness'
+GUEST_ROOT_FWD="C:/blaze-harness"
 
 OVMF_CODE="/usr/share/OVMF/OVMF_CODE_4M.ms.fd"
 # shellcheck disable=SC2034 # read by the scripts that source this file
@@ -41,7 +41,7 @@ die() {
 # swtpm and the QEMU monitor listen on UNIX sockets inside VM_DIR, and socket
 # paths are limited to 108 bytes.
 if [ "${#TPM_DIR}" -gt 90 ]; then
-    die "RESIDUUM_WINVM_DIR is too long for its UNIX sockets ($VM_DIR); use a shorter path"
+    die "BLAZE_WINVM_DIR is too long for its UNIX sockets ($VM_DIR); use a shorter path"
 fi
 
 info() {
@@ -92,7 +92,7 @@ start_vm() {
         --terminate --daemon
 
     local display_args=(-display none -vnc "127.0.0.1:$VNC_DISPLAY")
-    if [ "${RESIDUUM_WINVM_DISPLAY:-}" = "gtk" ]; then
+    if [ "${BLAZE_WINVM_DISPLAY:-}" = "gtk" ]; then
         display_args=(-display gtk)
     fi
 

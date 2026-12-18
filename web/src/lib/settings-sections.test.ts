@@ -35,7 +35,7 @@ describe("section registry", () => {
     expect(ALL_SECTIONS.map((s) => [s.id, s.label, s.group])).toEqual([
       ["general", "General", "main"],
       ["notifications", "Notifications", "main"],
-      ["cloud", "Residuum Cloud", "main"],
+      ["cloud", "Blaze Cloud", "main"],
       ["keys", "Saved keys", "main"],
       ["system_one", "Decision model", "main"],
       ["updates", "Updates", "main"],

@@ -330,7 +330,7 @@ fn main_options(thinking: Option<ThinkingConfig>) -> CompletionOptions {
     CompletionOptions {
         thinking,
         cache: CacheHints {
-            conversation_key: Some("residuum-main-test".to_string()),
+            conversation_key: Some("blaze-main-test".to_string()),
             retention: CacheRetention::Short,
         },
         ..CompletionOptions::default()

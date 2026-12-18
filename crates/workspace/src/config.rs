@@ -641,7 +641,7 @@ mod tests {
 [channels.my-ntfy]
 type = "ntfy"
 url = "https://ntfy.sh"
-topic = "residuum"
+topic = "blaze"
 priority = "high"
 "#,
         )
@@ -660,7 +660,7 @@ priority = "high"
             unreachable!("expected Ntfy kind");
         };
         assert_eq!(url, "https://ntfy.sh");
-        assert_eq!(topic, "residuum");
+        assert_eq!(topic, "blaze");
         assert_eq!(priority.as_deref(), Some("high"));
     }
 
@@ -1007,7 +1007,7 @@ default_category = "alerts"
 default_priority = "time_sensitive"
 throttle_window_secs = 10
 sound = true
-app_name = "Residuum"
+app_name = "Blaze"
 web_url = "http://localhost:3000"
 "#,
         )
@@ -1030,13 +1030,13 @@ web_url = "http://localhost:3000"
         assert_eq!(default_priority.as_deref(), Some("time_sensitive"));
         assert_eq!(*throttle_window_secs, Some(10));
         assert_eq!(*sound, Some(true));
-        assert_eq!(app_name.as_deref(), Some("Residuum"));
+        assert_eq!(app_name.as_deref(), Some("Blaze"));
         assert_eq!(web_url.as_deref(), Some("http://localhost:3000"));
     }
 
     #[test]
     fn diagnose_channels_toml_clean_file_has_no_diagnostics() {
-        let content = "[channels.my-ntfy]\ntype = \"ntfy\"\nurl = \"https://ntfy.sh\"\ntopic = \"residuum\"\n";
+        let content = "[channels.my-ntfy]\ntype = \"ntfy\"\nurl = \"https://ntfy.sh\"\ntopic = \"blaze\"\n";
         let actual = &diagnose_channels_toml(content);
         assert!(actual.is_empty(), "expected {actual:?} to be empty");
     }

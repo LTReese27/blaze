@@ -7,7 +7,7 @@ export interface TimeZoneChoices {
 }
 
 /**
- * Names residuum accepts that `Intl.supportedValuesOf("timeZone")` leaves out
+ * Names blaze accepts that `Intl.supportedValuesOf("timeZone")` leaves out
  * on some runtimes. `UTC` is one of those, and it is a normal choice here.
  */
 const PINNED = ["UTC"] as const;

@@ -100,6 +100,6 @@ async fn sessions_need_an_agent() -> Response {
     error::json_error(
         StatusCode::BAD_REQUEST,
         "A session runs on one agent, so a start request must name it. Start it with \
-         POST /api/agents/<name>/sessions, or pass { agent } to residuum.sessions.start.",
+         POST /api/agents/<name>/sessions, or pass { agent } to blaze.sessions.start.",
     )
 }

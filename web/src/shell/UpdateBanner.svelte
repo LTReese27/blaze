@@ -6,7 +6,7 @@
 
 {#if appUpdate.ready && !appUpdate.dismissed}
   <Banner tone="info" edge title="Update ready." ondismiss={() => appUpdate.dismiss()}>
-    Reload to use the latest version of Residuum.
+    Reload to use the latest version of Blaze.
     {#snippet actions()}
       <Button
         size="sm"

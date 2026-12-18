@@ -40,7 +40,7 @@ export function sampleRecentMessages(clock: MockClock): RecentMessage[] {
         {
           id: "tc_mock_stats",
           name: "exec",
-          arguments: { command: "residuum memory stats" },
+          arguments: { command: "blaze memory stats" },
         },
       ],
       timestamp: daysAgoAt(1, 14, 20),

@@ -80,7 +80,7 @@
 <Dialog
   bind:open
   title="Connection status"
-  description="Whether Residuum and the agent are reachable, and which model it uses."
+  description="Whether Blaze and the agent are reachable, and which model it uses."
   size="sm"
   onclose={() => (copied = false)}
 >

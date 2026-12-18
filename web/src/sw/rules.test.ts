@@ -143,7 +143,7 @@ describe("which shell versions are kept", () => {
       shellCacheName("bbb"),
       shellCacheName("ccc"),
       shellCacheName("ddd"),
-      "residuum-generations",
+      "blaze-generations",
       "someone-elses-cache",
     ];
     expect(staleCaches(existing, { current: "ddd", previous: "ccc" })).toEqual([

@@ -82,10 +82,10 @@ mod tests {
     fn state() -> ConfigApiState {
         ConfigApiState {
             team: None,
-            hub_dir: PathBuf::from("/tmp/residuum-test-nonexistent-hub"),
-            config_dir: PathBuf::from("/tmp/residuum-test-nonexistent"),
+            hub_dir: PathBuf::from("/tmp/blaze-test-nonexistent-hub"),
+            config_dir: PathBuf::from("/tmp/blaze-test-nonexistent"),
             agent_name: "test-agent".to_string(),
-            workspace_dir: PathBuf::from("/tmp/residuum-test-nonexistent"),
+            workspace_dir: PathBuf::from("/tmp/blaze-test-nonexistent"),
             memory_dir: None,
             reload_tx: None,
             scope: residuum_hub::web::WorkspaceScope::Agent,

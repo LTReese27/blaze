@@ -98,7 +98,7 @@ If the user wants phone notifications for the urgent cases, help set up an ntfy 
 [channels.phone]
 type = "ntfy"
 url = "https://ntfy.sh"
-topic = "my-residuum"
+topic = "my-blaze"
 ```
 
 ## Rules
@@ -112,7 +112,7 @@ If the user wants phone notifications, help set up an ntfy channel in `config/ch
 [channels.phone]
 type = "ntfy"
 url = "https://ntfy.sh"
-topic = "my-residuum"
+topic = "my-blaze"
 ```
 
 ## Step 4: Scheduled Actions for Time-Based Tasks
@@ -145,4 +145,4 @@ This is a living system. Explain that:
 - "If you want to add new checks, adjust schedules, or change where notifications go, just tell me and I will update things."
 - "As you use the system, I will learn your patterns and suggest improvements."
 
-For the complete technical reference, activate `residuum-system`.
+For the complete technical reference, activate `blaze-system`.

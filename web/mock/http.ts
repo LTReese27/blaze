@@ -57,11 +57,11 @@ export function text(res: ServerResponse, status: number, body: string): void {
 }
 
 export function hasArtifactHeader(req: IncomingMessage): boolean {
-  return req.headers["x-residuum-artifact"] !== undefined;
+  return req.headers["x-blaze-artifact"] !== undefined;
 }
 
 export function artifactIdentity(req: IncomingMessage): string | null {
-  const raw = req.headers["x-residuum-artifact"];
+  const raw = req.headers["x-blaze-artifact"];
   const value = Array.isArray(raw) ? raw[0] : raw;
   return value !== undefined && isValidArtifactName(value) ? value : null;
 }

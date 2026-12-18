@@ -156,7 +156,7 @@
       </Disclosure>
       {#if summary.interrupted}
         <p class="session-note">
-          This run was cut short when Residuum stopped, and was closed out at the next start.
+          This run was cut short when Blaze stopped, and was closed out at the next start.
         </p>
       {/if}
       {#if summary.outcome === "failed"}

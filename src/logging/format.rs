@@ -50,7 +50,7 @@ pub fn display_target(target: &str) -> String {
             .unwrap_or(target)
             .to_string();
     };
-    if first == "residuum" {
+    if first == "blaze" {
         return rest.to_string();
     }
     match first.strip_prefix("residuum_") {
@@ -66,7 +66,7 @@ pub fn module_target(target: &str) -> &str {
 
 #[must_use]
 pub fn module_matches(filter: &str, target: &str) -> bool {
-    let bare = filter.strip_prefix("residuum::").unwrap_or(filter);
+    let bare = filter.strip_prefix("blaze::").unwrap_or(filter);
     target.starts_with(filter)
         || display_target(target).starts_with(bare)
         || module_target(target).starts_with(bare)
@@ -170,14 +170,14 @@ mod tests {
     use super::*;
 
     fn sample_json_line() -> &'static str {
-        r#"{"timestamp":"2026-03-23T10:15:30.123456Z","level":"INFO","target":"residuum::agent::core","fields":{"message":"processing user message","source":"web"},"spans":[{"name":"gateway"},{"name":"inbound_message","correlation_id":"abc123"}]}"#
+        r#"{"timestamp":"2026-03-23T10:15:30.123456Z","level":"INFO","target":"blaze::agent::core","fields":{"message":"processing user message","source":"web"},"spans":[{"name":"gateway"},{"name":"inbound_message","correlation_id":"abc123"}]}"#
     }
 
     #[test]
     fn parse_valid_json_line() {
         let entry = parse_line(sample_json_line()).unwrap();
         assert_eq!(entry.level, "INFO");
-        assert_eq!(entry.target, "residuum::agent::core");
+        assert_eq!(entry.target, "blaze::agent::core");
         assert_eq!(
             entry.fields.get("message").unwrap().as_str().unwrap(),
             "processing user message"
@@ -210,7 +210,7 @@ mod tests {
 
     #[test]
     fn display_residuum_module() {
-        assert_eq!(display_target("residuum::hub::runtime"), "hub::runtime");
+        assert_eq!(display_target("blaze::hub::runtime"), "hub::runtime");
     }
 
     #[test]
@@ -263,7 +263,7 @@ mod tests {
 
     #[test]
     fn match_agent_residuum_module_by_display() {
-        assert!(module_matches("agent", "residuum::agent::core"));
+        assert!(module_matches("agent", "blaze::agent::core"));
     }
 
     #[test]
@@ -300,13 +300,13 @@ mod tests {
 
     #[test]
     fn match_hub_residuum_module_by_display() {
-        assert!(module_matches("hub", "residuum::hub::runtime"));
+        assert!(module_matches("hub", "blaze::hub::runtime"));
     }
 
     #[test]
     fn match_residuum_prefixed_filter_by_module_form() {
         assert!(module_matches(
-            "residuum::tunnel::v2",
+            "blaze::tunnel::v2",
             "residuum_net::tunnel::v2::link"
         ));
     }
@@ -314,7 +314,7 @@ mod tests {
     #[test]
     fn match_residuum_prefixed_filter_by_display_after_strip() {
         assert!(module_matches(
-            "residuum::mcp::client",
+            "blaze::mcp::client",
             "residuum_mcp::client"
         ));
     }
@@ -385,7 +385,7 @@ mod tests {
         assert!(formatted.contains("processing user message"));
         assert!(formatted.contains("source=web"));
         assert!(formatted.contains("correlation_id=abc123"));
-        assert!(!formatted.contains("[residuum::agent::core]"));
+        assert!(!formatted.contains("[blaze::agent::core]"));
     }
 
     #[test]
@@ -398,7 +398,7 @@ mod tests {
 
     #[test]
     fn format_entry_minimal_fields() {
-        let line = r#"{"timestamp":"2026-03-23T10:00:00Z","level":"DEBUG","target":"residuum::tools","fields":{"message":"hello"},"spans":[]}"#;
+        let line = r#"{"timestamp":"2026-03-23T10:00:00Z","level":"DEBUG","target":"blaze::tools","fields":{"message":"hello"},"spans":[]}"#;
         let entry = parse_line(line).unwrap();
         let formatted = format_entry(&entry);
         assert!(formatted.contains("DEBUG"));

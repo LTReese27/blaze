@@ -1,9 +1,9 @@
 (() => {
   "use strict";
-  if (window.residuum) return;
+  if (window.blaze) return;
 
-  const ARTIFACT = __RESIDUUM_ARTIFACT__;
-  const ARTIFACT_HEADER = "X-Residuum-Artifact";
+  const ARTIFACT = __BLAZE_ARTIFACT__;
+  const ARTIFACT_HEADER = "X-Blaze-Artifact";
   const nativeFetch = window.fetch.bind(window);
 
   function addHandler(handlers, type, handler) {
@@ -18,7 +18,7 @@
     try {
       handler(frame);
     } catch (err) {
-      console.error(`residuum: ${what} handler failed`, err);
+      console.error(`blaze: ${what} handler failed`, err);
     }
   }
 
@@ -62,10 +62,10 @@
 
   function agentPathGuidance(method, pathname) {
     if (method === "POST" && /^\/api\/sessions\/?$/.test(pathname)) {
-      return "A session runs on one agent. Start it with residuum.sessions.start({ agent, prompt }), which names the agent.";
+      return "A session runs on one agent. Start it with blaze.sessions.start({ agent, prompt }), which names the agent.";
     }
     if (method === "POST" && /^\/api\/model\/complete\/?$/.test(pathname)) {
-      return "A model call runs on one agent's models. Make it with residuum.ask(prompt, { agent }), which names the agent.";
+      return "A model call runs on one agent's models. Make it with blaze.ask(prompt, { agent }), which names the agent.";
     }
     return `${pathname} belongs to one agent, so the path has to name it: /api/agents/<name>${pathname.slice("/api".length)}. The agents are listed at /api/hub/agents.`;
   }
@@ -81,7 +81,7 @@
     if (url.origin !== location.origin || !(pathname === "/api" || pathname.startsWith("/api/"))) {
       return {
         refusal:
-          "residuum.fetch only reaches Residuum's API: use a path starting with /api/, like /api/hub/status.",
+          "blaze.fetch only reaches Blaze's API: use a path starting with /api/, like /api/hub/status.",
       };
     }
     if (SCOPED_PREFIXES.some((prefix) => pathname.startsWith(prefix))) {
@@ -102,7 +102,7 @@
   }
 
   function refusedResponse(message) {
-    console.warn(`residuum.fetch: ${message}`);
+    console.warn(`blaze.fetch: ${message}`);
     return new Response(JSON.stringify({ error: message }), {
       status: 400,
       statusText: "Bad Request",
@@ -130,7 +130,7 @@
       return JSON.stringify(body);
     }
     throw new TypeError(
-      "residuum.fetch body must be a string, a plain object or array, an ArrayBuffer, a typed array, or a Blob",
+      "blaze.fetch body must be a string, a plain object or array, an ArrayBuffer, a typed array, or a Blob",
     );
   }
 
@@ -160,7 +160,7 @@
   function fetchApi(path, init = {}) {
     if (typeof path !== "string") {
       return Promise.reject(
-        new TypeError("residuum.fetch path must be a string like '/api/hub/status'"),
+        new TypeError("blaze.fetch path must be a string like '/api/hub/status'"),
       );
     }
     const method = (init.method || "GET").toUpperCase();
@@ -179,8 +179,8 @@
     const run = MODEL_CALL_PATH.test(resolved.url.split("?", 1)[0]) ? modelCallLane : requestLane;
     return run(() => nativeFetch(resolved.url, request)).catch((err) => {
       if (err && err.name === "AbortError") throw err;
-      console.error("residuum.fetch failed", method, resolved.url, err);
-      throw new Error("Couldn't reach Residuum. Check that it's running, then try again.", {
+      console.error("blaze.fetch failed", method, resolved.url, err);
+      throw new Error("Couldn't reach Blaze. Check that it's running, then try again.", {
         cause: err,
       });
     });
@@ -206,12 +206,12 @@
   async function stateGet() {
     const res = await fetchApi(`/api/team/workspace/file?path=${encodeURIComponent(statePath())}`);
     if (res.status === 404) return null;
-    if (!res.ok) throw await errorFrom(res, `residuum.state.get failed with status ${res.status}`);
+    if (!res.ok) throw await errorFrom(res, `blaze.state.get failed with status ${res.status}`);
     const text = await res.text();
     try {
       return JSON.parse(text);
     } catch (err) {
-      throw new Error(`residuum.state.get: saved state is not valid JSON (${err.message})`);
+      throw new Error(`blaze.state.get: saved state is not valid JSON (${err.message})`);
     }
   }
 
@@ -220,7 +220,7 @@
       method: "PUT",
       body: { path: statePath(), content: JSON.stringify(value) },
     });
-    if (!res.ok) throw await errorFrom(res, `residuum.state.set failed with status ${res.status}`);
+    if (!res.ok) throw await errorFrom(res, `blaze.state.set failed with status ${res.status}`);
   }
 
   function ask(promptOrRequest, options) {
@@ -231,7 +231,7 @@
       body = { ...promptOrRequest };
     } else {
       return Promise.reject(
-        new TypeError("residuum.ask needs a prompt string or a request object"),
+        new TypeError("blaze.ask needs a prompt string or a request object"),
       );
     }
     const agent = (options && options.agent) ?? body.agent;
@@ -239,7 +239,7 @@
     if (typeof agent !== "string" || agent === "") {
       return Promise.reject(
         new TypeError(
-          "residuum.ask needs an agent: pass { agent } in the request or as the second argument",
+          "blaze.ask needs an agent: pass { agent } in the request or as the second argument",
         ),
       );
     }
@@ -266,7 +266,7 @@
     function setState(next) {
       if (state === next) return;
       if (next === "disconnected") {
-        console.warn(`residuum: ${label} isn't connected; reconnecting`);
+        console.warn(`blaze: ${label} isn't connected; reconnecting`);
       }
       state = next;
       changed(next);
@@ -286,7 +286,7 @@
         try {
           frame = JSON.parse(String(event.data));
         } catch (err) {
-          console.warn(`residuum: unreadable frame from ${label}`, err);
+          console.warn(`blaze: unreadable frame from ${label}`, err);
           return;
         }
         received(frame);
@@ -377,10 +377,10 @@
 
   function on(type, handler) {
     if (typeof handler !== "function")
-      throw new TypeError("residuum.on handler must be a function");
+      throw new TypeError("blaze.on handler must be a function");
     if (type !== "*" && !HUB_EVENT_TYPES.has(type)) {
       throw new TypeError(
-        `residuum.on hears Residuum's own events: "artifact_updated", "artifact_removed", "connection", or "*" for all three. "${String(type)}" comes from one agent: use residuum.agent("<name>").on("${String(type)}", handler).`,
+        `blaze.on hears Blaze's own events: "artifact_updated", "artifact_removed", "connection", or "*" for all three. "${String(type)}" comes from one agent: use blaze.agent("<name>").on("${String(type)}", handler).`,
       );
     }
     const off = addHandler(hubHandlers, type, handler);
@@ -390,15 +390,15 @@
 
   function watch(prefix, handler) {
     if (typeof handler !== "function")
-      throw new TypeError("residuum.watch handler must be a function");
-    const normalized = normalizePrefix("residuum.watch", prefix);
+      throw new TypeError("blaze.watch handler must be a function");
+    const normalized = normalizePrefix("blaze.watch", prefix);
     if (normalized !== "team" && !normalized.startsWith("team/")) {
       const instead =
         normalized === ""
-          ? 'To follow one agent\'s whole workspace, use residuum.agent("<name>").watch("", handler).'
-          : `"${prefix}" is in an agent's workspace: use residuum.agent("<name>").watch("${normalized}", handler).`;
+          ? 'To follow one agent\'s whole workspace, use blaze.agent("<name>").watch("", handler).'
+          : `"${prefix}" is in an agent's workspace: use blaze.agent("<name>").watch("${normalized}", handler).`;
       throw new TypeError(
-        `residuum.watch follows team files: "team" or a path under it, like "team/wiki". ${instead}`,
+        `blaze.watch follows team files: "team" or a path under it, like "team/wiki". ${instead}`,
       );
     }
     return addWatcher(teamWatchers, normalized, handler, () => {
@@ -421,7 +421,7 @@
 
   function agent(name) {
     if (typeof name !== "string" || name === "") {
-      throw new TypeError('residuum.agent needs an agent\'s name, like residuum.agent("scout")');
+      throw new TypeError('blaze.agent needs an agent\'s name, like blaze.agent("scout")');
     }
     let handle = agentHandles.get(name);
     if (handle === undefined) {
@@ -432,7 +432,7 @@
   }
 
   function agentHandle(name) {
-    const label = `residuum.agent(${JSON.stringify(name)})`;
+    const label = `blaze.agent(${JSON.stringify(name)})`;
     const handlers = new Map();
     const watchers = new Set();
     let socket = null;
@@ -493,7 +493,7 @@
 
   function noLiveConnection() {
     const err = new Error(
-      "The session wasn't started: Residuum's live connection isn't available, so this page couldn't follow it. Check that Residuum is running and reachable, then try again.",
+      "The session wasn't started: Blaze's live connection isn't available, so this page couldn't follow it. Check that Blaze is running and reachable, then try again.",
     );
     err.code = "no_live_connection";
     return err;
@@ -559,7 +559,7 @@
       if (!resp.ok) throw await errorFrom(resp, `Couldn't read ${agentName}'s sessions.`);
       listing = await resp.json();
     } catch (err) {
-      console.error(`residuum: couldn't read ${agentName}'s sessions after missing frames`, err);
+      console.error(`blaze: couldn't read ${agentName}'s sessions after missing frames`, err);
       error = err.message;
     }
     for (const route of routes) {
@@ -629,11 +629,11 @@
   async function startSession(options) {
     if (!options || typeof options.agent !== "string" || options.agent === "") {
       throw new TypeError(
-        "residuum.sessions.start needs { agent, prompt }: name the agent that runs the session",
+        "blaze.sessions.start needs { agent, prompt }: name the agent that runs the session",
       );
     }
     if (typeof options.prompt !== "string" || options.prompt.trim() === "") {
-      throw new TypeError("residuum.sessions.start needs { prompt } with a non-empty prompt");
+      throw new TypeError("blaze.sessions.start needs { prompt } with a non-empty prompt");
     }
     const agentName = options.agent;
     const body = { prompt: options.prompt };
@@ -684,12 +684,12 @@
   function followSession(agentName, address) {
     if (typeof agentName !== "string" || agentName === "") {
       throw new TypeError(
-        "residuum.sessions.follow needs an agent: residuum.sessions.follow(agent, address)",
+        "blaze.sessions.follow needs an agent: blaze.sessions.follow(agent, address)",
       );
     }
     if (typeof address !== "string" || address === "") {
       throw new TypeError(
-        "residuum.sessions.follow needs a session address: residuum.sessions.follow(agent, address)",
+        "blaze.sessions.follow needs a session address: blaze.sessions.follow(agent, address)",
       );
     }
     const key = sessionKey(agentName, address);
@@ -740,7 +740,7 @@
     }
   }
 
-  const hub = liveSocket("/api/hub/ws", "Residuum's live connection", {
+  const hub = liveSocket("/api/hub/ws", "Blaze's live connection", {
     keepalive: false,
     opened: hubOpened,
     received: hubFrame,
@@ -750,10 +750,10 @@
     },
   });
 
-  window.residuum = Object.freeze({
+  window.blaze = Object.freeze({
     artifact: ARTIFACT,
-    version: __RESIDUUM_VERSION__,
-    features: Object.freeze(__RESIDUUM_FEATURES__.slice()),
+    version: __BLAZE_VERSION__,
+    features: Object.freeze(__BLAZE_FEATURES__.slice()),
     fetch: fetchApi,
     ask,
     on,

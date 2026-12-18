@@ -41,7 +41,7 @@ mod golden {
     use super::{bootstrapped_layout, skill_dirs};
     use crate::testing::RegistryHarness;
 
-    const UPDATE_VAR: &str = "RESIDUUM_UPDATE_GOLDEN";
+    const UPDATE_VAR: &str = "BLAZE_UPDATE_GOLDEN";
 
     fn golden_path(name: &str) -> PathBuf {
         Path::new(env!("CARGO_MANIFEST_DIR"))

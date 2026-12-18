@@ -48,7 +48,7 @@ use residuum_protocol::{
 
 #[test]
 fn export_protocol_types() {
-    let out_dir = std::env::var("RESIDUUM_TS_EXPORT_DIR")
+    let out_dir = std::env::var("BLAZE_TS_EXPORT_DIR")
         .unwrap_or_else(|_| "web/src/lib/generated".to_owned());
     let cfg = ts_rs::Config::new().with_out_dir(&out_dir);
 

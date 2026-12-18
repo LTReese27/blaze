@@ -4,7 +4,7 @@ import { jsonResponse, mockFetch, render, screen, settle } from "./test/componen
 import Setup from "./Setup.svelte";
 import { waitFor } from "./test/wait";
 
-const DRAFT_KEY = "residuum-setup-draft";
+const DRAFT_KEY = "blaze-setup-draft";
 
 const TAVILY_WITHOUT_KEY = {
   name: "tavily",
@@ -46,7 +46,7 @@ describe("Setup wizard", () => {
     render(Setup, { onComplete: () => {} });
     await settle();
 
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Welcome to Residuum");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Welcome to Blaze");
     const steps = screen.getByRole("list", { name: "Setup steps" });
     expect(steps.querySelector("[aria-current='step']")).toHaveTextContent("Welcome");
     await waitFor(() => expect(screen.getByLabelText("Time zone")).toHaveValue("Europe/Oslo"));

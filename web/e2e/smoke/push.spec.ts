@@ -143,7 +143,7 @@ test.describe("the worker's notifications", { tag: "@preview" }, () => {
     await deliverPush(page, "not the hub's payload");
     await expect
       .poll(async () => (await shownNotifications(page)).map((shown) => shown.title))
-      .toContain("Residuum");
+      .toContain("Blaze");
   });
 
   test("a click brings the open window to the notification's target", async ({ page, context }) => {

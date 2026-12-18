@@ -1,6 +1,6 @@
-# AGENTS.md | Residuum - Personal Agent Framework
+# AGENTS.md | Blaze - Personal Agent Framework
 
-Repo-specific rules for coding agents working in Residuum; `CLAUDE.md` imports this file. Shared operating philosophy, error-handling discipline, comment bar, and commit rules live in `~/Projects/AGENTS.md` and apply in full. [CONTRIBUTING.md](./CONTRIBUTING.md) has the deeper reference.
+Repo-specific rules for coding agents working in Blaze; `CLAUDE.md` imports this file. Shared operating philosophy, error-handling discipline, comment bar, and commit rules live in `~/Projects/AGENTS.md` and apply in full. [CONTRIBUTING.md](./CONTRIBUTING.md) has the deeper reference.
 
 ## Key References
 
@@ -8,15 +8,15 @@ Repo-specific rules for coding agents working in Residuum; `CLAUDE.md` imports t
 - [Systems Usage](./docs/systems-usage/) — authoritative reference for how each subsystem works today
 - [Guides](./docs/guides/) — task-oriented walkthroughs
 - [Design](./docs/design/) — active designs for unbuilt work (deleted once shipped; git holds history)
-- [Hub](./docs/systems-usage/hub.md) — one process hosts every agent; `~/.residuum/` holds `hub/`, shared `team/`, and one directory per agent
+- [Hub](./docs/systems-usage/hub.md) — one process hosts every agent; `~/.blaze/` holds `hub/`, shared `team/`, and one directory per agent
 - [Workspace layout](./CONTRIBUTING.md#workspace-layout) — member crates, dependency rules, and invariants
 - [Runbooks](./docs/runbooks/) — build dirs, CI and the `main` ruleset, Windows VM harness
 
-**Web interface:** the Residuum web app lives in `web/` (Svelte 5 SPA); see [web/CLAUDE.md](./web/CLAUDE.md). Do not confuse it with `relay/web/`, the marketing site in a separate repository.
+**Web interface:** the Blaze web app lives in `web/` (Svelte 5 SPA); see [web/CLAUDE.md](./web/CLAUDE.md). Do not confuse it with `relay/web/`, the marketing site in a separate repository.
 
 ## Workspace & Build
 
-One Cargo workspace: root `Cargo.toml` is the workspace manifest and the `residuum` package (binary, CLI, daemon, embedded `web/dist`, integration tests), and member crates live in `crates/<dir>/` named `residuum-<dir>`. Dependencies point down only.
+One Cargo workspace: root `Cargo.toml` is the workspace manifest and the `blaze` package (binary, CLI, daemon, embedded `web/dist`, integration tests), and member crates live in `crates/<dir>/` named `residuum-<dir>` (kept from upstream so merges stay clean). Dependencies point down only.
 
 - **Direct crate names everywhere:** both root and member crates import members by crate name (`residuum_memory::…`, `residuum_config::Config`); there is no root facade in `src/lib.rs`.
 - **Debug/test builds need no web build:** `build.rs` does not require `web/dist` for debug or test builds; run `just web-build` only for release builds or serving the real UI.
@@ -66,6 +66,6 @@ Releases target Linux x86_64/aarch64, macOS aarch64, and Windows x86_64 (`x86_64
 
 ## Debugging & Git Workflow
 
-- **Logs & tracing:** configured in `hub/config.toml` (`[tracing] log_level`, default `debug`, overridden by `RUST_LOG` using crate targets like `residuum::daemon=trace` or `residuum_memory=trace`). Inspect with `residuum logs [--watch] [--level warn] [--agent <name>] [--module <m>]`, manage export with `residuum tracing status | otel add <url> | dump | stream start|stop | sanitize on|off | error-reporting on|off`, or capture a trace with `residuum bug-report -m "description"`.
+- **Logs & tracing:** configured in `hub/config.toml` (`[tracing] log_level`, default `debug`, overridden by `RUST_LOG` using crate targets like `blaze::daemon=trace` or `residuum_memory=trace`). Inspect with `blaze logs [--watch] [--level warn] [--agent <name>] [--module <m>]`, manage export with `blaze tracing status | otel add <url> | dump | stream start|stop | sanitize on|off | error-reporting on|off`, or capture a trace with `blaze bug-report -m "description"`.
 - **Merge queue only:** never push to `main`, merge locally, or use `gh pr merge --admin` unless Bear explicitly asks for that specific merge. Put `closes #N` in the PR body (the queue writes the merge commit), enqueue with `gh pr merge <n> --auto`, and wait until `gh pr view <n> --json state` reports `MERGED`.
 - **Ejected or fork PRs:** an ejected PR stays out until re-enqueued after fixing the failure (`gh run view <id> --log-failed`) and pushing. Fork PRs run no checks until enqueued — read the full diff before enqueueing a fork PR.

@@ -144,7 +144,7 @@ jobs:
       - name: Build docker/Dockerfile
         run: |
           docker version
-          docker build --file docker/Dockerfile --tag residuum-source:ci .
+          docker build --file docker/Dockerfile --tag blaze-source:ci .
 
   cross-compile:
     name: Cross-Platform

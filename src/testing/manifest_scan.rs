@@ -391,7 +391,7 @@ mod tests {
         let ws = Workspace::load();
         assert_no_problems("rule 1", &lints_problems(&ws));
 
-        let no_lints = format!("[package]\nname = \"residuum-a\"\n{PACKAGE_INHERITS}");
+        let no_lints = format!("[package]\nname = \"blaze-a\"\n{PACKAGE_INHERITS}");
         let broken = Workspace::from_toml(HAND_ROOT, &[("a", no_lints.as_str())]);
         assert_flagged("rule 1", &lints_problems(&broken), &["crates/a/Cargo.toml"]);
     }
@@ -402,7 +402,7 @@ mod tests {
         assert_no_problems("rule 3", &inherited_package_problems(&ws));
 
         let edition =
-            member_toml("residuum-a", "").replace("edition.workspace = true", "edition = \"2024\"");
+            member_toml("blaze-a", "").replace("edition.workspace = true", "edition = \"2024\"");
         let broken = Workspace::from_toml(HAND_ROOT, &[("a", edition.as_str())]);
         assert_flagged(
             "rule 3",
@@ -417,7 +417,7 @@ mod tests {
         assert_no_problems("rule 4", &test_support_in_normal_build_problems(&ws));
 
         let rest = "[dependencies]\nresiduum-core = { workspace = true, features = [\"test-support\"] }\n\n[target.'cfg(unix)'.dependencies]\nresiduum-core = { workspace = true, features = [\"test-support\"] }\n";
-        let leaks = member_toml("residuum-a", rest);
+        let leaks = member_toml("blaze-a", rest);
         let dependency_leak = Workspace::from_toml(HAND_ROOT, &[("a", leaks.as_str())]);
         assert_flagged(
             "rule 4",
@@ -430,7 +430,7 @@ mod tests {
 
         let core = member_toml("residuum-core", "[features]\ntest-support = []\n");
         let default_on = member_toml(
-            "residuum-a",
+            "blaze-a",
             "[dependencies]\nresiduum-core = { workspace = true, optional = true }\n\n[features]\ndefault = [\"residuum-core/test-support\"]\n",
         );
         let default_leak = Workspace::from_toml(
@@ -446,7 +446,7 @@ mod tests {
         );
 
         let named_on = member_toml(
-            "residuum-a",
+            "blaze-a",
             "[dependencies]\nresiduum-core = { workspace = true, optional = true }\n\n[features]\nfoo = [\"dep:residuum-core\", \"residuum-core?/test-support\"]\n",
         );
         let named_leak = Workspace::from_toml(
@@ -462,7 +462,7 @@ mod tests {
         );
 
         let self_on = member_toml(
-            "residuum-a",
+            "blaze-a",
             "[features]\ntest-support = []\ndefault = [\"test-support\"]\nfoo = [\"test-support\"]\n",
         );
         let self_leak = Workspace::from_toml(HAND_ROOT, &[("a", self_on.as_str())]);
@@ -476,7 +476,7 @@ mod tests {
         );
 
         let forwarding = member_toml(
-            "residuum-a",
+            "blaze-a",
             "[dev-dependencies]\nresiduum-core = { workspace = true, features = [\"test-support\"] }\n\n[features]\ntest-support = [\"residuum-core/test-support\"]\n",
         );
         let passing = Workspace::from_toml(
@@ -492,29 +492,29 @@ mod tests {
         assert_no_problems("rule 5", &workspace_cycle_problems(&ws));
 
         let a = member_toml(
-            "residuum-a",
-            "[dev-dependencies]\nresiduum-b = { workspace = true }\n",
+            "blaze-a",
+            "[dev-dependencies]\nblaze-b = { workspace = true }\n",
         );
         let b = member_toml(
-            "residuum-b",
-            "[dev-dependencies]\nresiduum-a = { workspace = true }\n",
+            "blaze-b",
+            "[dev-dependencies]\nblaze-a = { workspace = true }\n",
         );
         let two_cycle = Workspace::from_toml(HAND_ROOT, &[("a", a.as_str()), ("b", b.as_str())]);
         assert_flagged(
             "rule 5",
             &workspace_cycle_problems(&two_cycle),
-            &["residuum-a -> residuum-b -> residuum-a"],
+            &["blaze-a -> blaze-b -> blaze-a"],
         );
 
         let c = member_toml(
-            "residuum-c",
-            "[dev-dependencies]\nresiduum-c = { workspace = true }\n",
+            "blaze-c",
+            "[dev-dependencies]\nblaze-c = { workspace = true }\n",
         );
         let self_loop = Workspace::from_toml(HAND_ROOT, &[("c", c.as_str())]);
         assert_flagged(
             "rule 5",
             &workspace_cycle_problems(&self_loop),
-            &["residuum-c -> residuum-c"],
+            &["blaze-c -> blaze-c"],
         );
     }
 }

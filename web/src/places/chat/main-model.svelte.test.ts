@@ -126,7 +126,7 @@ describe("the composer's model control", () => {
     await main.choose("claude-haiku-4-5");
     expect(surface).toHaveBeenCalledWith(
       "error",
-      "Couldn't switch the model. Residuum didn't accept the change. Open Model settings to see why.",
+      "Couldn't switch the model. Blaze didn't accept the change. Open Model settings to see why.",
       "models.main: unknown",
     );
     expect(written).not.toHaveBeenCalled();

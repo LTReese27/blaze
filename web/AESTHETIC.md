@@ -1,4 +1,4 @@
-# Residuum — Visual System
+# Blaze — Visual System
 
 Dark stone surfaces, one blue vein for accent and focus, and compact, quiet density. Grouping comes from surface tone and spacing rather than boxes. Color is spent on state: what is working, what needs the user, what failed.
 

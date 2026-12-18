@@ -11,7 +11,7 @@ use super::v2::frames::AgentInfo;
 use super::v2::{self, ConnectOutcome, SessionEnd, SessionHandler};
 use residuum_config::CloudConfig;
 
-const CAPABILITIES_HEADER: &str = "x-residuum-capabilities";
+const CAPABILITIES_HEADER: &str = "x-blaze-capabilities";
 
 /// Capability: this client speaks tunnel v2 and terminates TLS itself. The
 /// relay refuses registration without it.
@@ -135,7 +135,7 @@ impl Attempt<'_> {
                     error!(
                         status,
                         url = %url,
-                        "the relay refused this install's Residuum Cloud token; sign in again under Settings, Residuum Cloud"
+                        "the relay refused this install's Blaze Cloud token; sign in again under Settings, Blaze Cloud"
                     );
                 }
                 status_tx.send_replace(TunnelStatus::Refused);

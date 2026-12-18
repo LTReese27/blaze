@@ -188,7 +188,7 @@ pub(crate) fn html_response(
     };
     let script = script.map_or_else(String::new, |s| format!("<script>{s}</script>"));
     let html = format!(
-        r#"<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><meta name="robots" content="noindex"><title>{} · Residuum</title><style>{}</style></head><body><header><span class="wordmark">{MARK_SVG}Residuum</span></header><main>{body}</main>{script}</body></html>"#,
+        r#"<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><meta name="robots" content="noindex"><title>{} · Blaze</title><style>{}</style></head><body><header><span class="wordmark">{MARK_SVG}Blaze</span></header><main>{body}</main>{script}</body></html>"#,
         escape(title),
         *PAGE_CSS,
     );
@@ -397,7 +397,7 @@ mod tests {
     #[tokio::test]
     async fn the_fallback_page_escapes_what_it_shows_and_carries_the_tokens() {
         let landing = Landing::new("No <artifact>", "There's no \"x\" & more.")
-            .with_app_link(Some("https://bear.example"), "Open Residuum");
+            .with_app_link(Some("https://bear.example"), "Open Blaze");
         let response = fallback_page(StatusCode::NOT_FOUND, &landing);
         assert_eq!(response.status(), StatusCode::NOT_FOUND, "keeps the status");
         assert_eq!(
@@ -420,7 +420,7 @@ mod tests {
             "{page}"
         );
         assert!(
-            page.contains(r#"<a href="https://bear.example">Open Residuum</a>"#),
+            page.contains(r#"<a href="https://bear.example">Open Blaze</a>"#),
             "{page}"
         );
         assert!(page.contains("--color-stone-0:#0e0e10"), "{page}");

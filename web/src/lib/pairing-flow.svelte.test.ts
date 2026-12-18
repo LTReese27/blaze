@@ -64,7 +64,7 @@ describe("PairingFlow", () => {
     expect(flow.phase).toBe("done");
   });
 
-  it("needs no pairing on the machine Residuum runs on", async () => {
+  it("needs no pairing on the machine Blaze runs on", async () => {
     answers["/api/hub/pairing/state"] = () => jsonResponse({ remote: false, paired: true });
     const flow = new PairingFlow(environment());
     await flow.start();

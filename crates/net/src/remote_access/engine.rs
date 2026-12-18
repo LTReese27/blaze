@@ -32,7 +32,7 @@ const H2_KEEP_ALIVE_TIMEOUT: Duration = Duration::from_secs(20);
 
 const ACME_TLS_ALPN: &[u8] = b"acme-tls/1";
 
-/// Headers only Residuum's own components may set. A browser-supplied copy
+/// Headers only Blaze's own components may set. A browser-supplied copy
 /// would let it pose as an authenticated A2A caller. Forwarding headers go
 /// too: the peer address is the one the engine was given, not one the peer
 /// names.
@@ -274,12 +274,12 @@ async fn call_router(
 }
 
 fn misdirected(req: &Request<Body>, ui_origin: Option<&str>) -> Response<Body> {
-    const MESSAGE: &str = "This address isn't served by this Residuum instance.";
+    const MESSAGE: &str = "This address isn't served by this Blaze instance.";
     if browser_landing::is_navigation(req.method(), req.headers()) {
         return browser_landing::fallback_page(
             StatusCode::MISDIRECTED_REQUEST,
             &Landing::new("Address not served here", MESSAGE)
-                .with_app_link(ui_origin, "Open Residuum"),
+                .with_app_link(ui_origin, "Open Blaze"),
         );
     }
     text_response(StatusCode::MISDIRECTED_REQUEST, MESSAGE)

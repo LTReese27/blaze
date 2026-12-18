@@ -2,13 +2,13 @@
 
 The Teams interface lets the agent chat in Microsoft Teams: in a direct message with its owner, and — when added to them — in group chats and team channels. For step-by-step setup see the [Teams setup guide](../guides/teams-setup.md).
 
-## How messages reach Residuum
+## How messages reach Blaze
 
-Teams has no outbound connection mode like Discord's gateway or Telegram's long polling: Microsoft's Bot Connector delivers every message as an HTTPS `POST` of a Bot Framework activity to the bot's public messaging endpoint. Residuum runs a small dedicated listener for Teams on `[teams] port` (default `7701`, bound on the gateway's `bind` address) serving a single route, `POST /api/teams/messages`.
+Teams has no outbound connection mode like Discord's gateway or Telegram's long polling: Microsoft's Bot Connector delivers every message as an HTTPS `POST` of a Bot Framework activity to the bot's public messaging endpoint. Blaze runs a small dedicated listener for Teams on `[teams] port` (default `7701`, bound on the gateway's `bind` address) serving a single route, `POST /api/teams/messages`.
 
-With Residuum Cloud connected, that public address is this instance's own host: `https://{slug}.{user}.agent-residuum.com/teams/{agent}`. Settings → Connections → Microsoft Teams shows it while the tunnel is up. Residuum terminates TLS for that host itself, accepts only a `POST` there and forwards it, bearer token included, to this agent's listener; the relay only carries encrypted bytes. Replies still go from the hub straight to Microsoft. While the tunnel is down nothing answers, and while the agent isn't listening for Teams (not configured, or stopped) Residuum answers `503` so Microsoft retries.
+With Blaze Cloud connected, that public address is this instance's own host: `https://{slug}.{user}.agent-residuum.com/teams/{agent}`. Settings → Connections → Microsoft Teams shows it while the tunnel is up. Blaze terminates TLS for that host itself, accepts only a `POST` there and forwards it, bearer token included, to this agent's listener; the relay only carries encrypted bytes. Replies still go from the hub straight to Microsoft. While the tunnel is down nothing answers, and while the agent isn't listening for Teams (not configured, or stopped) Blaze answers `503` so Microsoft retries.
 
-The listener stays separate from the gateway port, and a tunnel of your own pointed at the Teams port still works. The gateway serves the config and secrets API without authentication and is meant to stay on loopback; a tunnel pointed at the Teams port exposes only the Teams route. Microsoft requires HTTPS on 443 with a publicly trusted certificate, which Residuum Cloud's instance address already has. Tailscale Funnel, a Cloudflare named tunnel, or any reverse proxy with a trusted certificate are the other way to reach the port.
+The listener stays separate from the gateway port, and a tunnel of your own pointed at the Teams port still works. The gateway serves the config and secrets API without authentication and is meant to stay on loopback; a tunnel pointed at the Teams port exposes only the Teams route. Microsoft requires HTTPS on 443 with a publicly trusted certificate, which Blaze Cloud's instance address already has. Tailscale Funnel, a Cloudflare named tunnel, or any reverse proxy with a trusted certificate are the other way to reach the port.
 
 Every request is authenticated before anything in it is trusted:
 
@@ -16,11 +16,11 @@ Every request is authenticated before anything in it is trusted:
 - Issuer must be `https://api.botframework.com`, audience must be `[teams] app_id`, the token must be within its validity window (5 minutes of clock skew tolerated), and its `serviceurl` claim must match the activity's `serviceUrl`, so a captured token cannot redirect replies elsewhere.
 - The activity must come from the `msteams` channel and from `[teams] tenant_id`.
 
-Failures return `401` (bad token), `403` (other tenant), or `503` when Residuum cannot fetch Microsoft's signing keys — the connector retries a `503` later. Each rejection is logged with the reason. Authenticated activities are acknowledged immediately and handled in order by a single worker, since the connector retries anything not acknowledged within about 15 seconds.
+Failures return `401` (bad token), `403` (other tenant), or `503` when Blaze cannot fetch Microsoft's signing keys — the connector retries a `503` later. Each rejection is logged with the reason. Authenticated activities are acknowledged immediately and handled in order by a single worker, since the connector retries anything not acknowledged within about 15 seconds.
 
 ## Who the agent answers
 
-The **owner** is whoever first sends the bot a direct message. With a custom-uploaded app that can only be the person who installed it. The owner's Entra object ID and DM conversation are saved in `teams_state.json` in the workspace, so ownership survives restarts. To hand the bot to someone else, stop Residuum, remove the `owner` entry from that file, and have the new owner DM the bot.
+The **owner** is whoever first sends the bot a direct message. With a custom-uploaded app that can only be the person who installed it. The owner's Entra object ID and DM conversation are saved in `teams_state.json` in the workspace, so ownership survives restarts. To hand the bot to someone else, stop Blaze, remove the `owner` entry from that file, and have the new owner DM the bot.
 
 `[teams] respond_to_others` controls everyone else:
 
@@ -51,7 +51,7 @@ Previous conversation in group chat "Launch prep" since you were last mentioned 
 [14:06] Priya: looks like the migration step
 ```
 
-The buffer for that conversation is emptied when it is delivered, so each message reaches the agent at most once. Files posted without a mention appear in the buffer as `[shared file: name]` and are not downloaded. Private and shared channels never deliver unmentioned messages (a Teams restriction), so mentions there arrive without context. The buffer only covers messages since the bot joined and since Residuum last started; fetching history from Microsoft Graph instead is tracked in issue #150.
+The buffer for that conversation is emptied when it is delivered, so each message reaches the agent at most once. Files posted without a mention appear in the buffer as `[shared file: name]` and are not downloaded. Private and shared channels never deliver unmentioned messages (a Teams restriction), so mentions there arrive without context. The buffer only covers messages since the bot joined and since Blaze last started; fetching history from Microsoft Graph instead is tracked in issue #150.
 
 ## Where replies go
 
@@ -98,7 +98,7 @@ A corrupt `teams_state.json` is moved aside (to `teams_state.json.corrupt`) and 
 
 ## Automated Setup & Toolkit Runner
 
-Residuum integrates the Microsoft 365 Agents Toolkit (`@microsoft/m365agentstoolkit-cli`) to automate bot registration, provisioning, app packaging, and sideloading without manual portal clicks.
+Blaze integrates the Microsoft 365 Agents Toolkit (`@microsoft/m365agentstoolkit-cli`) to automate bot registration, provisioning, app packaging, and sideloading without manual portal clicks.
 
 ### Job Lifecycle and Phases
 
@@ -108,8 +108,8 @@ Automated setup runs as an in-memory, agent-scoped job managed by `TeamsSetupJob
 2. **Install CLI (`install_cli`)**: Installs the pinned Microsoft 365 Agents Toolkit CLI (`@microsoft/m365agentstoolkit-cli@1.1.17`) into `<hub>/tools/m365agentstoolkit`. Skipped if already installed.
 3. **Sign In (`sign_in`)**: Checks whether the user is already authenticated via `atk auth list m365`. If not, runs `atk auth login m365`, extracts the login URL and local redirect port, and transitions the job to `waiting_for_user`. Once the user authenticates (or forwards the OAuth callback URL via `forward_redirect`), execution resumes.
 4. **Scaffold (`scaffold`)**: Generates the ATK project files (`m365agents.yml`, `appPackage/manifest.json`, icons) in `<agent>/teams-app/`.
-5. **Provision (`provision`)**: Runs `atk provision --env residuum --interactive false` to create the Entra app for the bot (with a client secret and a service principal in the tenant, which the bot needs to get Bot Connector tokens from the tenant's token endpoint), register it with the Bot Framework for the Teams channel, and write the credentials to `env/.env.residuum` and `env/.env.residuum.user`. If provisioning fails mid-way, partial resources (e.g., `BOT_ID`) are captured and preserved so they can be cleaned up or retried.
-6. **Import (`import`)**: Decrypts the bot password, stores it in Residuum's `SecretStore` under secret `teams`, updates `[teams]` in the agent's `config.toml`, and creates checkpoints.
+5. **Provision (`provision`)**: Runs `atk provision --env blaze --interactive false` to create the Entra app for the bot (with a client secret and a service principal in the tenant, which the bot needs to get Bot Connector tokens from the tenant's token endpoint), register it with the Bot Framework for the Teams channel, and write the credentials to `env/.env.residuum` and `env/.env.residuum.user`. If provisioning fails mid-way, partial resources (e.g., `BOT_ID`) are captured and preserved so they can be cleaned up or retried.
+6. **Import (`import`)**: Decrypts the bot password, stores it in Blaze's `SecretStore` under secret `teams`, updates `[teams]` in the agent's `config.toml`, and creates checkpoints.
 7. **Install App (`install_app`)**: Optional post-setup step that sideloads the generated `appPackage.residuum.zip` into the user's Teams tenant via `atk install`.
 
 ### File Layout
@@ -132,13 +132,13 @@ The Microsoft 365 Agents Toolkit authentication cache (`~/.fx/account/`) is user
 
 ### Daemon-Restart and Recovery
 
-Setup jobs are held in daemon memory. If the Residuum daemon restarts while a setup job is running or waiting:
+Setup jobs are held in daemon memory. If the Blaze daemon restarts while a setup job is running or waiting:
 - The in-memory job state is lost, but files created on disk (`<agent>/teams-app/`) remain intact.
 - Calling the setup API or asking the agent to retry resumes the workflow: existing tools and signed-in status are detected immediately, and the scaffold step reuses the existing `<agent>/teams-app/` project: it rewrites the template-derived files (`m365agents.yml`, `appPackage/manifest.json`, the icons) and updates the settings it owns in `env/.env.residuum` (display name, endpoint, developer details), while every other key there, such as the `BOT_ID` and `TEAMS_APP_TENANT_ID` that provisioning wrote, is kept. The `projectId` the toolkit recorded in `m365agents.yml` is kept as well. Provisioning then updates the existing bot registration instead of creating a new one, and the job log says so. If the account is signed in to a different Microsoft 365 tenant than the one the project was provisioned in, provisioning fails with a message that points to Clean up and then Start over, which creates a new bot. This is also what happens after "Start over" in Settings, which clears the in-memory job but leaves the project files in place.
 
 ### Cleanup Endpoint
 
-The cleanup endpoint (`POST /api/teams-setup/cleanup` or `residuum teams cleanup`) allows selective or complete cleanup of local assets:
+The cleanup endpoint (`POST /api/teams-setup/cleanup` or `blaze teams cleanup`) allows selective or complete cleanup of local assets:
 - `project_files: true` / `--project-files`: Deletes `<agent>/teams-app/`.
 - `cli: true` / `--cli`: Removes `<hub>/tools/m365agentstoolkit/`.
 - `sign_out: true` / `--sign-out`: Runs `atk auth logout m365` to clear credentials.
@@ -147,14 +147,14 @@ The Settings setup wizard calls it with `project_files: true` from three places:
 
 ### CLI Commands
 
-The `residuum teams` subcommands provide terminal access to toolkit management and automation:
+The `blaze teams` subcommands provide terminal access to toolkit management and automation:
 
-- `residuum teams import-atk --agent <agent> [--dir <dir>]`: Securely decrypts bot credentials from `<dir>/env/.env.residuum.user`, stores the password in the encrypted secret store under secret `teams`, and updates `[teams]` in the agent's `config.toml`.
-- `residuum teams forward-redirect "<url>"`: Forwards an OAuth callback redirect URL (`http://localhost:<port>/?code=...`) to the local listener during remote sign-in.
-- `residuum teams atk-login --agent <agent> [--status] [--cancel]`: Manages detached Microsoft 365 sign-in. Starts the login process in the background and prints the browser authorization URL, inspects running sign-in status, or cancels an active login.
-- `residuum teams atk-scaffold --agent <agent> [--endpoint <url>] [--dir <dir>] [--bot-name <name>] ...`: Scaffolds the ATK project files (`m365agents.yml`, `appPackage/manifest.json`, icons) in `<agent>/teams-app/`, using the derived cloud endpoint or an explicit messaging endpoint. Running it on an existing project refreshes the template-derived files and keeps the provisioned keys in `env/.env.residuum`.
-- `residuum teams atk-paths --agent <agent> [--json]`: Resolves standard project directory, ATK binary, package zip, and environment file paths.
-- `residuum teams cleanup --agent <agent> [--project-files] [--cli] [--sign-out] [--json]`: Selectively removes local project files, the hub-level ATK CLI installation, or signs out of Microsoft 365.
+- `blaze teams import-atk --agent <agent> [--dir <dir>]`: Securely decrypts bot credentials from `<dir>/env/.env.residuum.user`, stores the password in the encrypted secret store under secret `teams`, and updates `[teams]` in the agent's `config.toml`.
+- `blaze teams forward-redirect "<url>"`: Forwards an OAuth callback redirect URL (`http://localhost:<port>/?code=...`) to the local listener during remote sign-in.
+- `blaze teams atk-login --agent <agent> [--status] [--cancel]`: Manages detached Microsoft 365 sign-in. Starts the login process in the background and prints the browser authorization URL, inspects running sign-in status, or cancels an active login.
+- `blaze teams atk-scaffold --agent <agent> [--endpoint <url>] [--dir <dir>] [--bot-name <name>] ...`: Scaffolds the ATK project files (`m365agents.yml`, `appPackage/manifest.json`, icons) in `<agent>/teams-app/`, using the derived cloud endpoint or an explicit messaging endpoint. Running it on an existing project refreshes the template-derived files and keeps the provisioned keys in `env/.env.residuum`.
+- `blaze teams atk-paths --agent <agent> [--json]`: Resolves standard project directory, ATK binary, package zip, and environment file paths.
+- `blaze teams cleanup --agent <agent> [--project-files] [--cli] [--sign-out] [--json]`: Selectively removes local project files, the hub-level ATK CLI installation, or signs out of Microsoft 365.
 
 ## Code
 

@@ -10,7 +10,7 @@ import {
 } from "./artifacts-origin";
 import { WEB_ROOT } from "./assets";
 import { keepIdleConnectionsOpen } from "./http";
-import { MOCK_FEATURES, MOCK_RESIDUUM_VERSION } from "./constants";
+import { MOCK_FEATURES, MOCK_BLAZE_VERSION } from "./constants";
 import type { MockState } from "./state";
 import { discoverArtifacts, readArtifactFile } from "./workbench-files";
 
@@ -29,9 +29,9 @@ function embedAsScriptJson(value: unknown): string {
 export function workbenchPage(html: string, artifactName: string): string {
   const sdk = readFileSync(resolve(WEB_ROOT, "..", "assets", "workbench", "sdk.js"), "utf-8");
   const context =
-    `const __RESIDUUM_ARTIFACT__=${embedAsScriptJson(artifactName)};` +
-    `const __RESIDUUM_VERSION__=${embedAsScriptJson(MOCK_RESIDUUM_VERSION)};` +
-    `const __RESIDUUM_FEATURES__=${embedAsScriptJson(MOCK_FEATURES)};`;
+    `const __BLAZE_ARTIFACT__=${embedAsScriptJson(artifactName)};` +
+    `const __BLAZE_VERSION__=${embedAsScriptJson(MOCK_BLAZE_VERSION)};` +
+    `const __BLAZE_FEATURES__=${embedAsScriptJson(MOCK_FEATURES)};`;
   const lower = html.replace(/[A-Z]/g, (letter) => letter.toLowerCase());
   let insertAt = 0;
   for (const tag of ["head", "html", "!doctype"]) {
@@ -98,7 +98,7 @@ function serve(state: MockState, req: IncomingMessage, res: ServerResponse): voi
     return;
   }
   if (name === "" && rest === undefined) {
-    page(res, 200, "Workbench artifacts open from the Workbench page in Residuum.");
+    page(res, 200, "Workbench artifacts open from the Workbench page in Blaze.");
     return;
   }
   const artifact = isValidArtifactName(name) ? discoverArtifacts(state).get(name) : undefined;

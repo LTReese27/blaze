@@ -72,14 +72,14 @@ pub(super) fn load(path: &Path) -> Persisted {
 pub(super) async fn save(path: &Path, persisted: &Persisted) -> Result<(), PairingError> {
     let text = serde_json::to_string_pretty(persisted).map_err(|e| {
         tracing::error!(error = %e, "failed to serialize the paired devices");
-        PairingError::Storage(format!("Residuum couldn't save the paired devices: {e}."))
+        PairingError::Storage(format!("Blaze couldn't save the paired devices: {e}."))
     })?;
     residuum_core::util::fs::atomic_write_owner_only(path, text)
         .await
         .map_err(|e| {
             tracing::error!(error = %e, path = %path.display(), "failed to write the paired devices file");
             PairingError::Storage(format!(
-                "Residuum couldn't save the paired devices to {}: {e:#}.",
+                "Blaze couldn't save the paired devices to {}: {e:#}.",
                 path.display()
             ))
         })

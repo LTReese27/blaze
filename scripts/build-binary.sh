@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Builds the residuum binary for one profile, debug or release, and leaves it at
-# target/<profile>/residuum in this checkout, wherever cargo built it. When
+# Builds the blaze binary for one profile, debug or release, and leaves it at
+# target/<profile>/blaze in this checkout, wherever cargo built it. When
 # running under `target-pool run`, cargo builds in a leased pool dir; copying
 # the binary out before the lease ends keeps it where people and scripts look
 # for it, and lets a hub started from it run without holding a pool dir.
@@ -28,9 +28,9 @@ esac
 
 cargo build ${cargo_args[@]+"${cargo_args[@]}"}
 
-built="${CARGO_TARGET_DIR:-${CARGO_BUILD_TARGET_DIR:-target}}/$profile/residuum$exe"
+built="${CARGO_TARGET_DIR:-${CARGO_BUILD_TARGET_DIR:-target}}/$profile/blaze$exe"
 dest_dir="target/$profile"
-dest="$dest_dir/residuum$exe"
+dest="$dest_dir/blaze$exe"
 if [ ! -f "$built" ]; then
     echo "error: cargo build finished but $built is missing, so there is no binary to copy to $dest" >&2
     exit 1
@@ -39,7 +39,7 @@ mkdir -p "$dest_dir"
 if [ ! "$built" -ef "$dest" ]; then
     # Copy beside the destination, then rename over it: a running binary can't
     # be opened for writing on Linux, but it can be replaced by a rename.
-    tmp="$dest_dir/.residuum$exe.$$"
+    tmp="$dest_dir/.blaze$exe.$$"
     trap 'rm -f "$tmp"' EXIT
     cp -- "$built" "$tmp"
     mv -f -- "$tmp" "$dest"

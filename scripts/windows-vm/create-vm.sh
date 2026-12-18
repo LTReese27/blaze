@@ -21,14 +21,14 @@ build_answer_iso() {
 
 if [ "${1:-}" = "--answer-iso-only" ]; then
     out="${2:?usage: create-vm.sh --answer-iso-only FILE}"
-    [ -f "$out.key" ] || ssh-keygen -q -t ed25519 -N '' -C "residuum-harness-dry-run" -f "$out.key"
+    [ -f "$out.key" ] || ssh-keygen -q -t ed25519 -N '' -C "blaze-harness-dry-run" -f "$out.key"
     build_answer_iso "$out" "Rv-dryrun-password!" "$out.key.pub"
     info "answer ISO written to $out (SSH key $out.key, password Rv-dryrun-password!)"
     exit 0
 fi
 
 require_kvm
-[ -f "$WIN_ISO" ] || die "Windows ISO not found at $WIN_ISO. Download it as described in docs/runbooks/windows-harness.md, or set RESIDUUM_WINVM_ISO."
+[ -f "$WIN_ISO" ] || die "Windows ISO not found at $WIN_ISO. Download it as described in docs/runbooks/windows-harness.md, or set BLAZE_WINVM_ISO."
 [ -f "$DISK" ] && die "a VM already exists at $VM_DIR. Delete that directory to recreate it."
 for tool in qemu-system-x86_64 qemu-img swtpm xorriso ssh-keygen python3; do
     command -v "$tool" >/dev/null || die "$tool is not installed (see the runbook's one-time setup)"
@@ -39,13 +39,13 @@ mkdir -p "$VM_DIR"
 chmod 700 "$VM_DIR"
 
 free_gib=$(( $(df --output=avail -k "$VM_DIR" | tail -1) / 1024 / 1024 ))
-[ "$free_gib" -ge 40 ] || die "only ${free_gib} GiB free for $VM_DIR; the VM needs at least 40 GiB. Set RESIDUUM_WINVM_DIR to a larger filesystem (not a tmpfs such as /tmp)."
+[ "$free_gib" -ge 40 ] || die "only ${free_gib} GiB free for $VM_DIR; the VM needs at least 40 GiB. Set BLAZE_WINVM_DIR to a larger filesystem (not a tmpfs such as /tmp)."
 
 info "generating credentials in $VM_DIR"
 password="Rv-$(head -c 12 /dev/urandom | od -An -tx1 | tr -d ' \n')!"
 printf '%s\n' "$password" > "$PASSWORD_FILE"
 chmod 600 "$PASSWORD_FILE"
-[ -f "$SSH_KEY" ] || ssh-keygen -q -t ed25519 -N '' -C "residuum-harness" -f "$SSH_KEY"
+[ -f "$SSH_KEY" ] || ssh-keygen -q -t ed25519 -N '' -C "blaze-harness" -f "$SSH_KEY"
 
 info "building answer ISO"
 build_answer_iso "$VM_DIR/answer.iso" "$password" "$SSH_KEY.pub"

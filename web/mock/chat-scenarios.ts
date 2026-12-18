@@ -222,7 +222,7 @@ function segments(ctx: Context): Scenario {
       { command: "grep -n port config.toml" },
       "12:port = 8080\n47:port = 8081",
     ),
-    scriptCall(ctx, "exec", { command: "systemctl status residuum" }, "active (running)"),
+    scriptCall(ctx, "exec", { command: "systemctl status blaze" }, "active (running)"),
   ];
   const edit = scriptCall(
     ctx,

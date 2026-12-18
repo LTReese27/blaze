@@ -62,7 +62,7 @@ if ! docker info >/dev/null 2>&1; then
     exit 1
 fi
 
-name="residuum-e2e-playwright-$$"
+name="blaze-e2e-playwright-$$"
 stop_container() {
     docker rm -f "$name" >/dev/null 2>&1 || true
 }

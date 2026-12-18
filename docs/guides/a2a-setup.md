@@ -1,6 +1,6 @@
 # Connect agents with A2A
 
-A2A (the Agent2Agent protocol) lets agents hand work to each other. With it, another agent can delegate a task to yours and get the result back, your agent can delegate to other agents, and your own Residuum instances can work together. How the system behaves is described in [A2A](../systems-usage/a2a.md). This guide covers setting it up.
+A2A (the Agent2Agent protocol) lets agents hand work to each other. With it, another agent can delegate a task to yours and get the result back, your agent can delegate to other agents, and your own Blaze instances can work together. How the system behaves is described in [A2A](../systems-usage/a2a.md). This guide covers setting it up.
 
 A2A is on by default. The steps below are about who can reach your agent, and which agents your agent can reach.
 
@@ -10,7 +10,7 @@ The settings below are in **Settings**: the gear at the bottom of the left-hand 
 
 Every agent in your team has its own address, shown in **Settings → (agent) → Advanced → Agent-to-agent → Status** (with a **Copy address** button; the agent has to be running to show it). Which address you get depends on how your install is reachable:
 
-- **Through Residuum Cloud**: once Residuum Cloud is connected, each running agent is reachable at `https://{instance}.{user}.agent-residuum.com/a2a/{agent name}`, this install's own address. Your other installs that joined this one find it. Anyone else needs a caller key. A stopped or failed agent is not listed and answers `404` until it runs again.
+- **Through Blaze Cloud**: once Blaze Cloud is connected, each running agent is reachable at `https://{instance}.{user}.agent-residuum.com/a2a/{agent name}`, this install's own address. Your other installs that joined this one find it. Anyone else needs a caller key. A stopped or failed agent is not listed and answers `404` until it runs again.
 - **On the same machine or network**: `http://<bind>:7702/agents/<agent name>`.
 - **Through your own tunnel or reverse proxy**: point it at the A2A port (`7702` by default), never at the gateway port (`7700`), which serves the settings API without a login. Then enter the tunnel's URL as **Your own address** in **Settings → All agents → Advanced → Agent-to-agent**, and choose **Save changes**, or set it in `hub/config.toml`:
 
@@ -37,9 +37,9 @@ Changes take effect as soon as the file is saved. If an edit is invalid, the las
 Every caller needs a key. Keys belong to the whole hub, so a key reaches every agent in your team, private ones included. Create one per caller you want to allow, so you can revoke each separately:
 
 - In **Settings → All agents → Advanced → Agent-to-agent → Caller keys**, choose **Add a caller key**, give it a name and a description of who it is for, and choose **Create key**, or
-- run `residuum a2a keys create <name>` in a terminal.
+- run `blaze a2a keys create <name>` in a terminal.
 
-The key is shown once, with a **Copy** button, until you choose **Done**. Give it to the other agent's operator, who configures their agent to send it as `Authorization: Bearer <key>`. Revoke it from the same list, or with `residuum a2a keys revoke <name>`; a revoke offers **Undo** on the toast that follows.
+The key is shown once, with a **Copy** button, until you choose **Done**. Give it to the other agent's operator, who configures their agent to send it as `Authorization: Bearer <key>`. Revoke it from the same list, or with `blaze a2a keys revoke <name>`; a revoke offers **Undo** on the toast that follows.
 
 Each caller's conversations with your agent run as their own sessions, which you can follow in your agent's Activity. They never reach your main chat.
 
@@ -65,11 +65,11 @@ List the agents yours may delegate to in `config/a2a.json`. Edit it with **Edit 
 }
 ```
 
-Store the key the other agent gave you as an agent key first, in **Settings → All agents → Saved keys** (**Add a key**) or with `residuum agent-keys set research_a2a`, so it never sits in the file itself. Your agent then sees `a2a:research` in `list_agents`, can send it work with `message_agent`, and gets the reply back as a message when the task finishes.
+Store the key the other agent gave you as an agent key first, in **Settings → All agents → Saved keys** (**Add a key**) or with `blaze agent-keys set research_a2a`, so it never sits in the file itself. Your agent then sees `a2a:research` in `list_agents`, can send it work with `message_agent`, and gets the reply back as a message when the task finishes.
 
 ## Link your own instances
 
-If you run several Residuum installs on the same relay account (a laptop and a server, for example), they find and trust each other once their tunnels are connected and each has joined the other (Settings → All agents → Residuum Cloud → Remote access, or `residuum remote join`). You don't need keys or `config/a2a.json` entries for them. Each agent of another install appears as `a2a:<instance>/<agent>`, marked "(your instance)" in `list_agents`. The agents inside one install are teammates and message each other directly, so they never appear as siblings.
+If you run several Blaze installs on the same relay account (a laptop and a server, for example), they find and trust each other once their tunnels are connected and each has joined the other (Settings → All agents → Blaze Cloud → Remote access, or `blaze remote join`). You don't need keys or `config/a2a.json` entries for them. Each agent of another install appears as `a2a:<instance>/<agent>`, marked "(your instance)" in `list_agents`. The agents inside one install are teammates and message each other directly, so they never appear as siblings.
 
 ## Check it works
 

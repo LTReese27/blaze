@@ -31,8 +31,8 @@ impl Default for WindowsChannelConfig {
         Self {
             throttle_window_secs: 30,
             sound: true,
-            app_name: "Residuum".to_string(),
-            app_id: "GrizzlyEndeavors.Residuum".to_string(),
+            app_name: "Blaze".to_string(),
+            app_id: "GrizzlyEndeavors.Blaze".to_string(),
         }
     }
 }
@@ -93,8 +93,8 @@ mod tests {
         let cfg = WindowsChannelConfig::default();
         assert_eq!(cfg.throttle_window_secs, 30);
         assert!(cfg.sound);
-        assert_eq!(cfg.app_name, "Residuum");
-        assert_eq!(cfg.app_id, "GrizzlyEndeavors.Residuum");
+        assert_eq!(cfg.app_name, "Blaze");
+        assert_eq!(cfg.app_id, "GrizzlyEndeavors.Blaze");
     }
 
     #[test]

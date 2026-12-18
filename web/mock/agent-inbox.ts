@@ -2,7 +2,7 @@ import { artifactIdentity, json, readJsonObject, stringField, text } from "./htt
 import type { Route, RouteContext } from "./routes";
 import type { MockState } from "./state";
 
-const ARTIFACT_HEADER = "x-residuum-artifact";
+const ARTIFACT_HEADER = "x-blaze-artifact";
 
 export function agentInboxItemId(states: readonly MockState[], title: string): string {
   const [first] = states;

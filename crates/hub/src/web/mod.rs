@@ -432,7 +432,7 @@ mod tests {
         use axum::extract::{Query, State};
 
         let state = AgentFilesState::for_test(
-            PathBuf::from("/tmp/residuum-test-nonexistent/workspace"),
+            PathBuf::from("/tmp/blaze-test-nonexistent/workspace"),
             None,
         );
         let Json(segment) = chat::api_chat_history(
@@ -461,7 +461,7 @@ mod tests {
         use axum::extract::State;
 
         let state = AgentFilesState::for_test(
-            PathBuf::from("/tmp/residuum-test-nonexistent/workspace"),
+            PathBuf::from("/tmp/blaze-test-nonexistent/workspace"),
             None,
         );
         let Json(totals) = chat::api_usage(State(state)).await;
@@ -499,8 +499,8 @@ mod tests {
         use axum::extract::{Query, State};
 
         let state = AgentFilesState::for_test(
-            PathBuf::from("/tmp/residuum-test-nonexistent/workspace"),
-            Some(PathBuf::from("/tmp/residuum-test-nonexistent-memory")),
+            PathBuf::from("/tmp/blaze-test-nonexistent/workspace"),
+            Some(PathBuf::from("/tmp/blaze-test-nonexistent-memory")),
         );
         let Json(segment) = chat::api_chat_history(
             State(state),

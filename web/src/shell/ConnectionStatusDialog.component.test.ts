@@ -49,7 +49,7 @@ describe("ConnectionStatusDialog", () => {
     expect(copy).toBeEnabled();
     await userEvent.click(copy);
     expect(writeText).toHaveBeenCalledWith(
-      "Residuum: Connected\nAgent: atlas\nConnection: Connected\nModel: claude-sonnet-4-6",
+      "Blaze: Connected\nAgent: atlas\nConnection: Connected\nModel: claude-sonnet-4-6",
     );
     expect(screen.getByRole("button", { name: "Copied" })).toBeInTheDocument();
   });

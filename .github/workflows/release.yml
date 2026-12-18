@@ -80,17 +80,17 @@ jobs:
         include:
           - target: x86_64-unknown-linux-gnu
             runner: '"lab-runners-wide"'
-            artifact: residuum-linux-x86_64
+            artifact: blaze-linux-x86_64
           - target: aarch64-unknown-linux-gnu
             runner: '"lab-runners-wide"'
-            artifact: residuum-linux-aarch64
+            artifact: blaze-linux-aarch64
             cross: true
           - target: aarch64-apple-darwin
             runner: '"macos-15"'
-            artifact: residuum-macos-aarch64
+            artifact: blaze-macos-aarch64
           - target: x86_64-pc-windows-gnu
             runner: '"lab-runners-wide"'
-            artifact: residuum-windows-x86_64.exe
+            artifact: blaze-windows-x86_64.exe
             cross: true
 
     runs-on: ${{ fromJSON(matrix.runner) }}
@@ -142,7 +142,7 @@ jobs:
           TARGET: ${{ matrix.target }}
           ARTIFACT: ${{ matrix.artifact }}
         run: |
-          SRC="target/$TARGET/release/residuum"
+          SRC="target/$TARGET/release/blaze"
           if [[ "$TARGET" == *-windows-* ]]; then SRC="${SRC}.exe"; fi
           cp "$SRC" "$ARTIFACT"
 
@@ -155,18 +155,18 @@ jobs:
       - name: Create macOS app bundle
         if: runner.os == 'macOS'
         run: |
-          mkdir -p Residuum.app/Contents/MacOS
-          cp bundle/Info.plist Residuum.app/Contents/Info.plist
-          cp target/${{ matrix.target }}/release/residuum Residuum.app/Contents/MacOS/residuum
-          codesign -s - -f --deep Residuum.app
-          ditto -c -k --keepParent Residuum.app Residuum-macos.app.zip
+          mkdir -p Blaze.app/Contents/MacOS
+          cp bundle/Info.plist Blaze.app/Contents/Info.plist
+          cp target/${{ matrix.target }}/release/blaze Blaze.app/Contents/MacOS/blaze
+          codesign -s - -f --deep Blaze.app
+          ditto -c -k --keepParent Blaze.app Blaze-macos.app.zip
 
       - name: Upload macOS app bundle
         if: runner.os == 'macOS'
         uses: actions/upload-artifact@v7
         with:
-          name: Residuum-macos
-          path: Residuum-macos.app.zip
+          name: Blaze-macos
+          path: Blaze-macos.app.zip
 
   mac-check:
     name: Check mac/ changes
@@ -225,7 +225,7 @@ jobs:
       - name: Package app
         run: |
           cd mac/build/ResiduumChat.xcarchive/Products/Applications
-          ditto -c -k --keepParent "Residuum Chat.app" "$GITHUB_WORKSPACE/ResiduumChat-macos.zip"
+          ditto -c -k --keepParent "Blaze Chat.app" "$GITHUB_WORKSPACE/ResiduumChat-macos.zip"
 
       - name: Upload artifact
         uses: actions/upload-artifact@v7
@@ -245,13 +245,13 @@ jobs:
       - name: Download Linux artifacts
         uses: actions/download-artifact@v8
         with:
-          pattern: residuum-linux-*
+          pattern: blaze-linux-*
           path: docker-context
 
       - name: Prepare binaries
         run: |
-          cp docker-context/residuum-linux-x86_64/residuum-linux-x86_64 docker-context/residuum-amd64
-          cp docker-context/residuum-linux-aarch64/residuum-linux-aarch64 docker-context/residuum-arm64
+          cp docker-context/blaze-linux-x86_64/blaze-linux-x86_64 docker-context/blaze-amd64
+          cp docker-context/blaze-linux-aarch64/blaze-linux-aarch64 docker-context/blaze-arm64
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v4
@@ -284,10 +284,10 @@ jobs:
           cache-from: type=gha,scope=release-image
           cache-to: type=gha,scope=release-image,mode=max
           tags: |
-            ghcr.io/grizzly-endeavors/residuum:${{ needs.version.outputs.version }}
-            bearflinn/residuum:${{ needs.version.outputs.version }}
-            ${{ !endsWith(needs.version.outputs.tag, '-test') && 'ghcr.io/grizzly-endeavors/residuum:latest' || '' }}
-            ${{ !endsWith(needs.version.outputs.tag, '-test') && 'bearflinn/residuum:latest' || '' }}
+            ghcr.io/LTReese27/blaze:${{ needs.version.outputs.version }}
+            bearflinn/blaze:${{ needs.version.outputs.version }}
+            ${{ !endsWith(needs.version.outputs.tag, '-test') && 'ghcr.io/LTReese27/blaze:latest' || '' }}
+            ${{ !endsWith(needs.version.outputs.tag, '-test') && 'bearflinn/blaze:latest' || '' }}
 
   release:
     name: Create Release
@@ -311,11 +311,11 @@ jobs:
         if: "!endsWith(needs.version.outputs.tag, '-test')"
         run: |
           ASSETS=(
-            release-artifacts/residuum-linux-x86_64/residuum-linux-x86_64
-            release-artifacts/residuum-linux-aarch64/residuum-linux-aarch64
-            release-artifacts/residuum-macos-aarch64/residuum-macos-aarch64
-            release-artifacts/Residuum-macos/Residuum-macos.app.zip
-            release-artifacts/residuum-windows-x86_64.exe/residuum-windows-x86_64.exe
+            release-artifacts/blaze-linux-x86_64/blaze-linux-x86_64
+            release-artifacts/blaze-linux-aarch64/blaze-linux-aarch64
+            release-artifacts/blaze-macos-aarch64/blaze-macos-aarch64
+            release-artifacts/Blaze-macos/Blaze-macos.app.zip
+            release-artifacts/blaze-windows-x86_64.exe/blaze-windows-x86_64.exe
           )
           if [ -f "release-artifacts/ResiduumChat-macos/ResiduumChat-macos.zip" ]; then
             ASSETS+=("release-artifacts/ResiduumChat-macos/ResiduumChat-macos.zip")
@@ -353,7 +353,7 @@ jobs:
             echo '| Artifact | Status |'
             echo '|----------|--------|'
           } >> "$GITHUB_STEP_SUMMARY"
-          for name in residuum-linux-x86_64 residuum-linux-aarch64 residuum-macos-aarch64 residuum-windows-x86_64.exe Residuum-macos; do
+          for name in blaze-linux-x86_64 blaze-linux-aarch64 blaze-macos-aarch64 blaze-windows-x86_64.exe Blaze-macos; do
             if [ -d "release-artifacts/$name" ]; then
               echo "| $name | uploaded |" >> "$GITHUB_STEP_SUMMARY"
             else

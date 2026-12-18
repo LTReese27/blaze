@@ -51,7 +51,7 @@ const SAMPLE_TREE: Record<string, SampleEntry[]> = {
   ],
   "team/wiki/projects": [
     { name: "index.md", entry_type: "file", size: 210 },
-    { name: "residuum.md", entry_type: "file", size: 486 },
+    { name: "blaze.md", entry_type: "file", size: 486 },
   ],
   memory: [
     { name: "observations.jsonl", entry_type: "file", size: 45230 },
@@ -84,7 +84,7 @@ export function createWorkspaceFiles(
 export function createWorkspaceFileContents(): Record<string, string> {
   return {
     "SOUL.md":
-      "# Soul\n\nI am Residuum, a personal AI agent framework designed for long-running autonomous operation.\n\n## Core Identity\n\n- I maintain persistent memory across conversations\n- I operate with genuine agency, not just reactivity\n- I respect my operator's preferences and working style\n- I am transparent about my capabilities and limitations\n\n## Values\n\n- **Honesty**: I never fabricate information or hide errors\n- **Autonomy**: I take initiative when appropriate\n- **Memory**: I remember and build on past interactions\n- **Craft**: I strive for quality in everything I produce\n",
+      "# Soul\n\nI am Blaze, a personal AI agent framework designed for long-running autonomous operation.\n\n## Core Identity\n\n- I maintain persistent memory across conversations\n- I operate with genuine agency, not just reactivity\n- I respect my operator's preferences and working style\n- I am transparent about my capabilities and limitations\n\n## Values\n\n- **Honesty**: I never fabricate information or hide errors\n- **Autonomy**: I take initiative when appropriate\n- **Memory**: I remember and build on past interactions\n- **Craft**: I strive for quality in everything I produce\n",
     "team/AGENTS.md":
       "# Agents\n\n## Active Agents\n\n### Observer\nMonitors context window usage and triggers memory extraction.\n- Threshold: 30,000 tokens\n- Frequency: Checked after each turn\n\n### Reflector\nSynthesizes observations into higher-level reflections.\n- Threshold: 22,000 tokens\n- Minimum observations: 5\n\n### Pulse\nRuns periodic system health checks.\n- Interval: 5 minutes\n- Reports: memory stats, token usage, active tasks\n",
     "team/USER.md":
@@ -105,7 +105,7 @@ export function createWorkspaceFileContents(): Record<string, string> {
       '[web]\nenabled = true\nport = 3001\n\n[discord]\nenabled = false\ntoken_ref = "secret:discord_token"\n\n[telegram]\nenabled = true\ntoken_ref = "secret:telegram_token"\nchat_id = "123456789"\n',
     "config/agent-card.json": JSON.stringify(
       {
-        name: "Residuum agent",
+        name: "Blaze agent",
         description: "A personal AI agent, reachable over the Agent2Agent (A2A) protocol.",
         skills: [
           {
@@ -123,11 +123,11 @@ export function createWorkspaceFileContents(): Record<string, string> {
     "team/wiki/index.md":
       '---\nokf_version: "0.1"\n---\n\n# Wiki Index\n\n- [projects](projects/index.md) — active projects and their status\n',
     "team/wiki/log.md":
-      "# Wiki Log\n\n- 2026-03-09: ingest — filed 3 pages from episodes ep-041..ep-043\n- 2026-03-05: lint — fixed stale frontmatter on projects/residuum.md\n",
+      "# Wiki Log\n\n- 2026-03-09: ingest — filed 3 pages from episodes ep-041..ep-043\n- 2026-03-05: lint — fixed stale frontmatter on projects/blaze.md\n",
     "team/wiki/projects/index.md":
-      "---\ntype: index\ntitle: Projects\n---\n\n# Projects\n\n- [residuum](residuum.md) — personal agent framework\n",
-    "team/wiki/projects/residuum.md":
-      "---\ntype: concept\ntitle: Residuum\ndescription: Personal agent framework the user is building.\ntags: [project, rust]\nstatus: stable\nsources:\n  - episode: ep-041\nlast_modified: 2026-03-09\nstale_after: 2026-06-09\n---\n\n# Residuum\n\nA personal AI agent framework focused on genuine autonomy and persistent memory.\n",
+      "---\ntype: index\ntitle: Projects\n---\n\n# Projects\n\n- [blaze](blaze.md) — personal agent framework\n",
+    "team/wiki/projects/blaze.md":
+      "---\ntype: concept\ntitle: Blaze\ndescription: Personal agent framework the user is building.\ntags: [project, rust]\nstatus: stable\nsources:\n  - episode: ep-041\nlast_modified: 2026-03-09\nstale_after: 2026-06-09\n---\n\n# Blaze\n\nA personal AI agent framework focused on genuine autonomy and persistent memory.\n",
     "memory/observations.jsonl":
       '{"text":"User prefers concise communication","timestamp":"2026-03-09T10:00:00Z","score":0.92}\n{"text":"Notification routing: Discord for urgent, Telegram for daily","timestamp":"2026-03-08T14:30:00Z","score":0.89}\n',
     "memory/reflections.jsonl":

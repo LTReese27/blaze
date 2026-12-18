@@ -5,7 +5,7 @@
 //! listener (net's `workbench::server`), a separate origin from the web UI,
 //! so an agent-written page never shares the UI's origin. The listener
 //! forwards `/api` to the hub router (net's `workbench::forward`), refusing
-//! the few calls only the Residuum app makes.
+//! the few calls only the Blaze app makes.
 
 use std::path::PathBuf;
 

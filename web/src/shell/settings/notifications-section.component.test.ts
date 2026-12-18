@@ -245,7 +245,7 @@ describe("this device, before notifications are on", () => {
 describe("why this device can't get notifications", () => {
   it.each([
     ["insecure", /only over a secure connection/],
-    ["unsupported", /can't show notifications from Residuum/],
+    ["unsupported", /can't show notifications from Blaze/],
     ["no-worker", /background worker isn't running/],
   ] as const)("says so when it is %s", async (availability, note) => {
     await open(fakeBrowser({ availability }));

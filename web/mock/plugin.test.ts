@@ -136,7 +136,7 @@ describe("the mock server plugin", () => {
   }
 
   it("is named for what it is", () => {
-    expect(mockServerPlugin().name).toBe("residuum-mock-server");
+    expect(mockServerPlugin().name).toBe("blaze-mock-server");
   });
 
   it("serves the mock's agents and says what it is serving", async () => {

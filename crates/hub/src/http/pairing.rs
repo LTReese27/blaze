@@ -255,7 +255,7 @@ async fn workbench_handoff(State(pairing): State<DevicePairing>, parts: Parts) -
     let Some(device) = device else {
         return json_error(
             StatusCode::CONFLICT,
-            "This browser isn't a paired device. Opened on the machine Residuum runs on, the workbench needs no handoff.",
+            "This browser isn't a paired device. Opened on the machine Blaze runs on, the workbench needs no handoff.",
         );
     };
     match pairing.mint_handoff(device.id()) {
@@ -271,7 +271,7 @@ async fn pair_link(State(pairing): State<DevicePairing>, parts: Parts) -> Respon
     if remote_of(&parts).is_some() {
         return json_error(
             StatusCode::FORBIDDEN,
-            "A pairing link can only be made on the machine running Residuum. From a paired device, approve the other device's request instead.",
+            "A pairing link can only be made on the machine running Blaze. From a paired device, approve the other device's request instead.",
         );
     }
     let minted = match pairing.mint_pair_token().await {

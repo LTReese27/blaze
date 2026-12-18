@@ -10,7 +10,7 @@ mod embedded {
     use rust_embed::Embed;
 
     #[derive(Embed)]
-    #[folder = "$RESIDUUM_WEB_DIST"]
+    #[folder = "$BLAZE_WEB_DIST"]
     pub(super) struct WebAssets;
 }
 
@@ -74,7 +74,7 @@ mod tests {
             panic!("the web build should hold sw.js. {REBUILD}");
         };
         assert!(
-            worker.data.starts_with(b"/* residuum-sw "),
+            worker.data.starts_with(b"/* blaze-sw "),
             "the build names the worker's version on its first line. {REBUILD}"
         );
         let Some(shell) = web_asset("index.html") else {

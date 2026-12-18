@@ -58,7 +58,7 @@
 
   <SettingsGroup
     title="Tool folders"
-    lede="Folders added to the PATH of the commands {agent} runs, including its tool servers. Put a program in one and the agent can use it without a rebuild. ~/.residuum/hub/bin is always included."
+    lede="Folders added to the PATH of the commands {agent} runs, including its tool servers. Put a program in one and the agent can use it without a rebuild. ~/.blaze/hub/bin is always included."
   >
     <PathList
       bind:paths={scope.config.tools_path}

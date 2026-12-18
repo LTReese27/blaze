@@ -56,7 +56,7 @@ describe("resolveArtifactsOrigin", () => {
     expect(result.ok).toBe(false);
   });
 
-  it("does not invent a :port HTTPS origin on Residuum Cloud while the relay hasn't announced one", () => {
+  it("does not invent a :port HTTPS origin on Blaze Cloud while the relay hasn't announced one", () => {
     const cloud = {
       origin: "https://bear.agent-residuum.com",
       protocol: "https:",

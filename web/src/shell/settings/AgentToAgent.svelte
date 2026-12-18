@@ -101,7 +101,7 @@
 
   <SettingsGroup
     title="Remote agents"
-    lede={`Agents ${agent} can hand work to: the ones listed in a2a.json, and the agents of your other installs, found through Residuum Cloud.`}
+    lede={`Agents ${agent} can hand work to: the ones listed in a2a.json, and the agents of your other installs, found through Blaze Cloud.`}
   >
     <RemoteAgents {agent} />
   </SettingsGroup>

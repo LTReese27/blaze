@@ -442,9 +442,9 @@ mod tests {
     fn platform_command_spec_unix_preserves_program() {
         let prog = Path::new("/usr/local/bin/atk");
         let (exe, args) =
-            build_platform_command_spec(prog, &["provision", "--env", "residuum"], false);
+            build_platform_command_spec(prog, &["provision", "--env", "blaze"], false);
         assert_eq!(exe, prog);
-        assert_eq!(args, vec!["provision", "--env", "residuum"]);
+        assert_eq!(args, vec!["provision", "--env", "blaze"]);
     }
 
     #[test]

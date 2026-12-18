@@ -3,7 +3,7 @@ import type { Plugin } from "vite";
 import { readMockOptions, startMock, type MockHost } from "./mock";
 
 /**
- * Vite plugin that mocks all Residuum REST endpoints and WebSocket connections.
+ * Vite plugin that mocks all Blaze REST endpoints and WebSocket connections.
  * Activated when VITE_MOCK=1 is set (via `npm run dev:mock`, or
  * `npm run preview:mock` for a production build).
  *
@@ -37,7 +37,7 @@ export function mockServerPlugin(): Plugin {
     );
   };
   return {
-    name: "residuum-mock-server",
+    name: "blaze-mock-server",
     configureServer(server) {
       start(server);
     },

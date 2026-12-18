@@ -46,7 +46,7 @@ pub(crate) fn record_hub_started(log: &TeamEventLog) {
         agent: None,
         kind: TeamEventKind::HubStarted,
         level: TeamEventLevel::Info,
-        summary: "Residuum started".to_string(),
+        summary: "Blaze started".to_string(),
         target: None,
     });
 }

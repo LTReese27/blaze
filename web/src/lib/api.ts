@@ -192,7 +192,7 @@ async function patchValidated(
 async function checkOk(resp: Response): Promise<Response> {
   if (!resp.ok) {
     const body = await resp.text();
-    // Through Residuum Cloud, a browser the gateway hasn't paired is sent to
+    // Through Blaze Cloud, a browser the gateway hasn't paired is sent to
     // the pairing page; the call still fails for whoever made it.
     if (resp.status === 401 && isDeviceRequiredBody(body)) redirectToPairing();
     throw new ApiError(resp.status, resp.statusText, body);
@@ -648,7 +648,7 @@ export interface StartSessionRequest {
  *
  * Throws `ApiError` with `{ error }`: `400` for a blank prompt or a bad
  * model, `500` when a fork couldn't read the main conversation, `503` while
- * Residuum shuts down.
+ * Blaze shuts down.
  */
 export async function startSession(agent: string, request: StartSessionRequest): Promise<string> {
   const reply = await apiFetch<{ address: string }>(agentPath(agent, "/sessions"), {

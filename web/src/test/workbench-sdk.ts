@@ -115,14 +115,14 @@ export function loadSdk(artifact = "chart"): LoadedSdk {
     },
     queueMicrotask,
     console: pageConsole,
-    __RESIDUUM_ARTIFACT__: artifact,
-    __RESIDUUM_VERSION__: "2026.09.23",
-    __RESIDUUM_FEATURES__: ["artifact-sessions", "workspace-watch"],
+    __BLAZE_ARTIFACT__: artifact,
+    __BLAZE_VERSION__: "2026.09.23",
+    __BLAZE_FEATURES__: ["artifact-sessions", "workspace-watch"],
   });
   const at = (path: string): FakeWebSocket[] =>
     FakeWebSocket.sockets.filter((s) => new URL(s.url).pathname === path);
   return {
-    sdk: win.residuum as Sdk,
+    sdk: win.blaze as Sdk,
     requests,
     reload,
     console: pageConsole,

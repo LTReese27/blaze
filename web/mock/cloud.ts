@@ -17,7 +17,7 @@ const DEFAULT_RELAY_URL = "wss://agent-residuum.com/tunnel/v2/register";
 const MOCK_CLOUD_USER = "mock-user";
 
 const REMOTE_REFUSAL =
-  "Shutting down or disconnecting can't be done remotely, because nothing could bring Residuum back. Do it on the machine running Residuum.";
+  "Shutting down or disconnecting can't be done remotely, because nothing could bring Blaze back. Do it on the machine running Blaze.";
 
 function isTunnelStatus(value: unknown): value is CloudTunnelStatus {
   return (

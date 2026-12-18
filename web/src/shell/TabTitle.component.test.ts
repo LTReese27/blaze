@@ -44,19 +44,19 @@ afterEach(async () => {
 
 describe("the tab's title", () => {
   it("is the app on Home, and the viewed agent's name on its places", async () => {
-    expect(document.title).toBe("Residuum");
+    expect(document.title).toBe("Blaze");
 
     await router.replacePlace({ kind: "chat", agent: "atlas" });
     await settle();
-    expect(document.title).toBe("Atlas · Residuum");
+    expect(document.title).toBe("Atlas · Blaze");
 
     await router.replacePlace({ kind: "files", agent: "scout" });
     await settle();
-    expect(document.title).toBe("scout · Residuum");
+    expect(document.title).toBe("scout · Blaze");
 
     await router.replacePlace({ kind: "shared-files" });
     await settle();
-    expect(document.title).toBe("Shared files · Residuum");
+    expect(document.title).toBe("Shared files · Blaze");
   });
 
   it("goes back to the app's name when the shell goes", async () => {
@@ -64,14 +64,14 @@ describe("the tab's title", () => {
     await settle();
     view?.unmount();
     view = null;
-    expect(document.title).toBe("Residuum");
+    expect(document.title).toBe("Blaze");
   });
 
   it("shows no markers while the tab is visible", async () => {
     await router.replacePlace({ kind: "chat", agent: "atlas" });
     hub.handleFrame(activityFrame("atlas", true, 3));
     await settle();
-    expect(document.title).toBe("Atlas · Residuum");
+    expect(document.title).toBe("Atlas · Blaze");
   });
 
   it("counts what is unread, and says the agent is working, while the tab is hidden", async () => {
@@ -80,7 +80,7 @@ describe("the tab's title", () => {
     hub.handleFrame(activityFrame("atlas", true, 0));
     setVisibility("hidden");
     await settle();
-    expect(document.title).toBe("(2) Atlas is working · Residuum");
+    expect(document.title).toBe("(2) Atlas is working · Blaze");
   });
 
   it("says the agent finished when its turn ends under a hidden tab, until the tab is back", async () => {
@@ -91,11 +91,11 @@ describe("the tab's title", () => {
 
     hub.handleFrame(activityFrame("atlas", false, 0));
     await settle();
-    expect(document.title).toBe("Atlas finished · Residuum");
+    expect(document.title).toBe("Atlas finished · Blaze");
 
     setVisibility("visible");
     await settle();
-    expect(document.title).toBe("Atlas · Residuum");
+    expect(document.title).toBe("Atlas · Blaze");
   });
 
   it("doesn't call a turn that ended before the tab was hidden finished", async () => {
@@ -106,6 +106,6 @@ describe("the tab's title", () => {
     await settle();
     setVisibility("hidden");
     await settle();
-    expect(document.title).toBe("Atlas · Residuum");
+    expect(document.title).toBe("Atlas · Blaze");
   });
 });

@@ -35,7 +35,7 @@ afterEach(() => {
 describe("fetch cache", () => {
   it("never answers from what an earlier page load stored", async () => {
     stubStorage({
-      "residuum:cache:v1:GET /api/agents/mist/chat/history?episode=ep-001": '"another instance"',
+      "blaze:cache:v1:GET /api/agents/mist/chat/history?episode=ep-001": '"another instance"',
     });
     const { cachedFetch } = await loadCache();
 
@@ -48,13 +48,13 @@ describe("fetch cache", () => {
 
   it("clears entries an earlier page load left in storage and keeps everything else", async () => {
     const data = stubStorage({
-      "residuum:cache:v1:GET /api/agents/mist/config/raw": '"timezone = \\"UTC\\""',
-      "residuum:agent": "mist",
+      "blaze:cache:v1:GET /api/agents/mist/config/raw": '"timezone = \\"UTC\\""',
+      "blaze:agent": "mist",
     });
 
     await loadCache();
 
-    expect([...data.keys()]).toEqual(["residuum:agent"]);
+    expect([...data.keys()]).toEqual(["blaze:agent"]);
   });
 
   it("keeps what it fetches out of storage", async () => {

@@ -1,6 +1,6 @@
 import type { AgentLastError } from "../src/lib/generated/protocol";
 
-export const MOCK_RESIDUUM_VERSION = "0.0.0-mock";
+export const MOCK_BLAZE_VERSION = "0.0.0-mock";
 
 export const HUB_STATE_NAME = "hub";
 

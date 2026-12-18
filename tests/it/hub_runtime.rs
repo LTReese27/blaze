@@ -261,7 +261,7 @@ async fn the_hub_serves_its_agents_on_one_port_and_stops_them_on_shutdown() {
         .await;
     }
     assert!(
-        hub.root.path().join("hub").join("residuum.ready").is_file(),
+        hub.root.path().join("hub").join("blaze.ready").is_file(),
         "the readiness marker is written once the agents are up"
     );
     let gateway_port = hub.gateway_port;
@@ -302,7 +302,7 @@ async fn the_hub_logs_its_start_and_its_agents_and_sends_new_entries_under_its_b
     let first = events.first().unwrap();
     assert_eq!(at(first, "/kind"), "hub_started");
     assert_eq!(at(first, "/id"), 1, "the hub's start begins the log");
-    assert_eq!(at(first, "/summary"), "Residuum started");
+    assert_eq!(at(first, "/summary"), "Blaze started");
 
     let response = hub
         .http

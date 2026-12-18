@@ -1,8 +1,8 @@
 # Agent2Agent (A2A)
 
-A2A ([Agent2Agent protocol](https://a2a-protocol.org/), spec v1.0.1) is how agents outside the hub — including a user's own other Residuum installs — reach an agent. Residuum runs one dedicated listener per hub. It serves every hosted agent under its own path, `/agents/<name>/`, and each agent has the protocol's server side: an Agent Card, JSON-RPC and REST bindings, and a session executor that runs each task as an ordinary conversation session. An auth layer gates every request behind a caller key or a joined sibling's key before it reaches the agent. An agent's teammates in the same hub don't use A2A; they message it directly.
+A2A ([Agent2Agent protocol](https://a2a-protocol.org/), spec v1.0.1) is how agents outside the hub — including a user's own other Blaze installs — reach an agent. Blaze runs one dedicated listener per hub. It serves every hosted agent under its own path, `/agents/<name>/`, and each agent has the protocol's server side: an Agent Card, JSON-RPC and REST bindings, and a session executor that runs each task as an ordinary conversation session. An auth layer gates every request behind a caller key or a joined sibling's key before it reaches the agent. An agent's teammates in the same hub don't use A2A; they message it directly.
 
-A2A is reachable locally, on this instance's own address through Residuum Cloud, and through the user's own tunnel or reverse proxy. With Residuum Cloud connected, each agent has its own address at `https://{slug}.{user}.{base}/a2a/{agent}`, which Residuum serves itself and forwards to that agent's path on the listener. See [Cloud tunnel](cloud-tunnel.md) for how the hub tells the relay which agents exist.
+A2A is reachable locally, on this instance's own address through Blaze Cloud, and through the user's own tunnel or reverse proxy. With Blaze Cloud connected, each agent has its own address at `https://{slug}.{user}.{base}/a2a/{agent}`, which Blaze serves itself and forwards to that agent's path on the listener. See [Cloud tunnel](cloud-tunnel.md) for how the hub tells the relay which agents exist.
 
 Every A2A task maps to a conversation session, addressed by `{caller}/{context_id}` under the `a2a` endpoint — the same session lifecycle (live, idle, completed, resumed) described in [background-tasks.md](background-tasks.md) applies, with the task's A2A status kept in sync with it. Only the owner ever reaches main; every A2A caller lands in its own session.
 
@@ -29,7 +29,7 @@ visibility = "public"    # "public" or "private"
 - **`public_url`**: the base URL of the user's own tunnel or reverse proxy in front of the A2A port. Each agent's card advertises `{public_url}/agents/<name>`. It is not needed to use the relay. See [Public URL](#public-url).
 - **`visibility`**: `"public"` (default) or `"private"`, per agent. See [Visibility](#visibility).
 
-Changing any `[a2a]` value, or the gateway `bind` it shares, restarts the A2A listener on reload — the config API's reload path, `residuum a2a` commands, and manual edits to `hub/config.toml` or the agent's `config.toml` (picked up by the running gateway) all take effect the same way.
+Changing any `[a2a]` value, or the gateway `bind` it shares, restarts the A2A listener on reload — the config API's reload path, `blaze a2a` commands, and manual edits to `hub/config.toml` or the agent's `config.toml` (picked up by the running gateway) all take effect the same way.
 
 If the A2A listener can't bind its port, because another program holds it or the system doesn't allow it, the hub publishes a `notice` naming the port and the reason, both at start and after a reload. The listener doesn't retry; it runs again only after the port or the config changes.
 
@@ -41,26 +41,26 @@ Each agent has its own address, which its Agent Card advertises as its interface
 2. Otherwise `{instance origin}/a2a/<name>` (`https://{slug}.{user}.{base}/a2a/<name>`) while the tunnel is connected.
 3. Otherwise a local fallback, `http://{bind}:{port}/agents/<name>` — good for same-host and same-network callers, not for callers over the public internet.
 
-Every running agent follows the tunnel: its card is rebuilt when the tunnel connects, disconnects, or changes address, so it advertises the instance address exactly while Residuum Cloud can deliver requests to it. A card file that fails to load keeps the last good card, address included, until it is fixed.
+Every running agent follows the tunnel: its card is rebuilt when the tunnel connects, disconnects, or changes address, so it advertises the instance address exactly while Blaze Cloud can deliver requests to it. A card file that fails to load keeps the last good card, address included, until it is fixed.
 
 ## Caller keys
 
 Other agents authenticate with a bearer token minted for them. Caller keys live in one hub-level store: a valid key reaches every agent in the hub, private ones included (see [Visibility](#visibility)).
 
 ```bash
-residuum a2a keys create laptop -d "my other instance, before siblings exist"
+blaze a2a keys create laptop -d "my other instance, before siblings exist"
 # A2A caller key 'laptop' created.
 #
 #   rsdm_a2a_Ax7f...   (32 base62 characters)
 #
 # Store this now — it is shown only once and is not recoverable. ...
-residuum a2a keys list
-residuum a2a keys revoke laptop
+blaze a2a keys list
+blaze a2a keys revoke laptop
 ```
 
 The caller gives the token as `Authorization: Bearer <token>`.
 
-**Storage.** `~/.residuum/hub/a2a-keys.toml`, mode 0600 on Unix, holds each key's name, description, a `sha256:<hex>` hash of the token, and its creation time — never the token itself. The store is unencrypted because there is nothing in it worth encrypting at rest: the hash's only job is to reject a stolen credential's replay, which it already does. `~/.residuum/hub/a2a-keys.lock` serializes writes from the CLI, the web UI, and the running listener so none of them lose a concurrent change. Both files are write-blocked for `write_file` and `edit_file`, like the other credential stores.
+**Storage.** `~/.blaze/hub/a2a-keys.toml`, mode 0600 on Unix, holds each key's name, description, a `sha256:<hex>` hash of the token, and its creation time — never the token itself. The store is unencrypted because there is nothing in it worth encrypting at rest: the hash's only job is to reject a stolen credential's replay, which it already does. `~/.blaze/hub/a2a-keys.lock` serializes writes from the CLI, the web UI, and the running listener so none of them lose a concurrent change. Both files are write-blocked for `write_file` and `edit_file`, like the other credential stores.
 
 **Web UI:** `GET /api/hub/a2a/keys` (metadata only), `POST /api/hub/a2a/keys` with `{ "name", "description" }` (returns the token once, in the response body — never again), `DELETE /api/hub/a2a/keys/{name}` returning `{ "revoked": true, "checkpoint_id" }`. `checkpoint_id` is the config checkpoint taken just before the revoke, or null when that checkpoint could not be recorded. Like the rest of the config API, this is unauthenticated and meant to stay on loopback. The install-wide Agent-to-agent section of the web UI's Settings wraps these three (see [Web UI](#web-ui) below).
 
@@ -72,7 +72,7 @@ A key name is lowercase letters, digits, and underscores, starting with a letter
 
 ```json
 {
-  "name": "Residuum agent",
+  "name": "Blaze agent",
   "description": "A personal AI agent, reachable over the Agent2Agent (A2A) protocol.",
   "skills": []
 }
@@ -84,7 +84,7 @@ A key name is lowercase letters, digits, and underscores, starting with a letter
 
 Everything else in the wire Agent Card — the JSON-RPC and REST interface URLs, capabilities, version, and security scheme — is filled in by the server from the file plus runtime facts (the configured base URL and visibility), never edited in the file directly.
 
-Each agent has its own card file, so each advertises its own name and skills. The file is bootstrapped on first run with a generic placeholder and an empty skill list (`write_if_missing`, so a user edit is never overwritten). Residuum watches it alongside `mcp.json` and `channels.toml`; a change is picked up within a few seconds without restarting the listener. If the file becomes invalid JSON or fails validation, the listener keeps serving the last good card, logs a warning, and posts a system notice — it never starts serving a broken or stale-to-empty card.
+Each agent has its own card file, so each advertises its own name and skills. The file is bootstrapped on first run with a generic placeholder and an empty skill list (`write_if_missing`, so a user edit is never overwritten). Blaze watches it alongside `mcp.json` and `channels.toml`; a change is picked up within a few seconds without restarting the listener. If the file becomes invalid JSON or fails validation, the listener keeps serving the last good card, logs a warning, and posts a system notice — it never starts serving a broken or stale-to-empty card.
 
 ## Endpoints
 
@@ -173,11 +173,11 @@ A part that fails to save or download doesn't drop the message — it adds the s
 
 ### Restarts
 
-At startup, every task left `SUBMITTED` or `WORKING` from a previous run of the process is resumed automatically: a synthetic continuation message is sent through the handler as that task's caller, in the background, once the session spawner is ready. It says the process restarted, asks the session to continue and report with `a2a_task_update`, and repeats the caller's own messages on the task (each up to 2,000 characters), so the resumed session knows which task it is finishing even when the interrupted run left no episode. It is marked `residuum.synthetic` in its metadata and is never repeated in a later continuation. Each task's continuation runs independently and is logged (info on completion, warn/error on failure) — a continuation that can't be delivered leaves the task record intact for the next real message to reach it.
+At startup, every task left `SUBMITTED` or `WORKING` from a previous run of the process is resumed automatically: a synthetic continuation message is sent through the handler as that task's caller, in the background, once the session spawner is ready. It says the process restarted, asks the session to continue and report with `a2a_task_update`, and repeats the caller's own messages on the task (each up to 2,000 characters), so the resumed session knows which task it is finishing even when the interrupted run left no episode. It is marked `blaze.synthetic` in its metadata and is never repeated in a later continuation. Each task's continuation runs independently and is logged (info on completion, warn/error on failure) — a continuation that can't be delivered leaves the task record intact for the next real message to reach it.
 
 ## Client: reaching other agents
 
-Residuum can also delegate to other agents over A2A through the same native tools it uses to talk to its own sessions: `list_agents`, `message_agent`, and `stop_agent`. A remote agent's address is `a2a:<name>`.
+Blaze can also delegate to other agents over A2A through the same native tools it uses to talk to its own sessions: `list_agents`, `message_agent`, and `stop_agent`. A remote agent's address is `a2a:<name>`.
 
 ### Configuring remote agents
 
@@ -237,7 +237,7 @@ Two different things can look like "another agent of mine", and they have differ
 
 | | Teammate | Sibling |
 |---|---|---|
-| What | Another agent in the same hub | Another Residuum install of the same user |
+| What | Another agent in the same hub | Another Blaze install of the same user |
 | Address | `agent:<name>` or `agent:<name>/<session-address>` | `a2a:<slug>` |
 | Path | The hub's team router, straight to the agent's messenger | A2A to the sibling's own address |
 | Listed by `list_agents` as | `[agent:<name>]` with state and role | `[a2a:<slug>] (your instance)` |
@@ -247,13 +247,13 @@ The prefixes can't be confused: `agent:` and `a2a:` are matched exactly, and nei
 
 ## Siblings
 
-One user's own other Residuum instances find and trust each other, with no `config/a2a.json` entry or caller key needed. An instance trusts only the siblings it joined (see below).
+One user's own other Blaze instances find and trust each other, with no `config/a2a.json` entry or caller key needed. An instance trusts only the siblings it joined (see below).
 
-**Discovery.** Discovery runs once per hub, not once per agent. While Residuum Cloud is connected, a background task reads the apex directory `https://{base}/a2a/{user}/agents`, derived from the stored identity, with the directory token the relay minted for the connection (it only makes private agents visible). It registers agents of joined siblings in the client hub of every running agent (`SiblingFanout`) as `Sibling`-sourced remote agents, at `https://{sibling}.{user}.{base}/a2a/{agent}` with the key that sibling issued when they joined, and ignores the directory's `card_url`s and every sibling that never joined. Siblings never registered are not called. The hub's own agents are teammates, reachable directly, so they are never listed as siblings: every entry of this hub's own instance is dropped. An agent that starts later receives the last result immediately; an agent that stops stops receiving results. Each registered sibling is named `<instance>/<agent>`. It refetches whenever the tunnel publishes a new directory address or set of joined siblings, and every 10 minutes while connected. A directory fetch failure (network error, non-2xx, malformed JSON) logs one warning and retries with backoff (5s, doubling to a 5-minute ceiling); it never logs a key. Disconnecting the tunnel leaves already-registered siblings in place — they simply fail the next time something tries to use them, the same as any other agent whose card fetch is stale.
+**Discovery.** Discovery runs once per hub, not once per agent. While Blaze Cloud is connected, a background task reads the apex directory `https://{base}/a2a/{user}/agents`, derived from the stored identity, with the directory token the relay minted for the connection (it only makes private agents visible). It registers agents of joined siblings in the client hub of every running agent (`SiblingFanout`) as `Sibling`-sourced remote agents, at `https://{sibling}.{user}.{base}/a2a/{agent}` with the key that sibling issued when they joined, and ignores the directory's `card_url`s and every sibling that never joined. Siblings never registered are not called. The hub's own agents are teammates, reachable directly, so they are never listed as siblings: every entry of this hub's own instance is dropped. An agent that starts later receives the last result immediately; an agent that stops stops receiving results. Each registered sibling is named `<instance>/<agent>`. It refetches whenever the tunnel publishes a new directory address or set of joined siblings, and every 10 minutes while connected. A directory fetch failure (network error, non-2xx, malformed JSON) logs one warning and retries with backoff (5s, doubling to a 5-minute ceiling); it never logs a key. Disconnecting the tunnel leaves already-registered siblings in place — they simply fail the next time something tries to use them, the same as any other agent whose card fetch is stale.
 
 A sibling name is `<instance>/<agent>`, each half in the relay's slug shape (lowercase letters, digits, and hyphens, up to 24 characters, no leading or trailing hyphen); an entry with a malformed half is skipped with a warning. That is looser than a `config/a2a.json` name, and a `/` can't appear in one — both work as `a2a:<name>` addresses, for example `a2a:laptop/scout`, without loosening the config file's own validation. If a `config/a2a.json` entry and a sibling ever share a name, the config entry always wins; the collision is logged once at debug.
 
-**Trust.** A request carrying a key issued to a joined sibling ([Secure tunnel](secure-tunnel.md#joining-a-sibling)) authenticates as `sibling:<slug>` per the [auth layer](#auth-layer) above and may call every agent of the hub, private ones included; removing the join or the sibling's pin ends it. Nothing the relay says names a caller. An agent's card address and the Teams messaging endpoint use the instance host (`https://{slug}.{user}.{base}/a2a/{agent}`, `/teams/{agent}`). A sibling's session (and any resulting message) reads as coming from the calling instance (`laptop`), described as "your own other Residuum instance," rather than an anonymous caller — an external caller-key holder gets the bare key name instead, described as "an external agent with a caller key." The session's source label is `a2a:<slug>` for a sibling and `a2a:<keyname>` for a caller key, either way readable rather than the internal `key:`/`sibling:`-prefixed form used for the session address and task ownership.
+**Trust.** A request carrying a key issued to a joined sibling ([Secure tunnel](secure-tunnel.md#joining-a-sibling)) authenticates as `sibling:<slug>` per the [auth layer](#auth-layer) above and may call every agent of the hub, private ones included; removing the join or the sibling's pin ends it. Nothing the relay says names a caller. An agent's card address and the Teams messaging endpoint use the instance host (`https://{slug}.{user}.{base}/a2a/{agent}`, `/teams/{agent}`). A sibling's session (and any resulting message) reads as coming from the calling instance (`laptop`), described as "your own other Blaze instance," rather than an anonymous caller — an external caller-key holder gets the bare key name instead, described as "an external agent with a caller key." The session's source label is `a2a:<slug>` for a sibling and `a2a:<keyname>` for a caller key, either way readable rather than the internal `key:`/`sibling:`-prefixed form used for the session address and task ownership.
 
 `list_agents` marks a sibling with `(your instance)` next to its address; `GET /api/agents/{name}/a2a/agents` reports it with `"source": "sibling"` (a `config/a2a.json` entry reports `"source": "config"`).
 
@@ -262,7 +262,7 @@ A sibling name is `<instance>/<agent>`, each half in the relay's slug shape (low
 The web UI's Settings has two Agent-to-agent sections. The install-wide one (All agents → Advanced → Agent-to-agent) holds the listener's `enabled`, `port` and `public_url`, saved with the rest of the hub's `config.toml`, and the caller keys: the same list/create/revoke as the CLI, with a create form that shows the minted token once (with Copy, until the user is done with it) and a revoke that acts at once and offers Undo from the checkpoint it returns. Creating and revoking don't wait for Save changes; the listener's settings do. Each agent's own (the agent → Advanced → Agent-to-agent) is its view onto everything else above:
 
 - **Who can find it** — the agent's visibility, Private or Public. This is the only place the web UI sets it, and it applies at once through `PATCH /api/hub/agents/{name}` with `a2a_visibility` (see [Hub](hub.md)), not with the form's Save changes; a failed change goes back to the visibility the hub reports. Whether the install's listener is on shows here read-only, with a way to the install-wide section.
-- **Status** — whether the listener answers, the address other agents use to reach the agent (with Copy), how far it can be reached, and any current problem with the listener or the agent card. Backed by `GET /api/agents/{name}/a2a/status`, which returns `{ enabled, port, visibility, public_url, local_url, relay_access, relay_access_note, listener_running, card_error }`. `listener_running` is a live probe of the A2A port, so it reflects what an outside caller would actually see. `public_url` is the address other agents reach this one at from outside the machine, following the [Public URL](#public-url) precedence without the local fallback: `{[a2a] public_url}/agents/<name>` when `public_url` is set, else `{instance origin}/a2a/<name>` while the tunnel is connected, else `null`. `local_url` is the agent's address on the local listener. `relay_access` is `true` while A2A is enabled and the relay tunnel is connected, and `relay_access_note` says in plain language how far the agent can be reached: through the relay (your other installs that joined this one find it; anyone else needs a caller key), at your own address, both, or locally only with a pointer to connect Residuum Cloud.
+- **Status** — whether the listener answers, the address other agents use to reach the agent (with Copy), how far it can be reached, and any current problem with the listener or the agent card. Backed by `GET /api/agents/{name}/a2a/status`, which returns `{ enabled, port, visibility, public_url, local_url, relay_access, relay_access_note, listener_running, card_error }`. `listener_running` is a live probe of the A2A port, so it reflects what an outside caller would actually see. `public_url` is the address other agents reach this one at from outside the machine, following the [Public URL](#public-url) precedence without the local fallback: `{[a2a] public_url}/agents/<name>` when `public_url` is set, else `{instance origin}/a2a/<name>` while the tunnel is connected, else `null`. `local_url` is the agent's address on the local listener. `relay_access` is `true` while A2A is enabled and the relay tunnel is connected, and `relay_access_note` says in plain language how far the agent can be reached: through the relay (your other installs that joined this one find it; anyone else needs a caller key), at your own address, both, or locally only with a pointer to connect Blaze Cloud.
 - **Remote agents** — every registered agent, `config/a2a.json` entries and discovered siblings alike, each with a reachability status, its card's description and skills, and whether it is one of your other installs; also a raw editor for `config/a2a.json` itself (siblings aren't part of that file and can't be edited there), which saves at once. Served by `GET /api/agents/{name}/a2a/agents` and `GET`/`PUT /api/agents/{name}/a2a/agents/raw` (see [Client](#client-reaching-other-agents) and [Siblings](#siblings)).
 - **Its card** — a preview of the served card's name, description, and skills (via `GET /api/agents/{name}/a2a/card`, which builds its interface URLs with the same [Public URL](#public-url) precedence as the listener, or answers `503` with a plain-language reason if the card file is invalid), and a button that opens `config/agent-card.json` in the agent's files to edit it.
 - **Tasks sent to other agents** live in the agent's Activity rather than in Settings — see [Sending and receiving](#sending-and-receiving).

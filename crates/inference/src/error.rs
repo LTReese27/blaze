@@ -303,11 +303,11 @@ impl FailureCategory {
 
     fn user_message(&self, err: &InferenceError) -> String {
         match self {
-            Self::AuthFailed => "Residuum couldn't authenticate with the AI provider. Check \
+            Self::AuthFailed => "Blaze couldn't authenticate with the AI provider. Check \
                 that the API key in Settings → Model is correct and hasn't expired."
                 .to_string(),
             Self::ToolsWithThinkingUnsupported => "This model can't use tools while thinking \
-                is on, through the API Residuum uses for it. Turn thinking off for this model in \
+                is on, through the API Blaze uses for it. Turn thinking off for this model in \
                 Settings → Model, or choose another model."
                 .to_string(),
             Self::RateLimited => "The AI provider is rate-limiting requests right now. Wait a \
@@ -322,7 +322,7 @@ impl FailureCategory {
             Self::ProviderOutage => {
                 "The AI provider is having problems on its end. Try again shortly.".to_string()
             }
-            Self::NetworkUnreachable => "Residuum couldn't reach the AI provider. Check your \
+            Self::NetworkUnreachable => "Blaze couldn't reach the AI provider. Check your \
                 internet connection and try again."
                 .to_string(),
             Self::ConnectionLost => "The connection to the AI provider dropped before the answer \
@@ -347,7 +347,7 @@ impl FailureCategory {
                 }
             }
             Self::Unclassified => "Something went wrong talking to the AI provider. Try again; \
-                if it keeps happening, check Residuum's logs for details."
+                if it keeps happening, check Blaze's logs for details."
                 .to_string(),
         }
     }
@@ -368,7 +368,7 @@ pub fn describe_turn_failure(err: &anyhow::Error) -> FailureDescription {
         .map_or_else(
             || {
                 "Something went wrong while the agent was working. Try again; if it keeps \
-                 happening, check Residuum's logs for details."
+                 happening, check Blaze's logs for details."
                     .to_string()
             },
             InferenceError::user_message,

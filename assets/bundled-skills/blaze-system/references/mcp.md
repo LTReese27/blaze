@@ -1,6 +1,6 @@
 # MCP (Model Context Protocol)
 
-Residuum extends the agent's tool set with external MCP servers — spawned
+Blaze extends the agent's tool set with external MCP servers — spawned
 stdio children or remote HTTP endpoints — reconciled against desired state
 and exposed alongside the agent's built-in tools.
 

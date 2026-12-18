@@ -1,6 +1,6 @@
 #[must_use]
 pub fn test_agent_dir() -> std::path::PathBuf {
-    std::env::temp_dir().join("residuum-test-agent")
+    std::env::temp_dir().join("blaze-test-agent")
 }
 
 #[must_use]
@@ -15,7 +15,7 @@ pub fn test_hub_config() -> crate::HubConfig {
         push: crate::HubPushConfig::default(),
         system_one: None,
         pricing: std::collections::BTreeMap::new(),
-        config_dir: std::env::temp_dir().join("residuum-test-hub"),
+        config_dir: std::env::temp_dir().join("blaze-test-hub"),
         load_notices: Vec::new(),
     }
 }

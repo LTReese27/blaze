@@ -91,7 +91,7 @@ pub enum AtkDecryptError {
     #[error("encrypted secret has invalid format: {0}")]
     InvalidFormat(String),
     #[error(
-        "decryption failed: cipher text is broken or key mismatch. You can create a new client secret manually in Microsoft Teams Developer Portal (https://dev.teams.microsoft.com/bots) and store it with `residuum secret set teams`."
+        "decryption failed: cipher text is broken or key mismatch. You can create a new client secret manually in Microsoft Teams Developer Portal (https://dev.teams.microsoft.com/bots) and store it with `blaze secret set teams`."
     )]
     DecryptionFailed(String),
 }
@@ -489,30 +489,30 @@ fn build_scaffold_env_entries(
     options: &AtkScaffoldOptions,
 ) -> Result<Vec<(&'static str, String)>, FatalError> {
     let bot_display = options.bot_name.as_deref().unwrap_or(&options.agent_name);
-    let dev_name = options.developer_name.as_deref().unwrap_or("Residuum");
+    let dev_name = options.developer_name.as_deref().unwrap_or("Blaze");
     let dev_url = options
         .developer_url
         .as_deref()
-        .unwrap_or("https://github.com/Grizzly-Endeavors/residuum");
+        .unwrap_or("https://github.com/LTReese27/blaze");
     let priv_url = options
         .privacy_url
         .as_deref()
-        .unwrap_or("https://github.com/Grizzly-Endeavors/residuum");
+        .unwrap_or("https://github.com/LTReese27/blaze");
     let terms_url = options
         .terms_url
         .as_deref()
-        .unwrap_or("https://github.com/Grizzly-Endeavors/residuum");
+        .unwrap_or("https://github.com/LTReese27/blaze");
     let short_desc = options
         .short_description
         .as_deref()
-        .unwrap_or("Residuum Agent in Microsoft Teams");
+        .unwrap_or("Blaze Agent in Microsoft Teams");
     let long_desc = options
         .long_description
         .as_deref()
         .unwrap_or("Personal AI agent gateway integration with Microsoft Teams");
 
     Ok(vec![
-        ("TEAMSFX_ENV", "residuum".to_string()),
+        ("TEAMSFX_ENV", "blaze".to_string()),
         (
             "BOT_DISPLAY_NAME",
             format_dotenv_val("BOT_DISPLAY_NAME", bot_display)?,
@@ -1275,7 +1275,7 @@ mod tests {
             ("BOT_DISPLAY_NAME", "Scout Two"),
             ("TEAMS_APP_NAME", "Scout Two"),
             ("BOT_ENDPOINT", "https://new.example.com/teams"),
-            ("TEAMSFX_ENV", "residuum"),
+            ("TEAMSFX_ENV", "blaze"),
         ] {
             assert_eq!(
                 parsed.get(key).map(String::as_str),

@@ -16,7 +16,7 @@ use crate::tunnel::{AgentInfo, TunnelStatus};
 
 pub(crate) type DiscoverySender = Arc<watch::Sender<Option<Arc<SecureDiscovery>>>>;
 
-const NOT_SET_UP: &str = "Residuum Cloud isn't set up on this install.";
+const NOT_SET_UP: &str = "Blaze Cloud isn't set up on this install.";
 
 pub struct TunnelStart {
     pub cloud: CloudConfig,
@@ -122,10 +122,10 @@ impl RemoteAccessSlot {
                 ))
             }
             Err(e) => {
-                tracing::error!(error = %format!("{e:#}"), "couldn't start the secure tunnel; Residuum Cloud is not connected");
+                tracing::error!(error = %format!("{e:#}"), "couldn't start the secure tunnel; Blaze Cloud is not connected");
                 self.clear(
                     RemoteAccessState::Error,
-                    "Residuum couldn't start the secure tunnel, so Residuum Cloud is not connected. Check Residuum's logs.",
+                    "Blaze couldn't start the secure tunnel, so Blaze Cloud is not connected. Check Blaze's logs.",
                 );
                 None
             }

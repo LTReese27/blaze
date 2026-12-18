@@ -945,7 +945,7 @@ pub enum SessionEventKind {
 ///
 /// - a start or a resume of a session the owner started by hand (from the
 ///   web UI's New session panel, `POST /api/sessions` without the
-///   `X-Residuum-Artifact` header, or `/multitask`), with `owner_start` set.
+///   `X-Blaze-Artifact` header, or `/multitask`), with `owner_start` set.
 ///   For a first start no run exists at the address; a failed resume leaves
 ///   the address's earlier runs. The web UI matches it to the start it is
 ///   waiting on by `address`, and only these reach it.

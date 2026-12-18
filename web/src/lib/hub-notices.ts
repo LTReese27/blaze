@@ -12,13 +12,13 @@ export function hubNoticeText(kind: HubNoticeKind | undefined, message: string):
     case "gateway_rebind_failed":
       return {
         message:
-          "Residuum couldn't move to the new address in its settings and is still reachable at the old one.",
+          "Blaze couldn't move to the new address in its settings and is still reachable at the old one.",
         details: message,
       };
     case "background_limit_after_restart":
       return {
         message:
-          "The new limit on background sessions running at once takes effect when Residuum restarts.",
+          "The new limit on background sessions running at once takes effect when Blaze restarts.",
         details: message,
       };
   }

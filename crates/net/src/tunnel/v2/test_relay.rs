@@ -234,7 +234,7 @@ async fn v2_register(
         return StatusCode::UNAUTHORIZED.into_response();
     }
     let capabilities = headers
-        .get("x-residuum-capabilities")
+        .get("x-blaze-capabilities")
         .and_then(|v| v.to_str().ok())
         .unwrap_or_default()
         .to_string();

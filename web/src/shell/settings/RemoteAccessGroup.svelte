@@ -92,7 +92,7 @@
   function saved(): Promise<void> {
     return act("saved", "Couldn't record that the recovery code is saved.", async () => {
       await acknowledgeRecoveryCode();
-      toast.success("Residuum no longer keeps the recovery code.");
+      toast.success("Blaze no longer keeps the recovery code.");
     });
   }
 
@@ -129,7 +129,7 @@
 {#if !hidden}
   <SettingsGroup
     title="Remote access"
-    lede="Through the secure tunnel, your browser talks to Residuum directly and Residuum Cloud only passes encrypted traffic along. Residuum gets its own certificate for your addresses."
+    lede="Through the secure tunnel, your browser talks to Blaze directly and Blaze Cloud only passes encrypted traffic along. Blaze gets its own certificate for your addresses."
   >
     {#if loadError !== ""}
       <Banner tone="error">
@@ -154,7 +154,7 @@
               never approved it.</span
             >
           {/each}
-          If you didn't add it yourself, someone else may be able to impersonate your Residuum.
+          If you didn't add it yourself, someone else may be able to impersonate your Blaze.
         </Banner>
       {/if}
 
@@ -170,7 +170,7 @@
         <section class="ra-recovery" aria-label="Recovery code">
           <p class="ra-note">
             Save this recovery code somewhere safe. It is the only way to take your address back if
-            every instance's certificate account is lost, and Residuum can't show it again once you
+            every instance's certificate account is lost, and Blaze can't show it again once you
             confirm.
           </p>
           <code class="ra-code">{status.recovery_code}</code>
@@ -190,7 +190,7 @@
 
       {#if status.hosts}
         <dl class="ra-hosts">
-          <dt>Residuum</dt>
+          <dt>Blaze</dt>
           <dd><code>https://{status.hosts.ui}</code></dd>
           <dt>Workbench</dt>
           <dd><code>https://{status.hosts.workbench}</code></dd>
@@ -217,7 +217,7 @@
           <Button
             loading={busy === "retry"}
             onclick={() =>
-              void act("retry", "Couldn't ask Residuum to try again.", retryRemoteAccess)}
+              void act("retry", "Couldn't ask Blaze to try again.", retryRemoteAccess)}
           >
             Try again now
           </Button>
@@ -251,7 +251,7 @@
         </p>
       {:else}
         <p class="ra-note">
-          Lost your recovery code? Residuum Cloud can email the address on your account a link
+          Lost your recovery code? Blaze Cloud can email the address on your account a link
           instead.
         </p>
         <div class="ra-actions">

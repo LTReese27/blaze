@@ -130,7 +130,7 @@ pub struct HubServices {
     pub mailboxes: residuum_workspace::inbox::mail::MailboxDirectoryHandle,
     pub push: Arc<PushService>,
     pub system_one: Arc<SystemOneService>,
-    /// Which browsers may reach this install through Residuum Cloud. The
+    /// Which browsers may reach this install through Blaze Cloud. The
     /// main router and the workbench listener share it.
     pub pairing: residuum_net::pairing::DevicePairing,
     pub remote_access: residuum_net::remote_access::slot::RemoteAccessSlot,

@@ -228,7 +228,7 @@ impl Fixture {
         let response = self
             .http
             .post(self.url(&format!("/api/agents/{name}/sessions")))
-            .header("x-residuum-artifact", "test-artifact")
+            .header("x-blaze-artifact", "test-artifact")
             .json(&json!({ "prompt": prompt }))
             .send()
             .await
@@ -1290,7 +1290,7 @@ fn is_hub_level(event: &CapturedEvent) -> bool {
         "residuum_hub",
         "residuum_background::team",
         "residuum_net::tunnel",
-        "residuum::daemon",
+        "blaze::daemon",
     ];
     let is_hub_module = hub_prefixes
         .iter()
@@ -1356,7 +1356,7 @@ fn agent_log_lines_scenario() {
     let events = capture.events.lock().unwrap().clone();
     let agent_events: Vec<_> = events
         .iter()
-        .filter(|event| event.target.starts_with("residuum") && !is_hub_level(event))
+        .filter(|event| event.target.starts_with("blaze") && !is_hub_level(event))
         .collect();
     assert!(
         agent_events.len() > 10,
@@ -2073,7 +2073,7 @@ async fn once_the_hub_is_shutting_down_nothing_starts_and_running_agents_still_s
     ] {
         assert_eq!(
             result.unwrap_err(),
-            LifecycleError::ShuttingDown("Residuum is shutting down".to_string())
+            LifecycleError::ShuttingDown("Blaze is shutting down".to_string())
         );
     }
     assert_eq!(hub.state_of("scout"), AgentState::Stopped);

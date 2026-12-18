@@ -26,7 +26,7 @@
 {:else if state.prereqs !== null}
   <div class="step-content">
     <p class="step-lede">
-      Residuum uses Microsoft 365 Agents Toolkit to configure, provision, and package your Teams
+      Blaze uses Microsoft 365 Agents Toolkit to configure, provision, and package your Teams
       bot.
     </p>
 
@@ -82,7 +82,7 @@
       <Banner tone="error" title="Node.js 18+ required">
         Node.js was not found on your system. Microsoft 365 Agents Toolkit requires Node.js {state
           .prereqs.min_node_version}
-        or newer. Please install Node.js and restart Residuum.
+        or newer. Please install Node.js and restart Blaze.
       </Banner>
     {/if}
 
@@ -118,7 +118,7 @@
           <input type="checkbox" class="checkbox-input" bind:checked={state.consentInstallCli} />
           <span>
             I agree to install @microsoft/teams-app-cli ({state.prereqs.atk.pinned_version}) in
-            Residuum's tools directory
+            Blaze's tools directory
           </span>
         </label>
       </div>

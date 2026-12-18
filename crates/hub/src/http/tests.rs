@@ -227,7 +227,7 @@ fn running_agent_router(name: &str) -> Router {
                 let agent = session_agent.clone();
                 async move {
                     let artifact = headers
-                        .get("x-residuum-artifact")
+                        .get("x-blaze-artifact")
                         .and_then(|v| v.to_str().ok())
                         .unwrap_or("")
                         .to_string();
@@ -1751,7 +1751,7 @@ async fn a_session_start_needs_a_running_agent() {
     let h = Harness::new();
     let start = |name: &str| {
         Request::post(format!("/api/agents/{name}/sessions"))
-            .header("x-residuum-artifact", "chart")
+            .header("x-blaze-artifact", "chart")
             .header("content-type", "application/json")
             .body(Body::from(json!({ "prompt": "go" }).to_string()))
             .unwrap()

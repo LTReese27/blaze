@@ -30,7 +30,7 @@
       unit="turns"
       min={0}
       placeholder={String(DEFAULTS.concurrent)}
-      hint="How many background sessions, across every agent, can be working through a turn at the same moment. The rest wait their turn. Takes effect when Residuum restarts."
+      hint="How many background sessions, across every agent, can be working through a turn at the same moment. The rest wait their turn. Takes effect when Blaze restarts."
     />
     {#if noTurns}
       <Banner tone="warn">With none allowed, background sessions can never run a turn.</Banner>

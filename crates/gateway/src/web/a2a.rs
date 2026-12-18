@@ -274,7 +274,7 @@ async fn probe_listener_running(port: u16) -> bool {
 fn plain_card_error(e: &CardError) -> String {
     match e {
         CardError::Read { path, .. } => format!(
-            "Couldn't read the agent card file at {path}. Residuum writes one automatically \
+            "Couldn't read the agent card file at {path}. Blaze writes one automatically \
              on first run, so if it's missing something else may have removed it."
         ),
         CardError::Parse { path, message } => {
@@ -289,16 +289,16 @@ fn plain_card_error(e: &CardError) -> String {
 fn relay_access_note(has_own_address: bool, relay_connected: bool) -> &'static str {
     match (relay_connected, has_own_address) {
         (true, true) => {
-            "Reachable through the Residuum relay and at your own address. Your other Residuum installs that joined this one find it; anyone else needs a caller key."
+            "Reachable through the Blaze relay and at your own address. Your other Blaze installs that joined this one find it; anyone else needs a caller key."
         }
         (true, false) => {
-            "Reachable through the Residuum relay. Your other Residuum installs that joined this one find it; anyone else needs a caller key."
+            "Reachable through the Blaze relay. Your other Blaze installs that joined this one find it; anyone else needs a caller key."
         }
         (false, true) => {
-            "Reachable locally and at your own address. Connect to the Residuum relay in Settings → All agents → Residuum Cloud to make it reachable through the relay too."
+            "Reachable locally and at your own address. Connect to the Blaze relay in Settings → All agents → Blaze Cloud to make it reachable through the relay too."
         }
         (false, false) => {
-            "Reachable locally. Connect to the Residuum relay in Settings → All agents → Residuum Cloud to make it reachable from other places, or enter your own address in Settings → All agents → Agent-to-agent if you run your own tunnel."
+            "Reachable locally. Connect to the Blaze relay in Settings → All agents → Blaze Cloud to make it reachable from other places, or enter your own address in Settings → All agents → Agent-to-agent if you run your own tunnel."
         }
     }
 }
@@ -736,7 +736,7 @@ mod tests {
             status.relay_access_note.contains("own address")
                 && status
                     .relay_access_note
-                    .contains("Connect to the Residuum relay"),
+                    .contains("Connect to the Blaze relay"),
             "{}",
             status.relay_access_note
         );
@@ -776,7 +776,7 @@ mod tests {
         assert!(
             status
                 .relay_access_note
-                .starts_with("Reachable through the Residuum relay"),
+                .starts_with("Reachable through the Blaze relay"),
             "{}",
             status.relay_access_note
         );

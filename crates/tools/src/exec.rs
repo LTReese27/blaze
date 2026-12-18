@@ -559,7 +559,7 @@ mod tests {
         // coreutils (Ubuntu 26.04+) checks `argv[0]` against the binary name
         // and rejects custom symlink names.
         let dir = std::env::temp_dir().join(format!(
-            "residuum-exec-tools-{}-{}",
+            "blaze-exec-tools-{}-{}",
             std::process::id(),
             "toolbox"
         ));

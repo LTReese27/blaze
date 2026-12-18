@@ -1679,14 +1679,14 @@ mod tests {
         let (_dir, index) = create_test_index();
 
         let obs1 = vec![sample_observation(
-            "early residuum observation about search",
+            "early blaze observation about search",
         )];
         index
             .index_observations("ep-001", "2026-02-15", &obs1)
             .unwrap();
 
         let obs2 = vec![sample_observation(
-            "later residuum observation about search",
+            "later blaze observation about search",
         )];
         index
             .index_observations("ep-002", "2026-02-20", &obs2)

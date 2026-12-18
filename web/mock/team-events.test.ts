@@ -196,7 +196,7 @@ describe("the team event routes", () => {
 
     expect(page.boot_id).toBe(MOCK_DETERMINISTIC_BOOT_ID);
     expect(await told()).toEqual([
-      "hub_started: Residuum started",
+      "hub_started: Blaze started",
       "agent_started: atlas started",
       "agent_failed: brittle couldn't start: config error: providers.toml: model 'gpt-9' is not offered by provider 'openai'",
       "agent_started: scout started",

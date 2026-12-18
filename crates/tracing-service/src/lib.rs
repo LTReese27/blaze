@@ -307,7 +307,7 @@ impl TracingService {
             ExportTarget::UserEndpoints => {
                 if state.config.otel_endpoints.is_empty() {
                     anyhow::bail!(
-                        "no OTEL endpoints configured; add one with 'residuum tracing otel add <url>'"
+                        "no OTEL endpoints configured; add one with 'blaze tracing otel add <url>'"
                     );
                 }
                 state.config.otel_endpoints.clone()
@@ -350,7 +350,7 @@ impl TracingService {
         }
         if state.config.otel_endpoints.is_empty() {
             anyhow::bail!(
-                "no OTEL endpoints configured; add one with 'residuum tracing otel add <url>'"
+                "no OTEL endpoints configured; add one with 'blaze tracing otel add <url>'"
             );
         }
 

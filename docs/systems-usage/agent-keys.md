@@ -8,9 +8,9 @@ Agent keys live in their own encrypted store, separate from the system secret st
 
 | File | Holds |
 |------|-------|
-| `~/.residuum/hub/agent-keys.toml.enc` | The keys: value, description, and who created each one. AES-256-GCM-SIV. |
-| `~/.residuum/hub/agent-keys.key` | The store's own 32-byte machine key, mode 0600. |
-| `~/.residuum/hub/agent-keys.lock` | Lock file that serializes writes from the CLI, the web UI, and the running agent. |
+| `~/.blaze/hub/agent-keys.toml.enc` | The keys: value, description, and who created each one. AES-256-GCM-SIV. |
+| `~/.blaze/hub/agent-keys.key` | The store's own 32-byte machine key, mode 0600. |
+| `~/.blaze/hub/agent-keys.lock` | Lock file that serializes writes from the CLI, the web UI, and the running agent. |
 
 No agent tool or MCP reference opens the system secret store (`secrets.toml.enc`), so the agent-key machinery never hands out a provider key. All of these files are write-blocked for `write_file` and `edit_file`.
 
@@ -29,10 +29,10 @@ Keys have no expiry; they live until deleted.
 **CLI:**
 
 ```bash
-residuum agent-keys set github_token -d "Fine-grained PAT, repo read/write"   # masked prompt for the value
-echo "$TOKEN" | residuum agent-keys set github_token --stdin
-residuum agent-keys list
-residuum agent-keys delete github_token
+blaze agent-keys set github_token -d "Fine-grained PAT, repo read/write"   # masked prompt for the value
+echo "$TOKEN" | blaze agent-keys set github_token --stdin
+blaze agent-keys list
+blaze agent-keys delete github_token
 ```
 
 **Web UI:** Settings → All agents → Saved keys lists every key with its environment variable and description, marks the ones the agent saved itself, and adds or removes keys. Values are write-only there too. Adding and removing act at once, and a removal offers Undo from the checkpoint the delete returns. A value under eight characters is saved, with the hint that redacting it from output is unreliable.
@@ -93,4 +93,4 @@ A value embedded mid-stream inside a larger encoded blob (HTTP basic auth's base
 
 Agent keys stop **accidental** leakage: a verbose `curl`, an `env` dump, an API or MCP server that echoes the token back, an error message that includes it.
 
-They don't stop a hijacked agent. `exec` runs as the same OS user as Residuum, so an agent following injected instructions can transform a value before printing it, send it to a remote host, or read the key file and decrypt the store itself. Treat anything you store here as reachable by the agent, and scope tokens to what the agent should be able to do.
+They don't stop a hijacked agent. `exec` runs as the same OS user as Blaze, so an agent following injected instructions can transform a value before printing it, send it to a remote host, or read the key file and decrypt the store itself. Treat anything you store here as reachable by the agent, and scope tokens to what the agent should be able to do.

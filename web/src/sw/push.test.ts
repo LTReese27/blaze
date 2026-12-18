@@ -47,8 +47,8 @@ describe("notificationFor", () => {
 
   it("shows something for a push with no title or body, and leaves the badge alone", () => {
     const shown = notificationFor({ badge: -1 });
-    expect(shown.title).toBe("Residuum");
-    expect(shown.options.body).toBe("Something needs your attention. Open Residuum.");
+    expect(shown.title).toBe("Blaze");
+    expect(shown.options.body).toBe("Something needs your attention. Open Blaze.");
     expect(shown.options.tag).toBeUndefined();
     expect(shown.options.data.target).toBe("/home");
     expect(shown.badge).toBeNull();
@@ -56,7 +56,7 @@ describe("notificationFor", () => {
 
   it("keeps a body without a title under the app's name", () => {
     expect(notificationFor({ body: "From atlas." })).toMatchObject({
-      title: "Residuum",
+      title: "Blaze",
       options: { body: "From atlas." },
     });
   });

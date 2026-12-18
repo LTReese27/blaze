@@ -247,7 +247,7 @@
                   </p>
                   <p class="provider-models-hint">
                     A text-only model gets a short note in place of each image. Not set, images are
-                    sent, and a model that turns them down is sent none until Residuum restarts.
+                    sent, and a model that turns them down is sent none until Blaze restarts.
                   </p>
                   {#each served as model (model)}
                     <SelectField

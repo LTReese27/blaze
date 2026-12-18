@@ -251,7 +251,7 @@ async fn run_execution(executor: SessionExecutor, ctx: ExecutorContext, tx: Exec
 
 fn caller_display(caller: &str) -> (String, Option<&'static str>) {
     if let Some(slug) = caller.strip_prefix("sibling:") {
-        (slug.to_string(), Some("your own other Residuum instance"))
+        (slug.to_string(), Some("your own other Blaze instance"))
     } else if let Some(name) = caller.strip_prefix("key:") {
         (
             name.to_string(),
@@ -696,7 +696,7 @@ mod tests {
     fn sibling_caller_displays_as_the_bare_slug() {
         let (name, location) = caller_display("sibling:laptop");
         assert_eq!(name, "laptop");
-        assert_eq!(location, Some("your own other Residuum instance"));
+        assert_eq!(location, Some("your own other Blaze instance"));
     }
 
     #[test]

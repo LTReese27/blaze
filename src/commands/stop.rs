@@ -5,20 +5,20 @@ pub(super) struct StopArgs;
 
 #[tracing::instrument(skip_all)]
 pub(super) async fn run_stop_command(_args: &StopArgs) -> Result<(), FatalError> {
-    use residuum::daemon::{is_pid_locked, read_pid_file, remove_pid_file, send_sigterm};
+    use blaze::daemon::{is_pid_locked, read_pid_file, remove_pid_file, send_sigterm};
 
-    let pid_path = residuum::daemon::pid_file_path()?;
+    let pid_path = blaze::daemon::pid_file_path()?;
     let label = "gateway";
 
     if !pid_path.exists() {
-        println!("residuum: no {label} running (no pid file)");
+        println!("blaze: no {label} running (no pid file)");
         return Ok(());
     }
 
     if !is_pid_locked(&pid_path)? {
         let pid_msg = read_pid_file(&pid_path)
             .map_or_else(|_| String::new(), |pid| format!(" for pid {pid}"));
-        println!("residuum: no {label} running (stale pid file{pid_msg})");
+        println!("blaze: no {label} running (stale pid file{pid_msg})");
         remove_pid_file(&pid_path)?;
         return Ok(());
     }
@@ -47,7 +47,7 @@ pub(super) async fn run_stop_command(_args: &StopArgs) -> Result<(), FatalError>
         return Ok(());
     }
 
-    println!("residuum: {label} (pid {pid}) did not stop within 5 seconds");
+    println!("blaze: {label} (pid {pid}) did not stop within 5 seconds");
     Err(FatalError::Gateway(format!(
         "{label} pid {pid} did not exit after SIGTERM"
     )))
@@ -85,7 +85,7 @@ async fn poll_for_exit(
     pid: u32,
     label: &str,
 ) -> Result<bool, FatalError> {
-    use residuum::daemon::{is_pid_locked, is_process_running, remove_pid_file};
+    use blaze::daemon::{is_pid_locked, is_process_running, remove_pid_file};
 
     let timeout = std::time::Duration::from_secs(5);
     let poll_interval = std::time::Duration::from_millis(200);
@@ -97,7 +97,7 @@ async fn poll_for_exit(
 
         if !lock_held || !process_alive {
             remove_pid_file(pid_path)?;
-            println!("residuum: {label} stopped (pid {pid})");
+            println!("blaze: {label} stopped (pid {pid})");
             return Ok(true);
         }
 

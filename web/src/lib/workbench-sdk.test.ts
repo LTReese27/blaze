@@ -5,7 +5,7 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-describe("residuum.fetch paths", () => {
+describe("blaze.fetch paths", () => {
   it.each([
     ["/api/hub/status", "/api/hub/status"],
     ["/api/team/workspace/file?path=a.md", "/api/team/workspace/file?path=a.md"],
@@ -49,12 +49,12 @@ describe("residuum.fetch paths", () => {
     const session = await sdk.fetch("/api/sessions", { method: "POST", body: { prompt: "go" } });
     expect(session.status).toBe(400);
     expect(((await session.json()) as { error: string }).error).toContain(
-      "residuum.sessions.start({ agent, prompt })",
+      "blaze.sessions.start({ agent, prompt })",
     );
     const model = await sdk.fetch("/api/model/complete", { method: "post" });
     expect(model.status).toBe(400);
     expect(((await model.json()) as { error: string }).error).toContain(
-      "residuum.ask(prompt, { agent })",
+      "blaze.ask(prompt, { agent })",
     );
     expect(requests).toEqual([]);
   });
@@ -79,12 +79,12 @@ describe("residuum.fetch paths", () => {
   });
 });
 
-describe("residuum.fetch requests", () => {
+describe("blaze.fetch requests", () => {
   it("names the artifact on every request, whatever the page set", async () => {
     const { sdk, requests } = loadSdk("chart");
-    void sdk.fetch("/api/hub/status", { headers: { "x-residuum-artifact": "other" } });
+    void sdk.fetch("/api/hub/status", { headers: { "x-blaze-artifact": "other" } });
     await settle();
-    expect(lastRequest(requests).headers.get("X-Residuum-Artifact")).toBe("chart");
+    expect(lastRequest(requests).headers.get("X-Blaze-Artifact")).toBe("chart");
   });
 
   it("sends a plain object as JSON and binary bodies unchanged", async () => {
@@ -110,7 +110,7 @@ describe("residuum.fetch requests", () => {
     ).resolves.toMatchObject({ name: "TypeError" });
   });
 
-  it("returns Residuum's response as it is", async () => {
+  it("returns Blaze's response as it is", async () => {
     const { sdk, requests } = loadSdk();
     const pending = sdk.fetch("/api/hub/shutdown", { method: "POST" });
     await settle();
@@ -120,19 +120,19 @@ describe("residuum.fetch requests", () => {
     expect(await resp.json()).toEqual({ error: "not from the workbench" });
   });
 
-  it("explains a request that never reached Residuum", async () => {
+  it("explains a request that never reached Blaze", async () => {
     const { sdk, requests } = loadSdk();
     const pending = sdk.fetch("/api/hub/status").catch(described);
     await settle();
     lastRequest(requests).fail(new TypeError("Failed to fetch"));
     expect(await pending).toEqual({
       name: "Error",
-      message: "Couldn't reach Residuum. Check that it's running, then try again.",
+      message: "Couldn't reach Blaze. Check that it's running, then try again.",
     });
   });
 });
 
-describe("residuum.fetch lanes", () => {
+describe("blaze.fetch lanes", () => {
   it("runs at most 8 ordinary requests at once and starts the next in order", async () => {
     const { sdk, requests } = loadSdk();
     for (let i = 0; i < 10; i += 1) void sdk.fetch(`/api/hub/status?n=${i}`);
@@ -163,7 +163,7 @@ describe("residuum.fetch lanes", () => {
   });
 });
 
-describe("residuum.fetch overload responses", () => {
+describe("blaze.fetch overload responses", () => {
   it("returns a 503 as it is, without sending the request again", async () => {
     vi.useFakeTimers();
     const { sdk, requests } = loadSdk();
@@ -178,7 +178,7 @@ describe("residuum.fetch overload responses", () => {
   });
 });
 
-describe("residuum.state", () => {
+describe("blaze.state", () => {
   it("reads the artifact's state file from the team workbench", async () => {
     const { sdk, requests } = loadSdk("wiki");
     const loaded = sdk.state.get();
@@ -214,7 +214,7 @@ describe("residuum.state", () => {
   });
 });
 
-describe("residuum.ask", () => {
+describe("blaze.ask", () => {
   it("calls the named agent's model route and leaves the agent out of the body", async () => {
     const { sdk, requests } = loadSdk();
     const asked = sdk.ask({ agent: "scout", prompt: "summarize", max_tokens: 50 });
@@ -239,7 +239,7 @@ describe("residuum.ask", () => {
     const { sdk, requests } = loadSdk();
     await expect(sdk.ask("hello").catch(described)).resolves.toMatchObject({
       name: "TypeError",
-      message: expect.stringContaining("residuum.ask needs an agent") as unknown,
+      message: expect.stringContaining("blaze.ask needs an agent") as unknown,
     });
     await expect(sdk.ask({ prompt: "hello" }).catch(described)).resolves.toMatchObject({
       name: "TypeError",
@@ -247,7 +247,7 @@ describe("residuum.ask", () => {
     expect(requests).toEqual([]);
   });
 
-  it("rejects with Residuum's error", async () => {
+  it("rejects with Blaze's error", async () => {
     const { sdk, requests } = loadSdk();
     const asked = sdk.ask("hello", { agent: "drifter" }).catch(described);
     await settle();

@@ -25,15 +25,15 @@ enum WatchdogStart {
 
 #[tracing::instrument(skip_all, fields(target_version = %args.target_version))]
 pub(super) async fn run_update_watchdog(args: &UpdateWatchdogArgs) -> Result<(), FatalError> {
-    residuum::logging::init_default_tracing();
+    blaze::logging::init_default_tracing();
 
     let config_dir = residuum_config::default_hub_dir()?;
-    let ready_path = residuum::daemon::ready_file_path(&config_dir);
+    let ready_path = blaze::daemon::ready_file_path(&config_dir);
 
     tracing::info!(
         gateway_exe = %args.gateway_exe.display(),
         previous_version = %args.previous_version,
-        timeout_secs = residuum::daemon::READINESS_TIMEOUT.as_secs(),
+        timeout_secs = blaze::daemon::READINESS_TIMEOUT.as_secs(),
         "starting new version under supervision"
     );
 
@@ -54,7 +54,7 @@ pub(super) async fn run_update_watchdog(args: &UpdateWatchdogArgs) -> Result<(),
             child
         }
         Ok(WatchdogStart::ProcessExited) => {
-            let reason = residuum::daemon::read_startup_error(&config_dir)
+            let reason = blaze::daemon::read_startup_error(&config_dir)
                 .unwrap_or_else(|| "the new version exited before starting up".to_string());
             roll_back(args, &config_dir, &reason)?
         }
@@ -63,7 +63,7 @@ pub(super) async fn run_update_watchdog(args: &UpdateWatchdogArgs) -> Result<(),
             &config_dir,
             &format!(
                 "did not become healthy within {}s",
-                residuum::daemon::READINESS_TIMEOUT.as_secs()
+                blaze::daemon::READINESS_TIMEOUT.as_secs()
             ),
         )?,
         Err(e) => roll_back(
@@ -82,22 +82,22 @@ fn start_and_wait(
     ready_path: &std::path::Path,
 ) -> std::io::Result<WatchdogStart> {
     let mut child =
-        residuum::daemon::spawn_gateway_process(&args.gateway_exe, &args.serve_args, config_dir)?;
+        blaze::daemon::spawn_gateway_process(&args.gateway_exe, &args.serve_args, config_dir)?;
 
-    let outcome = residuum::daemon::wait_for_ready(
+    let outcome = blaze::daemon::wait_for_ready(
         ready_path,
-        residuum::daemon::READINESS_TIMEOUT,
+        blaze::daemon::READINESS_TIMEOUT,
         Duration::from_millis(200),
         || matches!(child.try_wait(), Ok(None)),
     );
 
     match outcome {
-        residuum::daemon::ReadinessOutcome::Ready => Ok(WatchdogStart::Ready(child)),
-        residuum::daemon::ReadinessOutcome::ProcessExited => {
+        blaze::daemon::ReadinessOutcome::Ready => Ok(WatchdogStart::Ready(child)),
+        blaze::daemon::ReadinessOutcome::ProcessExited => {
             reap_unhealthy_child(&mut child);
             Ok(WatchdogStart::ProcessExited)
         }
-        residuum::daemon::ReadinessOutcome::TimedOut => {
+        blaze::daemon::ReadinessOutcome::TimedOut => {
             reap_unhealthy_child(&mut child);
             Ok(WatchdogStart::TimedOut)
         }
@@ -135,13 +135,13 @@ async fn supervise_until_exit(mut child: std::process::Child) -> Result<(), Fata
             }
             _ = sigterm.recv() => {
                 tracing::info!(child_pid, "forwarding SIGTERM to supervised gateway process");
-                if let Err(e) = residuum::daemon::send_sigterm(child_pid) {
+                if let Err(e) = blaze::daemon::send_sigterm(child_pid) {
                     tracing::debug!(child_pid, error = %e, "failed to forward SIGTERM to gateway child");
                 }
             }
             _ = sigint.recv() => {
                 tracing::info!(child_pid, "forwarding SIGINT as SIGTERM to supervised gateway process");
-                if let Err(e) = residuum::daemon::send_sigterm(child_pid) {
+                if let Err(e) = blaze::daemon::send_sigterm(child_pid) {
                     tracing::debug!(child_pid, error = %e, "failed to forward SIGTERM to gateway child");
                 }
             }
@@ -178,7 +178,7 @@ fn roll_back(
         "rolling back to the previous version"
     );
 
-    residuum::daemon::remove_ready_file(config_dir);
+    blaze::daemon::remove_ready_file(config_dir);
     residuum_hub::update::write_rollback_notice(
         config_dir,
         &residuum_hub::update::RollbackNotice {
@@ -195,7 +195,7 @@ fn roll_back(
         ))
     })?;
 
-    residuum::daemon::spawn_gateway_process(&args.gateway_exe, &args.serve_args, config_dir)
+    blaze::daemon::spawn_gateway_process(&args.gateway_exe, &args.serve_args, config_dir)
         .map_err(|e| {
             FatalError::Gateway(format!(
                 "rollback restored the previous binary but couldn't start it: {e}"
@@ -230,17 +230,17 @@ mod tests {
         // binary, so it gets a copy of a real one.
         #[cfg(unix)]
         let (gateway_exe, prev_exe, serve_args) = {
-            let prev_exe = dir.path().join("residuum.prev");
+            let prev_exe = dir.path().join("blaze.prev");
             std::os::unix::fs::symlink("/bin/sh", &prev_exe).unwrap();
             (
-                dir.path().join("residuum"),
+                dir.path().join("blaze"),
                 prev_exe,
                 vec!["-c".to_string(), "exit 0".to_string()],
             )
         };
         #[cfg(windows)]
         let (gateway_exe, prev_exe, serve_args) = {
-            let prev_exe = dir.path().join("residuum.exe.prev");
+            let prev_exe = dir.path().join("blaze.exe.prev");
             let system_root = std::env::var("SystemRoot").unwrap();
             std::fs::copy(
                 std::path::Path::new(&system_root)
@@ -250,7 +250,7 @@ mod tests {
             )
             .unwrap();
             (
-                dir.path().join("residuum.exe"),
+                dir.path().join("blaze.exe"),
                 prev_exe,
                 vec!["serve".to_string(), "--foreground".to_string()],
             )
@@ -280,8 +280,8 @@ mod tests {
     #[test]
     fn roll_back_fails_clearly_when_previous_binary_is_missing() {
         let dir = tempfile::tempdir().unwrap();
-        let gateway_exe = dir.path().join("residuum");
-        let prev_exe = dir.path().join("residuum.prev");
+        let gateway_exe = dir.path().join("blaze");
+        let prev_exe = dir.path().join("blaze.prev");
         let a = args(gateway_exe, prev_exe);
 
         let result = roll_back(&a, dir.path(), "couldn't start the new version");

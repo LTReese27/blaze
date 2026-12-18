@@ -9,7 +9,7 @@ import { createStubHub, fetchText } from "./test-support";
 import type { MockHub } from "./state";
 
 const WORKER =
-  '/* residuum-sw 0b5cff776324 */\n(function(){const a="0b5cff776324";const b="0b5cff776324"})();';
+  '/* blaze-sw 0b5cff776324 */\n(function(){const a="0b5cff776324";const b="0b5cff776324"})();';
 
 describe("the worker after a rebuild", () => {
   it("is the build's script until the app is rebuilt", () => {

@@ -17,7 +17,7 @@ controls *what* you watch for.
 - The agent claiming it did something the transcript shows it did not do
 - The user asking what the agent can do (or whether something is possible)
   and the agent answering from guesswork without activating the
-  residuum-system skill first
+  blaze-system skill first
 
 ## Do not flag
 

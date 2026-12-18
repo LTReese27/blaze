@@ -20,7 +20,7 @@ impl VapidKey {
             Ok(pkcs8) => Self::from_pkcs8(&pkcs8).map_err(|e| {
                 tracing::error!(error = %e, path = %path.display(), "the push signing key can't be used");
                 PushError::Failed(format!(
-                    "The notification signing key at {} can't be used ({e}). Residuum left it \
+                    "The notification signing key at {} can't be used ({e}). Blaze left it \
                      alone, because replacing it would end notifications on every device. To \
                      start over, move that file away and turn notifications on again on each \
                      device.",
@@ -31,7 +31,7 @@ impl VapidKey {
             Err(e) => {
                 tracing::error!(error = %e, path = %path.display(), "failed to read the push signing key");
                 Err(PushError::Failed(format!(
-                    "Residuum couldn't read its notification signing key at {}: {e}.",
+                    "Blaze couldn't read its notification signing key at {}: {e}.",
                     path.display()
                 )))
             }
@@ -42,7 +42,7 @@ impl VapidKey {
         let failed = |e: &dyn std::fmt::Display| {
             tracing::error!(error = %e, path = %path.display(), "failed to create the push signing key");
             PushError::Failed(format!(
-                "Residuum couldn't create its notification signing key at {}: {e}.",
+                "Blaze couldn't create its notification signing key at {}: {e}.",
                 path.display()
             ))
         };

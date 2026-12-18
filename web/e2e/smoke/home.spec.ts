@@ -37,7 +37,7 @@ test("Home shows what needs the user, every agent, and what happened across the 
   for (const agent of ["atlas", "brittle", "drifter", "scout"]) {
     await expect(board(page).getByRole("link", { name: agent, exact: true })).toBeVisible();
   }
-  await expect(acrossTheTeam(page).getByText("Residuum started")).toBeVisible();
+  await expect(acrossTheTeam(page).getByText("Blaze started")).toBeVisible();
   await expect(page.getByRole("region", { name: "Coming up" })).toBeVisible();
 });
 
@@ -119,7 +119,7 @@ test("Stop task says when the remote agent can't be reached", async ({ page }) =
 
 test("a turn shows on the agent's row but not across the team", async ({ page, mock }) => {
   await page.goto("/home");
-  await expect(acrossTheTeam(page).getByText("Residuum started")).toBeVisible();
+  await expect(acrossTheTeam(page).getByText("Blaze started")).toBeVisible();
 
   await mock.post("/api/mock/teammate-message", { params: { agent: "atlas" } });
   await expect(

@@ -69,7 +69,7 @@ test.describe("a live turn", () => {
 
     await line.click();
     await expect(
-      feed.getByRole("button", { name: "Read team/wiki/projects/residuum.md, failed" }),
+      feed.getByRole("button", { name: "Read team/wiki/projects/blaze.md, failed" }),
     ).toBeVisible();
   });
 
@@ -130,12 +130,12 @@ test("a turn from history opens to its steps, and a step to its details", async 
   await expect(line).toHaveAttribute("aria-expanded", "false");
 
   await line.click();
-  const step = feed.getByRole("button", { name: "Ran residuum memory stats" });
+  const step = feed.getByRole("button", { name: "Ran blaze memory stats" });
   await expect(step).toBeVisible();
   await step.click();
   await expect(step).toHaveAttribute("aria-expanded", "true");
   const details = page.locator(`#${(await step.getAttribute("aria-controls")) ?? ""}`);
-  await expect(details).toContainText("$ residuum memory stats");
+  await expect(details).toContainText("$ blaze memory stats");
   await expect(details).toContainText("Context window: 12,847 / 200,000 tokens (6.4%)");
   await expect(details).toContainText(/Last observer run: \S/);
 

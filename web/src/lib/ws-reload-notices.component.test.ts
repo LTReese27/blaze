@@ -43,7 +43,7 @@ describe("the agent reloading its settings", () => {
       reload_of: "agent_config",
     });
     expect(notifications.history.map((entry) => [entry.kind, entry.message])).toEqual([
-      ["error", "Residuum couldn't apply the new settings and is still using the old ones."],
+      ["error", "Blaze couldn't apply the new settings and is still using the old ones."],
     ]);
   });
 

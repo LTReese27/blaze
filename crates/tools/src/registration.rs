@@ -396,7 +396,7 @@ mod tests {
     #[test]
     fn reload_timezone_tools_replaces_without_duplicating() {
         let store = Arc::new(Mutex::new(ActionStore::new_empty(
-            std::path::PathBuf::from("/tmp/residuum-test-actions.json"),
+            std::path::PathBuf::from("/tmp/blaze-test-actions.json"),
         )));
         let notify = Arc::new(Notify::new());
         let mut registry = ToolRegistry::new();
@@ -408,7 +408,7 @@ mod tests {
             Arc::clone(&models),
             chrono_tz::UTC,
         );
-        let layout = WorkspaceLayout::new("/tmp/residuum-test-workspace");
+        let layout = WorkspaceLayout::new("/tmp/blaze-test-workspace");
         for _ in 0..2 {
             reload_timezone_tools(
                 &mut registry,
@@ -487,9 +487,9 @@ mod tests {
             FileTracker::new_shared(),
             PathPolicy::new_shared(),
             residuum_a2a::diagnostics_dispatch::DiagnosticsPaths {
-                config_dir: PathBuf::from("/tmp/residuum-test-config-unused"),
+                config_dir: PathBuf::from("/tmp/blaze-test-config-unused"),
                 workspace_dir,
-                hub_dir: PathBuf::from("/tmp/residuum-test-hub-unused"),
+                hub_dir: PathBuf::from("/tmp/blaze-test-hub-unused"),
             },
             None,
         );
@@ -498,7 +498,7 @@ mod tests {
     #[test]
     fn registry_with_defaults() {
         let mut registry = ToolRegistry::new();
-        register_defaults_in(&mut registry, PathBuf::from("/tmp/residuum-test-workspace"));
+        register_defaults_in(&mut registry, PathBuf::from("/tmp/blaze-test-workspace"));
         let defs = registry.definitions();
         assert!(
             defs.iter().any(|d| d.name == "read_file"),
@@ -524,7 +524,7 @@ mod tests {
         use residuum_inference::Role;
 
         let mut registry = ToolRegistry::new();
-        register_defaults_in(&mut registry, PathBuf::from("/tmp/residuum-test-workspace"));
+        register_defaults_in(&mut registry, PathBuf::from("/tmp/blaze-test-workspace"));
 
         let request = render_model_request(&RequestInputs::default(), &registry).await;
 
@@ -592,7 +592,7 @@ mod tests {
         let mut registry = ToolRegistry::new();
         register_defaults_in(
             &mut registry,
-            PathBuf::from("/tmp/residuum-test-workspace-unused"),
+            PathBuf::from("/tmp/blaze-test-workspace-unused"),
         );
 
         reload_ollama_web_search_tool(&mut registry, Some(&ollama_backend()));

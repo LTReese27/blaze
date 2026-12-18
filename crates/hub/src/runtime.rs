@@ -341,7 +341,7 @@ fn a2a_failure_message(port: u16, error: &anyhow::Error) -> String {
             "the port is already in use. Choose another port in settings or stop the program using it."
         }
         Some(std::io::ErrorKind::PermissionDenied) => {
-            "the system doesn't allow residuum to use that port. Choose another port in settings."
+            "the system doesn't allow blaze to use that port. Choose another port in settings."
         }
         _ => "something went wrong while starting it. Check the logs for details.",
     };
@@ -681,7 +681,7 @@ impl HubRuntime {
                 self.host.notice(
                     NoticeLevel::Error,
                     format!(
-                        "Setup finished, but residuum couldn't find the new agent ({e}). Restart residuum to start it."
+                        "Setup finished, but blaze couldn't find the new agent ({e}). Restart blaze to start it."
                     ),
                     None,
                 );
@@ -979,7 +979,7 @@ fn publish_startup_notices(host: &AgentHost, hub: &HubConfig, fallback_problem: 
         host.notice(
             NoticeLevel::Error,
             format!(
-                "residuum couldn't start using your current hub config ({problem}). It's running on the last configuration that worked instead — fix hub/config.toml, then reload (or restart residuum) to apply your changes."
+                "blaze couldn't start using your current hub config ({problem}). It's running on the last configuration that worked instead — fix hub/config.toml, then reload (or restart blaze) to apply your changes."
             ),
             None,
         );
@@ -1048,7 +1048,7 @@ mod tests {
         assert_eq!(
             a2a_failure_message(port, &denied),
             format!(
-                "The agent-to-agent listener couldn't start on port {port}: the system doesn't allow residuum to use that port. Choose another port in settings."
+                "The agent-to-agent listener couldn't start on port {port}: the system doesn't allow blaze to use that port. Choose another port in settings."
             )
         );
 

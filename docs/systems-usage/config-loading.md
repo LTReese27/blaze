@@ -1,6 +1,6 @@
 # Config Loading, Reload, and Startup Fallback
 
-Residuum reads three files at startup and on every reload: the hub's `config.toml` (`~/.residuum/hub/config.toml`), and the agent's `config.toml` and `providers.toml` (`~/.residuum/<agent-name>/config/`). See [Config Files](config.md) for which settings live in which. The hub config loads first because the agent's config resolves against it (timezone, gateway, cloud, the A2A listener, the shared session budget and hop limits). Loading degrades wherever it safely can instead of refusing to start over one bad setting — this page describes exactly what's fatal, what's skipped with a notice, and what happens when even the fatal path fails.
+Blaze reads three files at startup and on every reload: the hub's `config.toml` (`~/.blaze/hub/config.toml`), and the agent's `config.toml` and `providers.toml` (`~/.blaze/<agent-name>/config/`). See [Config Files](config.md) for which settings live in which. The hub config loads first because the agent's config resolves against it (timezone, gateway, cloud, the A2A listener, the shared session budget and hop limits). Loading degrades wherever it safely can instead of refusing to start over one bad setting — this page describes exactly what's fatal, what's skipped with a notice, and what happens when even the fatal path fails.
 
 ## Unknown keys
 
@@ -11,7 +11,7 @@ An unknown key in any of these files — a typo, or a setting that belongs to th
 Most values that are missing or invalid fall into one of two buckets:
 
 **Fatal — the gateway can't function without it:**
-- No timezone configured (`hub/config.toml` or `RESIDUUM_TIMEZONE`) once an agent exists. A hub with no agents starts anyway — the first-run file leaves `timezone` commented out — and the setup wizard asks for one. Until that file is written, times are read in the machine's timezone (UTC when the machine's timezone can't be read). An invalid timezone name is fatal either way. The stand-in is not written back to `config.toml`.
+- No timezone configured (`hub/config.toml` or `BLAZE_TIMEZONE`) once an agent exists. A hub with no agents starts anyway — the first-run file leaves `timezone` commented out — and the setup wizard asks for one. Until that file is written, times are read in the machine's timezone (UTC when the machine's timezone can't be read). An invalid timezone name is fatal either way. The stand-in is not written back to `config.toml`.
 - The agent's main model spec can't be parsed, or its *primary* provider can't be built (missing API key, etc.) — see "Provider chains" below for what "primary" means here.
 - `agent.max_tool_iterations = 0` (a turn that never calls a tool isn't a usable limit).
 - `agent.context_limit_tokens = 0` (a zero-token window can't hold a request).

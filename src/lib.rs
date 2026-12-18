@@ -1,6 +1,6 @@
 pub const BUILD_INFO: residuum_core::build_info::BuildInfo = residuum_core::build_info::BuildInfo {
-    version: env!("RESIDUUM_VERSION"),
-    commit: option_env!("RESIDUUM_GIT_COMMIT"),
+    version: env!("BLAZE_VERSION"),
+    commit: option_env!("BLAZE_GIT_COMMIT"),
 };
 
 pub mod daemon;

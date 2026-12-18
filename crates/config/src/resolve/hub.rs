@@ -203,7 +203,7 @@ mod tests {
         "input = 1.0\noutput = 5.0\ncache_read = 0.1\ncache_write = 1.25\ncache_write_long = 2.0\n";
 
     fn test_dir() -> std::path::PathBuf {
-        std::env::temp_dir().join("residuum-test-hub-config")
+        std::env::temp_dir().join("blaze-test-hub-config")
     }
 
     #[test]
@@ -328,10 +328,10 @@ hop_hard_limit = 16
     fn cloud_token_env_override_still_applies() {
         let _guard = ENV_MUTEX.lock().unwrap();
         // SAFETY: test-only, serialized by ENV_MUTEX.
-        unsafe { std::env::set_var("RESIDUUM_CLOUD_TOKEN", "env-cloud-token") };
+        unsafe { std::env::set_var("BLAZE_CLOUD_TOKEN", "env-cloud-token") };
         let cfg = from_file_and_env(Some(&parse("timezone = \"UTC\"\n\n[cloud]\n")), &test_dir());
         // SAFETY: test-only, serialized by ENV_MUTEX.
-        unsafe { std::env::remove_var("RESIDUUM_CLOUD_TOKEN") };
+        unsafe { std::env::remove_var("BLAZE_CLOUD_TOKEN") };
         let cfg = cfg.unwrap();
         assert_eq!(
             cfg.cloud.as_ref().map(|c| c.token.as_str()),

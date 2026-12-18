@@ -25,7 +25,7 @@ import { allocateSlug, canonicalAgentName, slugBase } from "../src/lib/agent-nam
 import { agentNameProblem } from "./agent-name";
 import { WEB_ROOT } from "./assets";
 import { checkpointBeforeAction, repoStats } from "./checkpoints";
-import { MOCK_FEATURES, MOCK_RESIDUUM_VERSION } from "./constants";
+import { MOCK_FEATURES, MOCK_BLAZE_VERSION } from "./constants";
 import { validation } from "./diagnostics";
 import {
   json,
@@ -80,7 +80,7 @@ const systemRoutes: readonly Route[] = [
     handler: ({ res, state, hub }) => {
       json(res, 200, {
         mode: state.mode,
-        version: MOCK_RESIDUUM_VERSION,
+        version: MOCK_BLAZE_VERSION,
         features: [...MOCK_FEATURES],
         checkpoints: {
           workspace: repoStats(state, "workspace"),
@@ -363,7 +363,7 @@ async function completeSetup({ req, res, hub, state }: RouteContext): Promise<vo
       valid: false,
       error: existing.includes(base)
         ? `An agent named '${base}' already exists. Choose a different name, or change the existing agent from its settings.`
-        : `This residuum already has an agent ('${existing.join("', '")}'). Setup only creates the first agent.`,
+        : `This blaze already has an agent ('${existing.join("', '")}'). Setup only creates the first agent.`,
       diagnostics: [],
     } satisfies ValidateResponse);
     return;
@@ -521,7 +521,7 @@ const a2aRoutes: readonly Route[] = [
         local_url: `http://127.0.0.1:${A2A_PORT}/agents/${state.agentName}`,
         relay_access: false,
         relay_access_note:
-          "Reachable locally. Connect to the Residuum relay in Settings → All agents → Residuum Cloud to make it reachable from other places, or enter your own address in Settings → All agents → Agent-to-agent if you run your own tunnel.",
+          "Reachable locally. Connect to the Blaze relay in Settings → All agents → Blaze Cloud to make it reachable from other places, or enter your own address in Settings → All agents → Agent-to-agent if you run your own tunnel.",
         listener_running: true,
         card_error: null,
       } satisfies A2aStatusResponse);
@@ -533,7 +533,7 @@ const a2aRoutes: readonly Route[] = [
     handler: ({ res, state }) => {
       const card = parseJsonObject(state.workspaceFileContents["config/agent-card.json"] ?? "{}");
       json(res, 200, {
-        name: stringField(card, "name") ?? "Residuum agent",
+        name: stringField(card, "name") ?? "Blaze agent",
         description: stringField(card, "description") ?? "",
         skills: Array.isArray(card.skills) ? (card.skills as A2aCardSkill[]) : [],
       } satisfies A2aAgentCard);

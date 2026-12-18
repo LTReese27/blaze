@@ -15,7 +15,7 @@ Setting `CARGO_TARGET_DIR`, `CARGO_BUILD_TARGET_DIR`, or `CARGO_BUILD_BUILD_DIR`
 - **Hand-offs.** When a dir passes from one worktree to another, `target-pool` deletes the workspace members' fingerprints in it, because Cargo would otherwise take another worktree's build of a member as fresh. Members rebuild; dependencies stay warm.
 - **All dirs busy.** The run prints one line saying it is waiting and blocks until a dir frees. It never builds cold or in a shared dir.
 - **Size.** A dir that ends a run above the cap is emptied, with a line on stderr saying so.
-- **Binaries.** A build leaves its binary in the pool dir it leased, where the next lease can replace it. `just build` and `just release` copy it out to `target/debug/residuum` and `target/release/residuum`, which `just serve` and `just run` start, so a running hub holds no pool dir.
+- **Binaries.** A build leaves its binary in the pool dir it leased, where the next lease can replace it. `just build` and `just release` copy it out to `target/debug/blaze` and `target/release/blaze`, which `just serve` and `just run` start, so a running hub holds no pool dir.
 - **Cleaning.** `just clean` empties `target/` except the pool, removes `web/dist`, and calls `target-pool clean` (when installed) to empty every unheld pool dir. Plain `cargo clean` in the main checkout deletes the pool and its locks under any running build.
 
 ## Settings

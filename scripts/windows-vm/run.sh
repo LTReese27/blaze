@@ -7,7 +7,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/common.sh"
 [ "$#" -gt 0 ] || die "usage: run.sh COMMAND [ARGS...]"
 
 require_ssh
-if [ -z "${RESIDUUM_WINVM_NO_SYNC:-}" ]; then
+if [ -z "${BLAZE_WINVM_NO_SYNC:-}" ]; then
     info "syncing working tree"
     sync_tree
 fi

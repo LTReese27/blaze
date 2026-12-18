@@ -941,7 +941,7 @@ impl TeamsSetupJobManager {
             "--folder",
             &folder_str,
             "--env",
-            "residuum",
+            "blaze",
             "--interactive",
             "false",
         ];

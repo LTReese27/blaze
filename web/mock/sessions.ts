@@ -506,7 +506,7 @@ async function startSession(ctx: RouteContext): Promise<void> {
   const artifactName = artifactIdentity(req);
   if (artifactName === null && hasArtifactHeader(req)) {
     json(res, 400, {
-      error: 'the x-residuum-artifact header must name an artifact, like "wiki-graph"',
+      error: 'the x-blaze-artifact header must name an artifact, like "wiki-graph"',
     });
     return;
   }

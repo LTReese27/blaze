@@ -136,7 +136,7 @@ pub(crate) enum JoinFailure {
     #[error("\"{slug}\" refused the join: {reason}")]
     Refused { slug: String, reason: String },
     #[error(
-        "\"{slug}\" answered in a way Residuum doesn't understand. Make sure it runs a current Residuum."
+        "\"{slug}\" answered in a way Blaze doesn't understand. Make sure it runs a current Blaze."
     )]
     Malformed { slug: String },
     #[error("\"{slug}\" denied the join.")]

@@ -4,7 +4,7 @@ ARG TARGETARCH
 
 WORKDIR /app
 
-ENV RESIDUUM_GATEWAY_BIND=0.0.0.0
+ENV BLAZE_GATEWAY_BIND=0.0.0.0
 
 # ca-certificates: rustls-platform-verifier reads the system trust store, so
 # HTTPS to model providers fails without it. git: the agent shells out and
@@ -13,18 +13,18 @@ ENV RESIDUUM_GATEWAY_BIND=0.0.0.0
 # Kept ahead of the COPY so this layer stays cached across releases.
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates git && rm -rf /var/lib/apt/lists/*
 
-COPY residuum-${TARGETARCH} /app/residuum
+COPY residuum-${TARGETARCH} /app/blaze
 
-RUN chmod +x residuum && useradd -m residuum
+RUN chmod +x blaze && useradd -m blaze
 
-USER residuum
+USER blaze
 
 # A volume mounted where the image has no directory starts out owned by root,
-# which the residuum user can't write to; one the image has takes its owner.
-RUN mkdir -p /home/residuum/.residuum
+# which the blaze user can't write to; one the image has takes its owner.
+RUN mkdir -p /home/blaze/.blaze
 
-VOLUME ["/home/residuum/.residuum"]
+VOLUME ["/home/blaze/.blaze"]
 
 EXPOSE 7700
 
-CMD ["./residuum", "serve", "--foreground"]
+CMD ["./blaze", "serve", "--foreground"]

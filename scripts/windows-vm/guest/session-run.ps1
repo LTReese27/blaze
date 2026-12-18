@@ -22,7 +22,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-$harnessRoot = 'C:\residuum-harness'
+$harnessRoot = 'C:\blaze-harness'
 $jobDir = Join-Path $harnessRoot 'interactive'
 # Separate tasks, because Task Scheduler won't start a task that is already
 # running: a screenshot taken while a detached command runs needs its own.

@@ -381,12 +381,12 @@ describe("Updates", () => {
   it("shows elapsed time while the restarted gateway is not answering", async () => {
     await openAndInstall();
 
-    expect(screen.getByText(/Restarting Residuum… \(0s\)/)).toBeInTheDocument();
+    expect(screen.getByText(/Restarting Blaze… \(0s\)/)).toBeInTheDocument();
     expect(screen.getByText(/within 90s/)).toBeInTheDocument();
 
     await advance(RESTART_POLL_MS);
 
-    expect(screen.getByText(/Restarting Residuum… \(1s\)/)).toBeInTheDocument();
+    expect(screen.getByText(/Restarting Blaze… \(1s\)/)).toBeInTheDocument();
     expect(screen.queryByText(/Updated to/)).not.toBeInTheDocument();
   });
 
@@ -408,7 +408,7 @@ describe("Updates", () => {
     gatewayUp = true;
     await advance(RESTART_POLL_MS);
 
-    expect(screen.getByText(/Restarting Residuum…/)).toBeInTheDocument();
+    expect(screen.getByText(/Restarting Blaze…/)).toBeInTheDocument();
     expect(screen.queryByText(/Updated to/)).not.toBeInTheDocument();
   });
 
@@ -448,8 +448,8 @@ describe("Updates", () => {
 
     await advance(RESTART_TIMEOUT_MS + RESTART_POLL_MS);
 
-    expect(screen.getByText("Still waiting for Residuum to come back.")).toBeInTheDocument();
-    expect(screen.getByText("residuum logs")).toBeInTheDocument();
+    expect(screen.getByText("Still waiting for Blaze to come back.")).toBeInTheDocument();
+    expect(screen.getByText("blaze logs")).toBeInTheDocument();
     expect(screen.queryByText(/Restarting/)).not.toBeInTheDocument();
   });
 
@@ -476,7 +476,7 @@ function cloudStatus(overrides: Partial<CloudStatusResponse> = {}): CloudStatusR
   };
 }
 
-describe("Residuum Cloud", () => {
+describe("Blaze Cloud", () => {
   let status = cloudStatus();
   let statusReadable = true;
   let disconnectAnswer: Response | null = null;
@@ -587,7 +587,7 @@ describe("Residuum Cloud", () => {
     expect(screen.getByText("Not connected")).toBeInTheDocument();
     expect(screen.getByText(/Opens agent-residuum.com in a new tab/)).toBeInTheDocument();
 
-    await fireEvent.click(await button("Connect to Residuum Cloud"));
+    await fireEvent.click(await button("Connect to Blaze Cloud"));
     const first = await signedInTab(tabs, 1);
     expect(first.openedAt).toEqual(["about:blank", "_blank"]);
     expect(first.opener).toBeNull();
@@ -596,7 +596,7 @@ describe("Residuum Cloud", () => {
     await type(screen.getByLabelText("Relay URL"), "ws://127.0.0.1:8080/tunnel/v2/register");
     expect(screen.getByText(/Opens 127.0.0.1:8080 in a new tab/)).toBeInTheDocument();
     expect(screen.getByText(/Save your relay change first/)).toBeInTheDocument();
-    await fireEvent.click(await button("Connect to Residuum Cloud"));
+    await fireEvent.click(await button("Connect to Blaze Cloud"));
     await signedInTab(tabs, 2);
     expect(signIns).toEqual([
       { relay_url: "", port: "7701" },
@@ -612,10 +612,10 @@ describe("Residuum Cloud", () => {
     );
     await view();
 
-    await fireEvent.click(await button("Connect to Residuum Cloud"));
+    await fireEvent.click(await button("Connect to Blaze Cloud"));
     expect(
       await screen.findByText(
-        "Couldn't start signing in to Residuum Cloud. The gateway port isn't a port number.",
+        "Couldn't start signing in to Blaze Cloud. The gateway port isn't a port number.",
       ),
     ).toBeInTheDocument();
     expect(tabs).toHaveLength(1);
@@ -627,9 +627,9 @@ describe("Residuum Cloud", () => {
     openTabs(true);
     await view();
 
-    await fireEvent.click(await button("Connect to Residuum Cloud"));
+    await fireEvent.click(await button("Connect to Blaze Cloud"));
     expect(
-      await screen.findByText(/Your browser blocked the Residuum Cloud sign-in tab\./),
+      await screen.findByText(/Your browser blocked the Blaze Cloud sign-in tab\./),
     ).toBeInTheDocument();
     expect(screen.getByText(/Allow pop-ups for this page/)).toBeInTheDocument();
     expect(signIns).toEqual([]);
@@ -639,7 +639,7 @@ describe("Residuum Cloud", () => {
     await view();
     await type(screen.getByLabelText("Relay URL"), "relay.example.com");
 
-    expect(await button("Connect to Residuum Cloud")).toBeDisabled();
+    expect(await button("Connect to Blaze Cloud")).toBeDisabled();
     expect(screen.getByText(/isn't a ws:\/\/ or wss:\/\/ address/)).toBeInTheDocument();
   });
 
@@ -678,12 +678,12 @@ describe("Residuum Cloud", () => {
     await fireEvent.click(await button("Disconnect"));
 
     expect(await screen.findByRole("alert")).toHaveTextContent(
-      "Couldn't disconnect from Residuum Cloud. It can't be done remotely",
+      "Couldn't disconnect from Blaze Cloud. It can't be done remotely",
     );
     expect(screen.getByText("Connected")).toBeInTheDocument();
   });
 
-  it("hides Disconnect from someone viewing Residuum through the tunnel, and says why", async () => {
+  it("hides Disconnect from someone viewing Blaze through the tunnel, and says why", async () => {
     status = cloudStatus({
       status: "connected",
       has_token: true,
@@ -799,7 +799,7 @@ describe("Residuum Cloud", () => {
       ["save-failed", /couldn't save the sign-in on this machine\. Try connecting again/],
       [
         "not-started-here",
-        /didn't come from this app, or it expired, so Residuum didn't use it\. Try connecting again\./,
+        /didn't come from this app, or it expired, so Blaze didn't use it\. Try connecting again\./,
       ],
     ])("says what a %s hand-off means and offers to connect again", async (outcome, words) => {
       const { tabs } = openTabs();

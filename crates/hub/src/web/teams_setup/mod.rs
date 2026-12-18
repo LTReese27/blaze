@@ -436,7 +436,7 @@ exit 0
         assert_eq!(val["atk"]["installed"], true);
         assert_eq!(
             val["manual_guide_url"],
-            "https://residuum.dev/docs/guides/teams-setup"
+            "https://blaze.dev/docs/guides/teams-setup"
         );
     }
 

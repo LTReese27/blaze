@@ -92,7 +92,7 @@ The web chat names its files the same way. Its WebSocket `send_message` frame ca
 
 ### Web Push devices
 
-The push routes register browsers and installed apps for notifications and say how delivery to each is going (see [Notifications](notifications.md#web-push) for what is sent, the signing key, and how failures are handled). They are open over the relay tunnel, so a phone on Residuum Cloud manages its own notifications.
+The push routes register browsers and installed apps for notifications and say how delivery to each is going (see [Notifications](notifications.md#web-push) for what is sent, the signing key, and how failures are handled). They are open over the relay tunnel, so a phone on Blaze Cloud manages its own notifications.
 
 | Route | Answers |
 |-------|---------|
@@ -164,7 +164,7 @@ An agent's routes come in two groups:
 
 `attempts` counts every request sent, failed ones included, and the token fields sum what those attempts reported, counting zero for a count that wasn't reported. `cache_write_long_tokens` is the part of `cache_write_tokens` written with a 1-hour TTL; the cache writes at the default TTL are the rest. `cache_hit_rate` is the cache reads as a share of all input tokens (uncached input, cache reads and cache writes, which already include the 1-hour part), to six decimal places, and `null` when the attempts reported no input. `estimated_cost_usd` sums the priced attempts and is `null` when none was priced. `unpriced_attempts` counts the attempts that reported usage but whose model has no price.
 
-Errors are `{ "error": message }`: `400` for a `from` or `to` that isn't an RFC 3339 time, a `from` that isn't before `to`, a `component` that isn't one of the names, a `limit` that isn't a whole number of at least 1, or a `group_by` other than the three; and `500` when the usage files can't be read, with the details in Residuum's logs. The routes answer in every agent state and never open a checkpoint repository.
+Errors are `{ "error": message }`: `400` for a `from` or `to` that isn't an RFC 3339 time, a `from` that isn't before `to`, a `component` that isn't one of the names, a `limit` that isn't a whole number of at least 1, or a `group_by` other than the three; and `500` when the usage files can't be read, with the details in Blaze's logs. The routes answer in every agent state and never open a checkpoint repository.
 
 ### Context breakdown
 
@@ -182,7 +182,7 @@ Errors are `{ "error": message }`: `400` for a `from` or `to` that isn't an RFC 
 }
 ```
 
-`computed_at` is when the breakdown was computed (RFC 3339, UTC). The token fields are estimates at about four characters to a token. `history_tokens` is the history as it is sent, without its status lines, which `status_line_tokens` counts; `history_count` is its message count. `image_count` is the images the request sends (none for a text-only model), each counted as 1,600 tokens in `image_tokens`. `reasoning_tokens` is the earlier reasoning the provider sends back. `total_tokens` is every token field above added up, the estimate of the whole request. Errors are `{ "error": message }`: `404` when no turn has saved a breakdown yet, and `500` when the file can't be read or parsed, with the details in Residuum's logs.
+`computed_at` is when the breakdown was computed (RFC 3339, UTC). The token fields are estimates at about four characters to a token. `history_tokens` is the history as it is sent, without its status lines, which `status_line_tokens` counts; `history_count` is its message count. `image_count` is the images the request sends (none for a text-only model), each counted as 1,600 tokens in `image_tokens`. `reasoning_tokens` is the earlier reasoning the provider sends back. `total_tokens` is every token field above added up, the estimate of the whole request. Errors are `{ "error": message }`: `404` when no turn has saved a breakdown yet, and `500` when the file can't be read or parsed, with the details in Blaze's logs.
 
 ### Files an agent wrote
 
@@ -210,11 +210,11 @@ People open some of these addresses in a browser tab: a file link from a chat, a
 | Any live `/api/agents/{name}/...` route | The agent isn't running | `/agent/{name}?notice=agent-stopped`, whose page shows its state and Start |
 | Any `/api/agents/{name}/...` | There's no such agent | `/agent/{name}` (the app says there's no agent by that name), or `/home` for a name that can't be an agent's |
 
-The redirects name app paths on the same host. The artifacts listener, which serves `/api` from this router, points them at the web app's origin instead (see [workbench.md](workbench.md#the-artifacts-listener)). Where a host has no app to hand off to, a navigation gets one shared page instead (`browser_landing::fallback_page`): the wordmark, a title, plain words, and an Open link when the app's address is known, styled from the app's own design tokens (read from `web/src/styles/tokens.css` at build time). Another origin can't load the app's bundled fonts, so it falls back to the system UI font. The artifacts listener, the workbench host's device gate and the Residuum Cloud instance host use it.
+The redirects name app paths on the same host. The artifacts listener, which serves `/api` from this router, points them at the web app's origin instead (see [workbench.md](workbench.md#the-artifacts-listener)). Where a host has no app to hand off to, a navigation gets one shared page instead (`browser_landing::fallback_page`): the wordmark, a title, plain words, and an Open link when the app's address is known, styled from the app's own design tokens (read from `web/src/styles/tokens.css` at build time). Another origin can't load the app's bundled fonts, so it falls back to the system UI font. The artifacts listener, the workbench host's device gate and the Blaze Cloud instance host use it.
 
 ### Sessions started by artifacts
 
-A session runs on one agent, so an artifact names it (`residuum.sessions.start({ agent, prompt })`, see [workbench.md](workbench.md)) and the start goes to `POST /api/agents/{name}/sessions`. An unknown agent answers `404` and one that isn't running answers `409`. `POST /api/sessions`, which names no agent, answers `400` with a message explaining that. The session's live frames come from the hub WebSocket's [session relay](#session-relay), whichever agent it runs on: `subscribe_artifact_sessions` before the start request follows every session the artifact starts.
+A session runs on one agent, so an artifact names it (`blaze.sessions.start({ agent, prompt })`, see [workbench.md](workbench.md)) and the start goes to `POST /api/agents/{name}/sessions`. An unknown agent answers `404` and one that isn't running answers `409`. `POST /api/sessions`, which names no agent, answers `400` with a message explaining that. The session's live frames come from the hub WebSocket's [session relay](#session-relay), whichever agent it runs on: `subscribe_artifact_sessions` before the start request follows every session the artifact starts.
 
 ## Request guards
 
@@ -249,7 +249,7 @@ The web app renders message text (agents' replies, messages between agents and s
 
 The web app's service worker is the embedded file `/sw.js`. It is served from the root, so its scope is the whole app and the response needs no `Service-Worker-Allowed` header, and it is served as JavaScript with the `no-cache` and `ETag` of any other root file, which is how a browser sees that the app was rebuilt. A browser registers it only from a secure context (HTTPS, or localhost). It holds the app shell and never handles `/api`, the sockets, `/webhook` or `/cloud/callback`.
 
-Through Residuum Cloud the secure tunnel's engine serves this router in-process, so the browser's `Accept-Encoding` and `If-None-Match` reach it unchanged and the answer's headers and body go back as produced (see [Secure Tunnel and Certificates](secure-tunnel.md#the-engine)).
+Through Blaze Cloud the secure tunnel's engine serves this router in-process, so the browser's `Accept-Encoding` and `If-None-Match` reach it unchanged and the answer's headers and body go back as produced (see [Secure Tunnel and Certificates](secure-tunnel.md#the-engine)).
 
 ## Hub WebSocket
 

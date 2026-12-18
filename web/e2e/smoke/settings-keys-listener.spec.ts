@@ -276,7 +276,7 @@ test.describe("Notifications", () => {
       await expect(thisDevice(page)).toContainText("only in the app on your Home Screen");
       await thisDevice(page).getByRole("button", { name: "Show me how" }).click();
       await expect(
-        page.getByRole("dialog", { name: "Add Residuum to your Home Screen" }),
+        page.getByRole("dialog", { name: "Add Blaze to your Home Screen" }),
       ).toBeVisible();
     });
   });

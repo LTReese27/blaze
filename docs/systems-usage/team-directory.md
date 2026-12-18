@@ -1,6 +1,6 @@
 # Team Directory
 
-Every agent on a hub shares one team directory, `~/.residuum/team/`, next to `hub/` and the agents' own directories. It holds what belongs to the whole team rather than to one agent: the team's behavioral rules, the user's core facts, the knowledge wiki, the shared workbench, and the shared skills.
+Every agent on a hub shares one team directory, `~/.blaze/team/`, next to `hub/` and the agents' own directories. It holds what belongs to the whole team rather than to one agent: the team's behavioral rules, the user's core facts, the knowledge wiki, the shared workbench, and the shared skills.
 
 ```
 team/
@@ -20,7 +20,7 @@ An agent keeps everything else in its own directory: `SOUL.md`, `HEARTBEAT.yml`,
 
 ## Bootstrap
 
-The team directory is created and filled by the same bootstrap that prepares an agent's workspace, so it happens at onboarding (the setup wizard, the CLI `residuum setup`, and the web UI's complete-setup) and again on every start:
+The team directory is created and filled by the same bootstrap that prepares an agent's workspace, so it happens at onboarding (the setup wizard, the CLI `blaze setup`, and the web UI's complete-setup) and again on every start:
 
 - The directories above are created if missing, and the bundled skills are written into `skills/` when missing.
 - `AGENTS.md`, `USER.md`, `wiki/index.md`, `wiki/log.md` and `wiki/agents/index.md` are written only when missing. A file that exists is never modified, so edits by the user or an agent survive every restart.

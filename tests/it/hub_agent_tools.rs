@@ -209,7 +209,7 @@ async fn agent_create_during_shutdown_gets_the_shutdown_refusal() {
 
     assert!(refused.is_error);
     assert!(
-        refused.output.contains("Residuum is shutting down"),
+        refused.output.contains("Blaze is shutting down"),
         "{}",
         refused.output
     );

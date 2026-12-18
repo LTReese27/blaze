@@ -16,11 +16,11 @@ export interface StatusRow {
 export function connectionStatusRows(facts: ConnectionFacts): StatusRow[] {
   const rows: StatusRow[] = [
     {
-      label: "Residuum",
+      label: "Blaze",
       value:
         facts.hubConnection === "connected"
           ? "Connected"
-          : "Can't reach Residuum right now. Trying again.",
+          : "Can't reach Blaze right now. Trying again.",
     },
   ];
   if (facts.agent === null) {

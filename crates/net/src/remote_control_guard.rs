@@ -6,7 +6,7 @@ use axum::response::{IntoResponse, Response};
 use crate::pairing::remote::remote_context;
 
 const REFUSAL_MESSAGE: &str = "Shutting down or disconnecting can't be done remotely, because \
-nothing could bring Residuum back. Do it on the machine running Residuum.";
+nothing could bring Blaze back. Do it on the machine running Blaze.";
 
 pub async fn reject_remote_shutdown_and_disconnect(req: Request, next: Next) -> Response {
     if remote_context(req.extensions()).is_some() {
@@ -67,7 +67,7 @@ mod tests {
     #[tokio::test]
     async fn headers_a_client_sends_do_not_make_a_local_request_remote() {
         let mut req = post_to("/api/hub/shutdown", false);
-        for name in ["x-residuum-tunnel", "x-real-ip", "x-forwarded-for"] {
+        for name in ["x-blaze-tunnel", "x-real-ip", "x-forwarded-for"] {
             req.headers_mut()
                 .insert(name, axum::http::HeaderValue::from_static("203.0.113.9"));
         }

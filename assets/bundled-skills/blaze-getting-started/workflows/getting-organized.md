@@ -33,4 +33,4 @@ Summarize what was set up:
 Suggest next steps:
 - "If you want me to monitor things for you, ask about heartbeat setup."
 
-For deeper technical detail on the inbox and memory, activate `residuum-system`.
+For deeper technical detail on the inbox and memory, activate `blaze-system`.

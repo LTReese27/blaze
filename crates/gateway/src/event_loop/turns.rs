@@ -1933,7 +1933,7 @@ mod tests {
         assert_eq!(
             error.message,
             "Something went wrong while the agent was working. Try again; if it keeps \
-             happening, check Residuum's logs for details.",
+             happening, check Blaze's logs for details.",
             "an unclassified error must still get a plain-language message, never the raw cause"
         );
         assert_eq!(

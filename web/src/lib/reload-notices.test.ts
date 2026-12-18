@@ -55,7 +55,7 @@ describe("a reload nobody asked to keep quiet", () => {
     });
     expect(noticeFrameNotice(failed)).toEqual({
       kind: "error",
-      message: "Residuum couldn't apply the new settings and is still using the old ones.",
+      message: "Blaze couldn't apply the new settings and is still using the old ones.",
       details: FAILED,
     });
   });
@@ -149,7 +149,7 @@ describe("a reload a control asked for quietly", () => {
     expect(noticeFrameNotice(reloaded)).toBeNull();
     expect(noticeFrameNotice(failed)).toEqual({
       kind: "error",
-      message: "Residuum couldn't apply the new settings and is still using the old ones.",
+      message: "Blaze couldn't apply the new settings and is still using the old ones.",
       details: FAILED,
     });
   });
@@ -208,7 +208,7 @@ describe("the hub's report of a reload of the settings for all agents", () => {
     expect(hubReloadNotice(failedFrame)).toEqual({
       kind: "error",
       message:
-        "Residuum couldn't apply the new settings for all agents and is still using the old ones.",
+        "Blaze couldn't apply the new settings for all agents and is still using the old ones.",
       details: "hub config reload failed (keeping current hub config): bad toml",
     });
   });

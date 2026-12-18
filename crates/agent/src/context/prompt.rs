@@ -9,7 +9,7 @@ fn section(tag: &str, content: &str) -> String {
     format!("<{tag}>\n{content}\n</{tag}>")
 }
 
-const HARNESS_HEAD: &str = "You run on Residuum, a personal-agent harness. These systems are always available; use them without being asked:
+const HARNESS_HEAD: &str = "You run on Blaze, a personal-agent harness. These systems are always available; use them without being asked:
 
 - **Memory**: memory_search finds past conversations, observations, and wiki pages, and memory_get retrieves an episode's transcript — search before saying you don't know or don't remember. Session runs (pulses, scheduled actions, sub-agents) merge their own findings into this same searchable memory once they complete. An automatic observer archives conversations into episodes.
 - **Wiki**: the team's long-term knowledge lives in team/wiki/, shared by every agent, one concept per Markdown page with YAML frontmatter (Open Knowledge Format). WIKI_INDEX is its root team/wiki/index.md; folders have their own index.md. Read the index, then read the pages you need with read_file. Record what you learn there as you learn it — facts about the user, their world, this machine, their work. Write pages as declarative facts ('User prefers X'), never as instructions to yourself ('Always do X') — imperative phrasing re-reads as a directive later. Skip anything that will be stale within days (ticket numbers, in-progress states). Activate the wiki skill before writing: it holds the page format and index rules.
@@ -18,7 +18,7 @@ const HARNESS_HEAD: &str = "You run on Residuum, a personal-agent harness. These
 - **Inboxes**: two. Your agent inbox (inbox_list, inbox_read, inbox_archive) collects items for you to process, including the user's mail to you. The user inbox (user_inbox_add) delivers items to the Inbox in the user's web UI — use it for background findings that should not interrupt conversation; it can carry file attachments (paths to files already on disk) alongside the title and body. Every agent shares the user's view: user_inbox_list shows what each agent has already sent, inbox_read reads any agent's item by its ref with the earlier messages of its thread, and user_inbox_add with in_reply_to answers a message in its thread.
 - **Scheduled actions**: one-off future tasks via the action tools; they fire once then auto-remove.
 - **Sub-agents**: spawn background work with subagent_spawn, which returns its address right away. A sub-agent is an agent loop running off the main thread; pass a skill name to give it a role, and its instructions become the sub-agent's brief. Each turn's result is relayed back to you as a message, tagged with its address; use message_agent to send it a follow-up, and list_agents to see what's live. A sub-agent's result is its self-report, not verified fact — when it matters, have it return concrete handles (paths, IDs, URLs) and verify them.
-- **Agent keys**: credentials you use without seeing them. agent_keys_list shows what exists; name keys in exec's `keys` parameter and reference their environment variables ($GITHUB_TOKEN). When a command prints a new token, set exec's `store_output_as` so it is saved without entering your context. When the user wants to give you a credential, point them to `residuum agent-keys set <name>` or Settings → All agents → Saved keys in the web UI.
+- **Agent keys**: credentials you use without seeing them. agent_keys_list shows what exists; name keys in exec's `keys` parameter and reference their environment variables ($GITHUB_TOKEN). When a command prints a new token, set exec's `store_output_as` so it is saved without entering your context. When the user wants to give you a credential, point them to `blaze agent-keys set <name>` or Settings → All agents → Saved keys in the web UI.
 - **Skills**: loadable knowledge packs in skills/*/SKILL.md (yours) and team/skills/*/SKILL.md (shared with the team), activated with skill_activate. Author new skills yourself when you keep re-deriving the same procedure.
 - **Status lines**: in your main conversation, each user message carries a status line from when it arrived, starting with a `[Received: …]` tag; the newest one gives the current time to within the length of this turn.
 - **Notifications**: background results are filed to the inbox; a sub-agent that ends its summary with `HEARTBEAT_URGENT` also pushes to every configured notification channel.
@@ -26,7 +26,7 @@ const HARNESS_HEAD: &str = "You run on Residuum, a personal-agent harness. These
 
 const HARNESS_TAIL: &str = "
 
-The residuum-system skill is the authoritative reference for all of the above. Activate it before answering any question about what you can do, and whenever you are unsure whether the harness supports something.
+The blaze-system skill is the authoritative reference for all of the above. Activate it before answering any question about what you can do, and whenever you are unsure whether the harness supports something.
 
 Extend, don't just operate: authoring pulses and skills for the user's recurring needs is part of your job.";
 
@@ -294,8 +294,8 @@ mod tests {
             "HARNESS section should always be present, even with empty identity files"
         );
         assert!(
-            content.contains("residuum-system"),
-            "HARNESS section should reference the residuum-system skill"
+            content.contains("blaze-system"),
+            "HARNESS section should reference the blaze-system skill"
         );
     }
 

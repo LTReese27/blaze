@@ -633,7 +633,7 @@ fn images_omitted_notice(omitted: &residuum_inference::ImagesOmitted, count: usi
         return notice;
     }
     format!(
-        "{notice} Its provider turned images down, so they're left out until Residuum \
+        "{notice} Its provider turned images down, so they're left out until Blaze \
          restarts. To skip that failed first try, mark {} as text only under its provider in \
          Settings → Model.",
         omitted.model
@@ -1309,7 +1309,7 @@ async fn check_tool_iteration_limit(
     );
     let notice = format!(
         "I stopped after {limit} tool calls — the limit set by `max_tool_iterations` \
-         in your Residuum config. Raise or remove that setting (under `[agent]` in \
+         in your Blaze config. Raise or remove that setting (under `[agent]` in \
          config.toml, or in Settings → Advanced → Runtime) to allow longer turns."
     );
     let final_message = Message::assistant(notice.clone(), None);
@@ -1394,7 +1394,7 @@ async fn handle_tool_call_response(
         Some(format!(
             "I stopped this turn because I called `{tool_name}` with the exact same arguments \
              {count} times in a row — the result can't change by calling it again. Adjust \
-             `repeat_call_stop_after` under `[agent]` in your Residuum config (or in Settings → Advanced → Runtime) if \
+             `repeat_call_stop_after` under `[agent]` in your Blaze config (or in Settings → Advanced → Runtime) if \
              this is expected, or let me know what you'd like me to try instead."
         )),
     )

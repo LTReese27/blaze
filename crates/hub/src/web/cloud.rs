@@ -241,7 +241,7 @@ fn disconnect_failed() -> Response {
     (
         StatusCode::INTERNAL_SERVER_ERROR,
         Json(serde_json::json!({
-            "error": "Residuum couldn't update its settings file to switch the tunnel off. The details are in Residuum's logs."
+            "error": "Blaze couldn't update its settings file to switch the tunnel off. The details are in Blaze's logs."
         })),
     )
         .into_response()

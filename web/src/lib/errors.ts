@@ -6,9 +6,9 @@ export interface ErrorMessageOptions {
   serverFault?: string;
 }
 
-const UNREACHABLE = "Residuum isn't reachable. Check that it's running, then try again.";
+const UNREACHABLE = "Blaze isn't reachable. Check that it's running, then try again.";
 const SERVER_FAULT =
-  "Residuum ran into a problem on its end. Try again; if it keeps happening, Residuum's logs have the details.";
+  "Blaze ran into a problem on its end. Try again; if it keeps happening, Blaze's logs have the details.";
 const UNEXPECTED = "Something unexpected went wrong. Try again, or reload the page.";
 
 function looksLikeHtmlPage(text: string): boolean {
@@ -50,9 +50,9 @@ function errorReason(err: unknown, opts: ErrorMessageOptions): string {
       return opts.notFound ?? "It wasn't found. It may have been removed.";
     case 401:
     case 403:
-      return "Residuum refused the request. Reload the page and try again.";
+      return "Blaze refused the request. Reload the page and try again.";
     case 413:
-      // A proxy in front of Residuum can answer 413 with an HTML page, so the limit is stated here rather than read from the body.
+      // A proxy in front of Blaze can answer 413 with an HTML page, so the limit is stated here rather than read from the body.
       return `That file is larger than the ${UPLOAD_LIMIT_LABEL} upload limit.`;
     default:
       break;

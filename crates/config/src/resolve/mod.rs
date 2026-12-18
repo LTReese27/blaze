@@ -201,7 +201,7 @@ mod test_helpers {
     pub(super) static ENV_MUTEX: std::sync::Mutex<()> = std::sync::Mutex::new(());
 
     pub(super) fn empty_secrets() -> SecretStore {
-        let dir = std::env::temp_dir().join("residuum-test-empty-secrets");
+        let dir = std::env::temp_dir().join("blaze-test-empty-secrets");
         SecretStore::load(&dir).unwrap()
     }
 
@@ -238,17 +238,17 @@ mod test_helpers {
 }
 
 const REMOVED_AGENT_ENV_OVERRIDES: &[&str] = &[
-    "RESIDUUM_WORKSPACE",
-    "RESIDUUM_MODEL",
-    "RESIDUUM_OBSERVER_MODEL",
-    "RESIDUUM_REFLECTOR_MODEL",
-    "RESIDUUM_OBSERVER_API_KEY",
-    "RESIDUUM_REFLECTOR_API_KEY",
-    "RESIDUUM_PROVIDER_URL",
-    "RESIDUUM_API_KEY",
-    "RESIDUUM_DISCORD_TOKEN",
-    "RESIDUUM_TELEGRAM_TOKEN",
-    "RESIDUUM_TEAMS_APP_PASSWORD",
+    "BLAZE_WORKSPACE",
+    "BLAZE_MODEL",
+    "BLAZE_OBSERVER_MODEL",
+    "BLAZE_REFLECTOR_MODEL",
+    "BLAZE_OBSERVER_API_KEY",
+    "BLAZE_REFLECTOR_API_KEY",
+    "BLAZE_PROVIDER_URL",
+    "BLAZE_API_KEY",
+    "BLAZE_DISCORD_TOKEN",
+    "BLAZE_TELEGRAM_TOKEN",
+    "BLAZE_TEAMS_APP_PASSWORD",
 ];
 
 fn note_unusable_display_name(file: Option<&AgentConfigFile>, notices: &mut Vec<String>) {
@@ -271,7 +271,7 @@ pub fn removed_agent_env_override_notices() -> Vec<String> {
                 "environment variable is set but ignored; set the value in the agent's config.toml or providers.toml instead"
             );
             notices.push(format!(
-                "The environment variable {var} is set, but Residuum ignores it. Put the value in the agent's config.toml or providers.toml instead."
+                "The environment variable {var} is set, but Blaze ignores it. Put the value in the agent's config.toml or providers.toml instead."
             ));
         }
     }
@@ -300,18 +300,18 @@ mod tests {
 
     #[test]
     fn resolve_tools_config_defaults_to_bin_dir() {
-        let hub_dir = Path::new("/home/x/.residuum/hub");
+        let hub_dir = Path::new("/home/x/.blaze/hub");
         let tools = agent::resolve_tools_config(None, hub_dir);
         assert_eq!(
             tools.dirs,
-            vec![PathBuf::from("/home/x/.residuum/hub/bin")],
+            vec![PathBuf::from("/home/x/.blaze/hub/bin")],
             "with no section, only the default hub bin dir is present"
         );
     }
 
     #[test]
     fn resolve_tools_config_prepends_configured_dirs_before_bin() {
-        let hub_dir = Path::new("/home/x/.residuum/hub");
+        let hub_dir = Path::new("/home/x/.blaze/hub");
         let section = ToolsConfigFile {
             path: Some(vec![
                 "/opt/residuum-tools".to_string(),
@@ -325,7 +325,7 @@ mod tests {
             vec![
                 PathBuf::from("/opt/residuum-tools"),
                 expected_extra,
-                PathBuf::from("/home/x/.residuum/hub/bin"),
+                PathBuf::from("/home/x/.blaze/hub/bin"),
             ],
             "configured dirs come first (in order), then the default hub bin dir"
         );
@@ -427,11 +427,11 @@ observer_threshold_tokens = 30000
     fn removed_agent_env_overrides_produce_a_startup_notice() {
         let _guard = ENV_MUTEX.lock().unwrap();
         // SAFETY: test-only, serialized by ENV_MUTEX.
-        unsafe { std::env::set_var("RESIDUUM_MODEL", "openai/gpt-4o") };
+        unsafe { std::env::set_var("BLAZE_MODEL", "openai/gpt-4o") };
         let notices = removed_agent_env_override_notices();
-        unsafe { std::env::remove_var("RESIDUUM_MODEL") };
+        unsafe { std::env::remove_var("BLAZE_MODEL") };
         assert_eq!(notices.len(), 1, "{notices:?}");
-        assert!(notices[0].contains("RESIDUUM_MODEL"));
+        assert!(notices[0].contains("BLAZE_MODEL"));
         assert!(notices[0].contains("ignores it"));
     }
 
@@ -439,16 +439,16 @@ observer_threshold_tokens = 30000
     fn loading_a_config_does_not_re_emit_removed_env_override_notices() {
         let _guard = ENV_MUTEX.lock().unwrap();
         // SAFETY: test-only, serialized by ENV_MUTEX.
-        unsafe { std::env::set_var("RESIDUUM_MODEL", "openai/gpt-4o") };
+        unsafe { std::env::set_var("BLAZE_MODEL", "openai/gpt-4o") };
         let first = resolve_test("", "[models]\nmain = \"anthropic/claude-sonnet-4-6\"\n").unwrap();
         let second =
             resolve_test("", "[models]\nmain = \"anthropic/claude-sonnet-4-6\"\n").unwrap();
-        unsafe { std::env::remove_var("RESIDUUM_MODEL") };
+        unsafe { std::env::remove_var("BLAZE_MODEL") };
         for cfg in [first, second] {
             assert!(
                 cfg.load_notices
                     .iter()
-                    .all(|n| !n.contains("RESIDUUM_MODEL")),
+                    .all(|n| !n.contains("BLAZE_MODEL")),
                 "a config load must not carry the env override notice: {:?}",
                 cfg.load_notices
             );
@@ -460,10 +460,10 @@ observer_threshold_tokens = 30000
         let _guard = ENV_MUTEX.lock().unwrap();
         // SAFETY: test-only, serialized by ENV_MUTEX.
         unsafe {
-            std::env::set_var("RESIDUUM_MODEL", "openai/gpt-4o");
-            std::env::set_var("RESIDUUM_PROVIDER_URL", "http://override.invalid");
-            std::env::set_var("RESIDUUM_API_KEY", "sk-env-override");
-            std::env::set_var("RESIDUUM_DISCORD_TOKEN", "env-discord-token");
+            std::env::set_var("BLAZE_MODEL", "openai/gpt-4o");
+            std::env::set_var("BLAZE_PROVIDER_URL", "http://override.invalid");
+            std::env::set_var("BLAZE_API_KEY", "sk-env-override");
+            std::env::set_var("BLAZE_DISCORD_TOKEN", "env-discord-token");
         }
         let cfg = resolve_test(
             "[discord]\n",
@@ -471,10 +471,10 @@ observer_threshold_tokens = 30000
         );
         // SAFETY: test-only, serialized by ENV_MUTEX.
         unsafe {
-            std::env::remove_var("RESIDUUM_MODEL");
-            std::env::remove_var("RESIDUUM_PROVIDER_URL");
-            std::env::remove_var("RESIDUUM_API_KEY");
-            std::env::remove_var("RESIDUUM_DISCORD_TOKEN");
+            std::env::remove_var("BLAZE_MODEL");
+            std::env::remove_var("BLAZE_PROVIDER_URL");
+            std::env::remove_var("BLAZE_API_KEY");
+            std::env::remove_var("BLAZE_DISCORD_TOKEN");
         }
         let cfg = cfg.unwrap();
         let main = cfg.main.first().unwrap();
@@ -1099,21 +1099,21 @@ candidate_multiplier = 8
     fn expand_env_token_present() {
         let _guard = ENV_MUTEX.lock().unwrap();
         // SAFETY: test-only, single-threaded test environment
-        unsafe { std::env::set_var("RESIDUUM_TEST_SECRET_PRESENT", "found-it") };
-        let result = expand_env_token("${RESIDUUM_TEST_SECRET_PRESENT}");
+        unsafe { std::env::set_var("BLAZE_TEST_SECRET_PRESENT", "found-it") };
+        let result = expand_env_token("${BLAZE_TEST_SECRET_PRESENT}");
         assert_eq!(
             result,
             Some("found-it".to_string()),
             "should resolve env var"
         );
-        unsafe { std::env::remove_var("RESIDUUM_TEST_SECRET_PRESENT") };
+        unsafe { std::env::remove_var("BLAZE_TEST_SECRET_PRESENT") };
     }
 
     #[test]
     fn expand_env_token_missing() {
         // SAFETY: test-only, single-threaded test environment
-        unsafe { std::env::remove_var("RESIDUUM_TEST_SECRET_MISSING") };
-        let result = expand_env_token("${RESIDUUM_TEST_SECRET_MISSING}");
+        unsafe { std::env::remove_var("BLAZE_TEST_SECRET_MISSING") };
+        let result = expand_env_token("${BLAZE_TEST_SECRET_MISSING}");
         assert!(result.is_none(), "missing env var should return None");
     }
 
@@ -1122,14 +1122,14 @@ candidate_multiplier = 8
         let _guard = ENV_MUTEX.lock().unwrap();
         let secrets = empty_secrets();
         // SAFETY: test-only, single-threaded test environment
-        unsafe { std::env::set_var("RESIDUUM_TEST_RSV_ENV", "env-val") };
-        let result = resolve_secret_value("${RESIDUUM_TEST_RSV_ENV}", &secrets);
+        unsafe { std::env::set_var("BLAZE_TEST_RSV_ENV", "env-val") };
+        let result = resolve_secret_value("${BLAZE_TEST_RSV_ENV}", &secrets);
         assert_eq!(
             result,
             Some("env-val".to_string()),
             "should dispatch to env expansion"
         );
-        unsafe { std::env::remove_var("RESIDUUM_TEST_RSV_ENV") };
+        unsafe { std::env::remove_var("BLAZE_TEST_RSV_ENV") };
     }
 
     #[test]
@@ -1161,8 +1161,8 @@ candidate_multiplier = 8
     fn gateway_config_defaults_and_env_override() {
         let _guard = ENV_MUTEX.lock().unwrap();
         unsafe {
-            std::env::remove_var("RESIDUUM_GATEWAY_BIND");
-            std::env::remove_var("RESIDUUM_GATEWAY_PORT");
+            std::env::remove_var("BLAZE_GATEWAY_BIND");
+            std::env::remove_var("BLAZE_GATEWAY_PORT");
         }
 
         let cfg = gateway::resolve_gateway_config(None);
@@ -1171,16 +1171,16 @@ candidate_multiplier = 8
         assert_eq!(cfg.addr(), "127.0.0.1:7700");
 
         unsafe {
-            std::env::set_var("RESIDUUM_GATEWAY_BIND", "0.0.0.0");
-            std::env::set_var("RESIDUUM_GATEWAY_PORT", "8080");
+            std::env::set_var("BLAZE_GATEWAY_BIND", "0.0.0.0");
+            std::env::set_var("BLAZE_GATEWAY_PORT", "8080");
         }
         let env_cfg = gateway::resolve_gateway_config(None);
         assert_eq!(env_cfg.bind, "0.0.0.0", "env should override bind");
         assert_eq!(env_cfg.port, 8080, "env should override port");
         assert_eq!(env_cfg.addr(), "0.0.0.0:8080");
         unsafe {
-            std::env::remove_var("RESIDUUM_GATEWAY_BIND");
-            std::env::remove_var("RESIDUUM_GATEWAY_PORT");
+            std::env::remove_var("BLAZE_GATEWAY_BIND");
+            std::env::remove_var("BLAZE_GATEWAY_PORT");
         }
     }
 
@@ -1576,7 +1576,7 @@ main = "oai/gpt-4o"
             .clone()
             .unwrap();
         assert!(
-            main_key.starts_with("residuum-main-"),
+            main_key.starts_with("blaze-main-"),
             "key names its role: {main_key}"
         );
         assert_ne!(
@@ -1598,8 +1598,8 @@ main = "oai/gpt-4o"
     #[test]
     fn session_affinity_key_is_pinned_across_toolchains() {
         assert_eq!(
-            models::session_affinity_key(Path::new("/srv/residuum/workspace"), "main"),
-            "residuum-main-47a4a67a92a2575c",
+            models::session_affinity_key(Path::new("/srv/blaze/workspace"), "main"),
+            "blaze-main-1072e1c0ecd0609f",
         );
     }
 

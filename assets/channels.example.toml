@@ -15,15 +15,15 @@
 #                                   # urgent results always post at time_sensitive
 # throttle_window_secs = 30         # optional, any positive value, default: 30
 # sound = true                      # optional, default: true
-# app_name = "Residuum"             # optional, default: "Residuum"
+# app_name = "Blaze"             # optional, default: "Blaze"
 
 # ── Native Windows Toast notifications (Windows only) ───────────────────────
 # [channels.windows]
 # type = "windows"
 # throttle_window_secs = 30         # optional, any positive value, default: 30
 # sound = true                      # optional, default: true
-# app_name = "Residuum"             # optional, default: "Residuum"
-# app_id = "GrizzlyEndeavors.Residuum"  # optional, WinRT App User Model ID
+# app_name = "Blaze"             # optional, default: "Blaze"
+# app_id = "GrizzlyEndeavors.Blaze"  # optional, WinRT App User Model ID
 
 # ── Webhook channels ─────────────────────────────────────────────────────────
 # [channels.slack-webhook]

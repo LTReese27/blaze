@@ -129,7 +129,7 @@
   {scope}
   {section}
   title="Updates"
-  lede="Check for a newer version of Residuum and install it. Installing restarts Residuum, so every agent stops for a moment."
+  lede="Check for a newer version of Blaze and install it. Installing restarts Blaze, so every agent stops for a moment."
 >
   <SettingsGroup title="Version" status={versionMark}>
     {#if loading}
@@ -143,7 +143,7 @@
       </Banner>
     {:else if restarting}
       <Banner busy>
-        Restarting Residuum… ({waitedSeconds}s). If it isn't back within {timeoutSeconds}s, it has
+        Restarting Blaze… ({waitedSeconds}s). If it isn't back within {timeoutSeconds}s, it has
         probably rolled back to the previous version.
       </Banner>
     {:else}
@@ -157,9 +157,9 @@
       {:else if outcome === "updated"}
         <Banner icon="check">Updated to {status.current}.</Banner>
       {:else if outcome === "timed_out"}
-        <Banner tone="warn" title="Still waiting for Residuum to come back.">
-          It's been over {timeoutSeconds}s with no response. Check <code>residuum logs</code> on the machine
-          running Residuum, or restart it by hand.
+        <Banner tone="warn" title="Still waiting for Blaze to come back.">
+          It's been over {timeoutSeconds}s with no response. Check <code>blaze logs</code> on the machine
+          running Blaze, or restart it by hand.
         </Banner>
       {/if}
       {#if status.unverified_update !== null && outcome !== "rolled_back"}

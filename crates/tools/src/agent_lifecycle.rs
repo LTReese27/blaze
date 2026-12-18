@@ -192,7 +192,7 @@ impl Tool for AgentDeleteTool {
             name: self.name().to_string(),
             description: "Stop a teammate and remove its directory, role page, and roster entry. Its files \
                  are checkpointed first; the result gives the checkpoint id. The user can restore the \
-                 teammate from Recently deleted on the web UI's Home or with `residuum agent restore <name>`; \
+                 teammate from Recently deleted on the web UI's Home or with `blaze agent restore <name>`; \
                  you have no tool to restore one.\n\n\
                  You can delete yourself. That stops your turn the moment this call returns, so send your \
                  messages and save your files first, and call it last."
@@ -221,7 +221,7 @@ impl Tool for AgentDeleteTool {
 
         if name == self.access.agent {
             let told = format!(
-                "Deleting yourself now. You are stopped as soon as this call returns; your files are checkpointed first, and the user can restore you from Recently deleted on the web UI's Home or with `residuum agent restore {name}`."
+                "Deleting yourself now. You are stopped as soon as this call returns; your files are checkpointed first, and the user can restore you from Recently deleted on the web UI's Home or with `blaze agent restore {name}`."
             );
             residuum_core::util::spawn_in_span(async move {
                 if let Err(e) = directory.delete(&name, by).await {
@@ -242,7 +242,7 @@ impl Tool for AgentDeleteTool {
                     || "No checkpoint could be recorded, so it can't be restored.".to_string(),
                     |id| {
                         format!(
-                            "Its files were checkpointed as {id}; the user can restore it from Recently deleted on the web UI's Home or with `residuum agent restore {name}`."
+                            "Its files were checkpointed as {id}; the user can restore it from Recently deleted on the web UI's Home or with `blaze agent restore {name}`."
                         )
                     },
                 );

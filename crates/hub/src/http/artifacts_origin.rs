@@ -20,7 +20,7 @@ const BLOCKED_ROUTES: [&str; 8] = [
 const BLOCKED_PREFIXES: [&str; 2] = ["/api/hub/devices", "/api/hub/remote-access"];
 
 const REFUSAL_MESSAGE: &str = "Pages opened from the workbench can't shut down, stop, update, set up, \
-or manage who can reach Residuum. Do that from the Residuum app.";
+or manage who can reach Blaze. Do that from the Blaze app.";
 
 pub(super) async fn refuse_blocked_artifact_calls(req: Request, next: Next) -> Response {
     if req.extensions().get::<ArtifactsOrigin>().is_some() && is_blocked(req.uri().path()) {

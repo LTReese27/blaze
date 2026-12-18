@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { SKIP_WAITING_MESSAGE } from "./protocol";
 import { shellCacheName } from "./rules";
 
-const ORIGIN = "https://residuum.test";
+const ORIGIN = "https://blaze.test";
 const VERSION = "aaaaaaaaaaaa";
 const FILES = [
   "/index.html",
@@ -444,7 +444,7 @@ describe("activating", () => {
       await storage.open(name);
     }
     await (
-      await storage.open("residuum-generations")
+      await storage.open("blaze-generations")
     ).put("/generations", Response.json({ current: "v2", previous: "v1" }));
 
     const worker = await loadWorker({ network: serving(), caches: storage, version: "v3" });
@@ -454,10 +454,10 @@ describe("activating", () => {
     expect(await storage.keys()).toEqual([
       shellCacheName("v2"),
       "someone-elses-cache",
-      "residuum-generations",
+      "blaze-generations",
       shellCacheName("v3"),
     ]);
-    const recorded = await (await storage.open("residuum-generations")).match("/generations");
+    const recorded = await (await storage.open("blaze-generations")).match("/generations");
     expect(await recorded?.json()).toEqual({ current: "v3", previous: "v2" });
     expect(worker.claimed()).toBe(true);
   });
@@ -465,13 +465,13 @@ describe("activating", () => {
   it("starts from nothing when what was recorded can't be read", async () => {
     const storage = new FakeCacheStorage();
     await storage.open(shellCacheName("v1"));
-    await (await storage.open("residuum-generations")).put("/generations", ok("not json"));
+    await (await storage.open("blaze-generations")).put("/generations", ok("not json"));
 
     const worker = await loadWorker({ network: serving(), caches: storage });
     await worker.fire("install");
     await worker.fire("activate");
 
-    const recorded = await (await storage.open("residuum-generations")).match("/generations");
+    const recorded = await (await storage.open("blaze-generations")).match("/generations");
     expect(await recorded?.json()).toEqual({ current: VERSION, previous: null });
     expect(await storage.keys()).not.toContain(shellCacheName("v1"));
   });
@@ -536,7 +536,7 @@ describe("push", () => {
 
   it("clears the badge when nothing is unread", async () => {
     const worker = await loadWorker({ network: serving() });
-    await worker.fire("push", pushOf({ title: "Residuum test notification", badge: 0 }));
+    await worker.fire("push", pushOf({ title: "Blaze test notification", badge: 0 }));
     expect(worker.badges).toEqual([null]);
   });
 
@@ -544,7 +544,7 @@ describe("push", () => {
     const worker = await loadWorker({ network: serving() });
     await worker.fire("push", pushOf("garbled"));
     await worker.fire("push", { data: null });
-    expect(worker.shown.map((shown) => shown.title)).toEqual(["Residuum", "Residuum"]);
+    expect(worker.shown.map((shown) => shown.title)).toEqual(["Blaze", "Blaze"]);
     expect(worker.badges).toEqual([]);
   });
 });

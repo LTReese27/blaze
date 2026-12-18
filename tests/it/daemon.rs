@@ -1,10 +1,10 @@
 //! Integration tests for daemon utilities (PID file management and process detection).
 //!
-//! covers: residuum
+//! covers: blaze
 
 use tempfile::tempdir;
 
-use residuum::daemon::{
+use blaze::daemon::{
     acquire_pid_lock, is_pid_locked, is_process_running, read_pid_file, remove_pid_file,
 };
 

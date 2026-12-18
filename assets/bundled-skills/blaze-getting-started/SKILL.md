@@ -1,5 +1,5 @@
 ---
-name: residuum-getting-started
+name: blaze-getting-started
 description: "First-conversation guidance: quick setup that gets the agent doing real work immediately, then deeper exploration workflows"
 ---
 

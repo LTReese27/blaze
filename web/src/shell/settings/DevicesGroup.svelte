@@ -115,14 +115,14 @@
     onclick={() =>
       void act(`revoke:${device.id}`, `Couldn't revoke ${device.name}.`, async () => {
         await revokeDevice(device.id);
-        toast.success(`Revoked ${device.name}. It can no longer reach Residuum.`);
+        toast.success(`Revoked ${device.name}. It can no longer reach Blaze.`);
       })}
   />
 {/snippet}
 
 <SettingsGroup
   title="Paired browsers"
-  lede="Through Residuum Cloud, Residuum answers only browsers you have paired. Opening Residuum on this machine needs no pairing."
+  lede="Through Blaze Cloud, Blaze answers only browsers you have paired. Opening Blaze on this machine needs no pairing."
 >
   {#if loadError !== ""}
     <Banner tone="error">
@@ -178,7 +178,7 @@
     {#if listing.devices.length === 0}
       <p class="dev-note">
         No browsers are paired. Make a pairing link, then open it in the browser you want to use
-        through Residuum Cloud.
+        through Blaze Cloud.
       </p>
     {:else}
       <KeyList

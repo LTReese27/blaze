@@ -531,7 +531,7 @@ describe("loading the history", () => {
 
     const conversation = screen.getByRole("region", { name: "Conversation with atlas" });
     expect(conversation).toHaveTextContent("Couldn't load the conversation");
-    expect(conversation).toHaveTextContent("Residuum ran into a problem on its end.");
+    expect(conversation).toHaveTextContent("Blaze ran into a problem on its end.");
     expect(screen.queryByText("Loading the conversation")).toBeNull();
     expect(screen.queryByText("No messages yet")).toBeNull();
 
